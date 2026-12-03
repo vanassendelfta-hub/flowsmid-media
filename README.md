@@ -56,6 +56,7 @@ select id, title, event_date, enabled, visible from public.mtf_seasonal_events w
 - Prijzen schrijf je als `€18,00`. Bezorggebied: Spijkenisse, Hoogvliet en omgeving. Bestellen: momsthaifood.nl.
 - Is de zaak vandaag dicht (geen regel voor deze weekdag, of een gesloten dag): maak geen "bestel vandaag"-post. Kies dan een gerecht of weetje met "morgen weer open" of de eerstvolgende open dag.
 - Foto's: alleen echte foto's uit `beeld/gerechten/` en `beeld/menu/` (`beeld/menu/index.json` zegt welk bestand bij welk gerecht hoort). Heeft een gerecht daar geen foto, kies een ander gerecht of maak een tekstpost. Nooit een foto van internet of een gemaakte foto.
+- Groene curry, rode curry, massaman en pad kra pao: Anthony wil alleen artwork met echte, eigen foto's, en bij deze gerechten stonden op 20 november 2026 nog gemaakte foto's op het menu. Gebruik deze gerechten niet voor een post met foto, tot hier staat dat de foto's echt zijn. (`beeld/gerechten/rode-curry.jpg` is wel een eigen foto.)
 - Ontbreekt een menufoto die er wel hoort te zijn: zet de huidige tijd in `beeld/menu/.sync`, commit en push; dan haalt GitHub de foto's opnieuw op. Gebruik hem de volgende dag.
 
 ## 4. Het onderwerp
