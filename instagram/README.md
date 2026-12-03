@@ -1,7 +1,7 @@
 # Dagelijkse Instagram-post voor @flowsmid
 
 Draaiboek voor de geplande taak "Flowsmid: dagelijkse Instagram-post". De taak draait elke ochtend, zonder dat er iemand meekijkt.
-Anthony (Flowsmid, Spijkenisse, Nederlandstalig) krijgt per dag: één post met artwork en tekst, en hooguit drie korte acties.
+Anthony (Flowsmid, Spijkenisse, Nederlandstalig) krijgt per dag in zijn app Antrprise: één post met artwork en tekst, en hooguit drie korte acties.
 Hij plaatst en doet alles zelf. Claude plaatst niets en stuurt niemand een bericht.
 
 ## 0. Eerst kijken of er iets moet gebeuren
@@ -65,12 +65,39 @@ Kijk of de opvolging aan staat: `select jobname, active from cron.job where jobn
 - Uit: geen acties over het benaderen van prospects. Anthony heeft de opvolging zelf op pauze gezet.
 - Aan: verwijs voor prospects naar het scherm Vandaag in Mijn Flowsmid. Verzin daar zelf geen taken naast.
 
-## 7. Afleveren
+## 7. Afleveren in Antrprise
 
-- Stuur de PNG met SendUserFile.
-- Stuur daarna één bericht met SendUserMessage: de tekst bij de post (klaar om te kopiëren), de acties als genummerd lijstje, en één regel over de scan (wat je zag, of dat de scan niet kon). Geen uitleg over hoe je het gemaakt hebt.
+Anthony leest de post in zijn eigen app Antrprise (antrprise.flowsmid.nl), tabblad Socials. Daar ziet hij het artwork, kopieert hij de tekst en vinkt hij de acties af. Een nieuwe rij geeft hem vanzelf een pushmelding.
+
+1. Zet het artwork in de repository, zodat de app het kan tonen en hij het kan opslaan. Vraag schrijftoegang (`add_repo` voor `vanassendelfta-hub/flowsmid-media` met access `push`), clone op de plek die het antwoord noemt, en dan:
+
+   ```sh
+   git checkout instagram
+   cp "<de PNG>" instagram/posts/JJJJ-MM-DD.png
+   git add instagram/posts && git commit -m "Instagram: post van JJJJ-MM-DD" && git -c push.negotiate=true push origin instagram
+   git rev-parse HEAD
+   ```
+
+   Het webadres van het artwork is dan `https://cdn.jsdelivr.net/gh/vanassendelfta-hub/flowsmid-media@<commit>/instagram/posts/JJJJ-MM-DD.png`.
+
+2. Zet de post in de app, Supabase-project `jhtqfchuirulifpcykko`:
+
+   ```sql
+   insert into public.social_posts (user_id, account, datum, soort, onderwerp, kop, caption, hashtags, acties, bestanden, scan)
+   select id, 'flowsmid', <vandaag>, <soort>, <onderwerp>, <kop>, <tekst zonder hashtags>, <hashtags op één regel>,
+          '[{"t": "Post plaatsen met de tekst hieronder", "done": false}, {"t": "<actie 2>", "done": false}]'::jsonb,
+          '[{"naam": "Flowsmid Instagram JJJJ-MM-DD.png", "url": "<webadres van het artwork>"}]'::jsonb,
+          '{"volgers": 4, "volgend": 14, "posts": 10, "opmerking": "<één zin over de scan, of dat hij niet kon>"}'::jsonb
+   from auth.users order by created_at limit 1;
+   ```
+
+   `scan` mag `null` zijn als er niets te melden is. Maak zelf geen taak of melding aan: dat doet de database.
+
+3. Lukt stap 1 of 2 niet, stuur de PNG dan met SendUserFile en de tekst en acties met SendUserMessage, met één zin over wat er misging. Lukt het wel, sluit dan af met één korte regel via SendUserMessage: het onderwerp van de post en dat hij in Antrprise staat.
 
 ## 8. Vastleggen
+
+Ook in het logboek van stap 1 (Supabase-project `uywydquzvdbpfjjrwsbt`), zodat onderwerpen zich niet herhalen:
 
 ```sql
 insert into flowsmid.insta_posts (datum, bron, soort, onderwerp, kop, caption, acties, scan)
