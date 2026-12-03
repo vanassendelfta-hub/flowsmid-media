@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afsprakensite voor kappers en barbers · Flowsmid</title>
+<meta name="description" content="Je eigen website met online afspraken, in jouw stijl. Voor kappers en barbers. Eerst een gratis proefperiode, daarna een vast bedrag per maand.">
+<link rel="canonical" href="https://kappers.flowsmid.nl/">
+<meta property="og:title" content="Afsprakensite voor kappers en barbers · Flowsmid">
+<meta property="og:description" content="Je eigen website met online afspraken, in jouw stijl. Eerst een gratis proefperiode, daarna een vast bedrag per maand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kappers.flowsmid.nl/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --grafiet: #13111C;
+    --grafiet-2: #1C1928;
+    --paars: #6D28D9;
+    --indigo: #5B4FE6;
+    --blauw: #3B82F6;
+    --lavendel: #C4B5FD;
+    --nevel: #F5F3FF;
+    --wit: #FFFFFF;
+    --tekst: #13111C;
+    --tekst-zacht: #4B4760;
+    --lijn: #E6E1FA;
+    --verloop: linear-gradient(90deg, #6D28D9 0%, #5B4FE6 55%, #3B82F6 100%);
+    --verloop-donker: linear-gradient(90deg, #C4B5FD 0%, #A78BFA 50%, #60A5FA 100%);
+    --radius: 20px;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--tekst); background: var(--wit);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.08; margin: 0; }
+  .grad-donker { background: var(--verloop-donker); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px;
+    text-decoration: none; font-family: inherit; border: 0; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space: nowrap;
+  }
+  .btn-primair { background: var(--verloop); color: #fff; box-shadow: 0 10px 30px -10px rgba(109,40,217,.7); }
+  .btn-primair:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgba(91,79,230,.8); }
+  .btn-ghost { color: #fff; border: 1px solid rgba(196,181,253,.35); }
+  .btn-ghost:hover { background: rgba(196,181,253,.1); }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-wit { background: #fff; color: var(--paars); box-shadow: 0 16px 40px -16px rgba(19,17,28,.6); }
+  .btn-wit:hover { transform: translateY(-2px); }
+
+  /* Navigatie (gelijk aan de homepage) */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s ease, border-color .3s ease; border-bottom: 1px solid transparent; }
+  .nav.scrolled { background: rgba(19,17,28,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(196,181,253,.12); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .nav-logo img { height: 34px; width: auto; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,.75); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: #fff; }
+  .nav .btn { padding: 10px 18px; font-size: 15px; }
+  .nav-links a.btn-mijn { color: #fff; gap: 8px; margin-right: -16px; }
+  .nav-links a.btn-mijn svg { width: 16px; height: 16px; }
+
+  /* Kop */
+  .werk { position: relative; background: var(--grafiet); color: #fff; padding: 104px 0 96px; overflow: hidden; isolation: isolate; }
+  .werk::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background-image: linear-gradient(rgba(196,181,253,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(196,181,253,.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 50% at 50% 10%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 10%, #000 30%, transparent 75%);
+  }
+  .gloed { position: absolute; border-radius: 50%; filter: blur(100px); z-index: -1; }
+  .gloed-1 { width: 560px; height: 560px; background: var(--paars); top: -160px; right: -120px; opacity: .5; }
+  .gloed-2 { width: 520px; height: 520px; background: var(--blauw); top: 520px; left: -260px; opacity: .22; }
+  .kop { max-width: 900px; margin: 0 auto 4px; text-align: center; }
+  .label {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500;
+    padding: 6px 14px 6px 8px; border-radius: 999px;
+    background: rgba(196,181,253,.1); border: 1px solid rgba(196,181,253,.22); color: var(--lavendel);
+  }
+  .label i { width: 8px; height: 8px; border-radius: 50%; background: var(--blauw); box-shadow: 0 0 0 4px rgba(59,130,246,.25); margin-left: 6px; }
+  .kop h1 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 800; margin: 0 0 10px; }
+  .kop p { font-size: 17px; color: rgba(255,255,255,.68); margin: 0 auto; max-width: 640px; }
+  .kop .label { display: none; }
+
+  /* De telefoon-carrousel */
+  .podium { --th: clamp(440px, calc(100vh - 310px), 760px); --tw: calc(var(--th) * 0.4609); --gat: 56px; position: relative; }
+  .baan {
+    display: flex; gap: var(--gat); overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 24px 0 34px; outline: none;
+  }
+  .baan::-webkit-scrollbar { display: none; }
+  .baan::before, .baan::after { content: ""; flex: 0 0 calc(50% - var(--tw) / 2 - var(--gat)); }
+  .dia { flex: 0 0 var(--tw); scroll-snap-align: center; scroll-snap-stop: always; }
+  .toestel {
+    position: relative; display: block; width: var(--tw); height: var(--th);
+    padding: calc(var(--th) * .016); border-radius: calc(var(--th) * .072);
+    background: linear-gradient(160deg, #2A2540, #15121F);
+    box-shadow: 0 0 0 1px rgba(196,181,253,.18), 0 50px 90px -40px rgba(0,0,0,.95), 0 40px 110px -50px rgba(109,40,217,.6);
+    transform: scale(.82); opacity: .32; transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .45s ease, box-shadow .35s ease;
+    text-decoration: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .dia.actief .toestel { transform: none; opacity: 1; cursor: default; }
+  .dia.actief a.toestel { cursor: pointer; }
+  .dia:not(.actief) .toestel:hover { opacity: .55; }
+  .toestel:focus-visible { outline: 2px solid var(--lavendel); outline-offset: 6px; }
+  .scherm { position: relative; width: 100%; height: 100%; border-radius: calc(var(--th) * .058); overflow: hidden; background: #000; }
+  .scherm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scherm::after { content: ""; position: absolute; left: 50%; top: 2%; width: 32%; height: 3.4%; translate: -50% 0; border-radius: 999px; background: #000; opacity: .9; }
+  .opnieuw {
+    position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+    background: rgba(19,17,28,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #fff; font: 700 13px "DM Sans", sans-serif; cursor: pointer;
+    opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; pointer-events: none;
+  }
+  .opnieuw svg { width: 14px; height: 14px; }
+  .dia.actief.klaar .opnieuw, .dia.actief .toestel:hover .opnieuw, .dia.actief .opnieuw:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+
+  .pijl {
+    position: absolute; top: calc(24px + var(--th) / 2); translate: 0 -50%; z-index: 3;
+    width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(196,181,253,.3); background: rgba(28,25,40,.78); color: #fff; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px -16px rgba(0,0,0,.8); transition: background .2s, transform .2s, opacity .2s;
+  }
+  .pijl svg { width: 24px; height: 24px; }
+  .pijl:hover { background: rgba(109,40,217,.55); }
+  .pijl:active { transform: scale(.94); }
+  .pijl:focus-visible { outline: 2px solid var(--lavendel); outline-offset: 3px; }
+  .pijl:disabled { opacity: .25; cursor: default; background: rgba(28,25,40,.78); }
+  .pijl-vorige { left: calc(50% - var(--tw) / 2 - 104px); }
+  .pijl-volgende { right: calc(50% - var(--tw) / 2 - 104px); }
+
+  .info { text-align: center; max-width: 560px; margin: 0 auto; padding: 0 8px; min-height: 150px; }
+  .soort { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
+  .soort::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .soort.klant { color: #86EFAC; background: rgba(34,197,94,.12); border: 1px solid rgba(134,239,172,.28); }
+  .soort.demo { color: #FCD34D; background: rgba(245,158,11,.12); border: 1px solid rgba(252,211,77,.28); }
+  .soort.concept { color: var(--lavendel); background: rgba(196,181,253,.1); border: 1px solid rgba(196,181,253,.25); }
+  .info h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; margin: 12px 0 4px; }
+  .info p { margin: 0; color: rgba(255,255,255,.66); font-size: 16px; }
+  .info a.bezoek { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 20px; border-radius: 999px; background: var(--verloop); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px -12px rgba(109,40,217,.8); transition: transform .2s; }
+  .info a.bezoek:hover { transform: translateY(-2px); }
+  .info a.bezoek svg { width: 16px; height: 16px; }
+  .info .alleen-intro { display: inline-block; margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.45); }
+  .info-in { animation: infoIn .45s cubic-bezier(.22,1,.36,1); }
+  @keyframes infoIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .bediening { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 22px auto 0; }
+  .stippen { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .stippen button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .stippen button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(196,181,253,.3); transition: width .3s, background .3s; }
+  .stippen button[aria-current="true"]::before { width: 22px; background: var(--lavendel); }
+  .stippen button:focus-visible { outline: 2px solid var(--lavendel); border-radius: 6px; }
+  .teller { display: none; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.7); min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+  .mini { display: none; }
+  .tip { text-align: center; font-size: 14px; color: rgba(255,255,255,.45); margin: 14px 0 0; }
+  .tip kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(196,181,253,.3); background: rgba(196,181,253,.08); font: 700 12px "DM Sans", sans-serif; color: rgba(255,255,255,.75); }
+  .tip .aanraak { display: none; }
+
+  .legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 64px auto 0; font-size: 14px; color: rgba(255,255,255,.6); }
+  .legenda span { display: inline-flex; align-items: center; gap: 8px; }
+  .uitleg { margin: 22px auto 0; padding-top: 22px; border-top: 1px solid rgba(196,181,253,.14); color: rgba(255,255,255,.5); font-size: 15px; max-width: 760px; text-align: center; }
+
+  /* CTA */
+  .cta { padding: 120px 0; }
+  .cta-blok {
+    position: relative; border-radius: 32px; padding: 72px 64px; overflow: hidden; isolation: isolate;
+    background: var(--verloop); color: #fff;
+    display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+  }
+  .cta-blok::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.22), transparent 45%); }
+  .cta-blok .merk { position: absolute; right: -40px; bottom: -60px; width: 300px; opacity: .14; z-index: -1; }
+  .cta-blok h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; margin-bottom: 12px; }
+  .cta-blok p { margin: 0; font-size: 19px; color: rgba(255,255,255,.85); max-width: 560px; }
+
+  footer { border-top: 1px solid var(--lijn); padding: 40px 0; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer img { height: 30px; width: auto; }
+  footer p { margin: 0; color: var(--tekst-zacht); font-size: 14px; }
+
+  .js .onthul { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .js .onthul.zichtbaar { opacity: 1; transform: none; }
+
+  @media (max-width: 1080px) { .nav-links { gap: 18px; } }
+  @media (max-width: 900px) { .nav-links a[href="/#waarom"] { display: none; } }
+  @media (max-width: 980px) {
+    .cta-blok { grid-template-columns: 1fr; padding: 56px 40px; }
+  }
+  /* Telefoon en tablet: swipen, kleine pijltjes naast de teller */
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) {
+    .pijl { display: none; }
+    .stippen { display: none; }
+    .teller { display: block; }
+    .mini {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(196,181,253,.3); background: rgba(28,25,40,.6); color: #fff; cursor: pointer; padding: 0;
+    }
+    .mini svg { width: 20px; height: 20px; }
+    .mini:disabled { opacity: .3; }
+    .tip .toetsen { display: none; }
+    .tip .aanraak { display: inline; }
+    .bediening { margin-top: 16px; }
+  }
+  @media (max-width: 720px) {
+    .nav-links a:not(.btn) { display: none; }
+    .nav-links { gap: 10px; }
+    .nav-links a.btn-mijn { margin-right: 0; padding: 9px 12px; }
+    .nav-links a.btn-primair { display: none; }
+    .nav-logo img { height: 28px; }
+    .wrap { padding: 0 16px; }
+    .werk { padding: 92px 0 72px; }
+    .werk { padding-top: 92px; }
+    .kop h1 { font-size: 27px; margin: 0 0 6px; }
+    .kop p { font-size: 15px; }
+    .podium { --th: clamp(380px, calc(100svh - 190px), 150vw); --gat: 14px; }
+    .baan { padding: 18px 0 24px; }
+    .toestel { transform: scale(.86); opacity: .4; }
+    .info { min-height: 0; }
+    .info h2 { font-size: 26px; }
+    .info p { font-size: 15px; }
+    .soort { font-size: 11px; }
+    .opnieuw { right: 10px; bottom: 10px; padding: 7px 10px; }
+    .legenda { margin-top: 48px; font-size: 13px; gap: 8px 16px; }
+    .cta { padding: 88px 0; }
+    .cta-blok { padding: 44px 26px; border-radius: 24px; }
+  }
+  @media (max-height: 560px) and (min-width: 761px) { .podium { --th: 460px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .baan { scroll-behavior: auto; }
+    .js .onthul { opacity: 1; transform: none; }
+  }
+  /* prijzen.mjs */
+  .nav-links a { white-space: nowrap; }
+  @media (max-width: 1000px) { .nav-links a[href$="#waarom"] { display: none; } }
+  @media (max-width: 900px) and (min-width: 721px) { .nav-links a[href$="#werkwijze"] { display: none; } }
+  /* nav.mjs: menuknop */
+  .menu-knop { display: none; position: relative; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 999px; border: 1px solid rgba(196,181,253,.35); background: transparent; color: #fff; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .menu-knop:hover { background: rgba(196,181,253,.1); }
+  .menu-knop:focus-visible { outline: 2px solid var(--lavendel); outline-offset: 3px; }
+  .menu-knop i { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease, top .25s ease; }
+  .menu-knop i:nth-child(1) { top: 15px; } .menu-knop i:nth-child(2) { top: 21px; } .menu-knop i:nth-child(3) { top: 27px; }
+  .menu-open .menu-knop i:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  .menu-open .menu-knop i:nth-child(2) { opacity: 0; }
+  .menu-open .menu-knop i:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+  .menu-paneel { position: absolute; top: 100%; left: 0; right: 0; padding: 0 16px; pointer-events: none; }
+  .menu-paneel[hidden] { display: none; }
+  .menu-kaart { max-width: var(--max); margin: 0 auto; padding: 10px; border-radius: 22px; background: rgba(24,21,36,.97); border: 1px solid rgba(196,181,253,.18); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); pointer-events: auto; opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; }
+  .menu-open .menu-kaart { opacity: 1; transform: none; }
+  .menu-kaart a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+  .menu-kaart a::after { content: ""; width: 8px; height: 8px; border-top: 2px solid var(--lavendel); border-right: 2px solid var(--lavendel); transform: rotate(45deg); opacity: .7; }
+  .menu-kaart a:hover, .menu-kaart a:focus-visible { background: rgba(196,181,253,.1); outline: none; }
+  .menu-kaart a[aria-current] { background: rgba(196,181,253,.12); color: var(--lavendel); }
+  .menu-kaart a.btn { justify-content: center; margin: 8px 0 2px; font-size: 16px; padding: 14px 22px; }
+  .menu-kaart a.btn::after { display: none; }
+  .nav.menu-open { background: rgba(19,17,28,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(196,181,253,.12); }
+  @media (max-width: 1000px) {
+    .menu-knop { display: inline-block; }
+    .nav-links a:not(.btn) { display: none; }
+    .nav-links { gap: 10px; }
+    .nav-links a.btn-mijn { margin-right: 0; order: 2; }
+    .nav-links a.btn-primair { order: 1; }
+    .nav-links .menu-knop { order: 3; }
+  }
+  @media (min-width: 1001px) { .menu-paneel { display: none; } }
+  @media (max-width: 380px) {
+    .nav-links { gap: 8px; }
+    .nav-links a.btn-mijn { padding: 9px 11px; font-size: 14px; gap: 6px; }
+    .nav-logo img { height: 24px; }
+  }
+  @media (max-width: 330px) { .nav-links a.btn-mijn { font-size: 13px; padding: 8px 10px; } .nav-links a.btn-mijn svg { display: none; } }
+
+  /* ===== Titelscherm ===== */
+  .titel { display: none; }
+  .intro-aan .titel {
+    display: block; position: fixed; inset: 0; z-index: 1000; background: #0B0A12; color: #fff; overflow: hidden;
+    clip-path: circle(150% at 50% 50%);
+  }
+  .intro-aan body { overflow: hidden; }
+  .titel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .intro-vignet { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 0%, rgba(11,10,18,.55) 70%, #0B0A12 100%); }
+  .intro-kern { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .intro-logo { display: flex; align-items: center; gap: 28px; }
+  .intro-mark { width: clamp(96px, 13vw, 150px); height: auto; overflow: visible; }
+  .intro-mark .lijn { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .intro-mark .l1 { stroke: #C4B5FD; stroke-width: 6; animation: teken .9s cubic-bezier(.65,0,.35,1) .35s forwards; }
+  .intro-mark .l2 { stroke: url(#introVerloop); stroke-width: 6; animation: teken 1.3s cubic-bezier(.65,0,.35,1) .55s forwards; }
+  .intro-mark .ring { fill: none; stroke: #A78BFA; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: teken .7s ease-out .2s forwards; }
+  .intro-mark .stip { fill: #60A5FA; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: plop .7s cubic-bezier(.34,1.8,.5,1) 1.75s forwards; filter: drop-shadow(0 0 12px rgba(96,165,250,.9)); }
+  .intro-mark .golf { fill: none; stroke: #60A5FA; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; animation: golf 1.4s ease-out 1.85s forwards; }
+  .intro-mark .golf.g2 { animation-delay: 2.05s; }
+  @keyframes teken { to { stroke-dashoffset: 0; } }
+  @keyframes plop { to { transform: scale(1); } }
+  @keyframes golf { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(9); } }
+  .intro-woord { width: clamp(220px, 34vw, 440px); height: auto; clip-path: inset(0 100% 0 0); filter: blur(10px); opacity: 0;
+    animation: onthulWoord 1.1s cubic-bezier(.22,1,.36,1) 1.9s forwards; }
+  @keyframes onthulWoord { to { clip-path: inset(0 0 0 0); filter: blur(0); opacity: 1; } }
+  .intro-slogan { margin: 34px 0 0; font-size: clamp(16px, 2vw, 21px); color: rgba(255,255,255,.7); letter-spacing: .01em; }
+  .intro-slogan span { display: inline-block; opacity: 0; transform: translateY(14px); filter: blur(6px); animation: woordIn .7s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes woordIn { to { opacity: 1; transform: none; filter: none; } }
+  .intro-slogan b { color: #fff; font-weight: 700; }
+  .intro-knop { margin-top: 40px; opacity: 0; transform: translateY(10px); animation: woordIn .8s ease 3.6s forwards; }
+  .intro-knop .btn { font-size: 17px; padding: 16px 26px; }
+  .intro-hint { display: block; margin-top: 14px; font-size: 13px; color: rgba(255,255,255,.4); }
+  .intro-skip { position: absolute; top: max(20px, env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px));
+    background: rgba(255,255,255,.06); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.14); border-radius: 999px;
+    padding: 8px 16px; font: 500 14px "DM Sans", system-ui, sans-serif; cursor: pointer; z-index: 2; }
+  .intro-skip:hover { color: #fff; background: rgba(255,255,255,.12); }
+  .intro-mijn { position: absolute; top: max(20px, env(safe-area-inset-top, 0px)); left: max(20px, env(safe-area-inset-left, 0px));
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: rgba(255,255,255,.06); color: rgba(255,255,255,.85); border: 1px solid rgba(196,181,253,.3); border-radius: 999px;
+    padding: 8px 16px; font: 500 14px "DM Sans", system-ui, sans-serif; z-index: 2; }
+  .intro-mijn:hover { color: #fff; background: rgba(196,181,253,.14); }
+  .intro-mijn svg { width: 16px; height: 16px; }
+  .intro-mijn:focus-visible { outline: 3px solid #60A5FA; outline-offset: 3px; }
+  .intro-balk { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--verloop-donker); transform-origin: left; transform: scaleX(0); animation: balk 7.5s linear forwards; }
+  @keyframes balk { to { transform: scaleX(1); } }
+  .titel.weg { transition: clip-path 1.1s cubic-bezier(.76,0,.24,1); }
+  .intro-aan main, .intro-aan .nav { transform: scale(.94); }
+  .site-in main, .site-in .nav { transform: none; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+  .titel button:focus-visible, .btn:focus-visible { outline: 3px solid #60A5FA; outline-offset: 3px; }
+  @media (max-width: 720px) {
+    .intro-logo { flex-direction: column; gap: 22px; }
+    .intro-woord { width: min(70vw, 300px); }
+  }
+
+
+  
+  /* ===== Kapperspagina ===== */
+  .khero { position: relative; background: var(--grafiet); color: #fff; padding: 156px 0 104px; overflow: hidden; isolation: isolate; }
+  .khero::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background-image: linear-gradient(rgba(196,181,253,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(196,181,253,.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 30%, transparent 78%);
+  }
+  .khero .gloed-2 { top: 380px; }
+  .khero-raster { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+  .khero h1 { font-size: clamp(38px, 5.2vw, 66px); font-weight: 800; margin: 24px 0 20px; text-wrap: balance; }
+  .khero .lead { font-size: 19px; color: rgba(255,255,255,.72); max-width: 540px; margin: 0 0 34px; }
+  .khero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .khero-noot { list-style: none; margin: 28px 0 0; padding: 0; display: flex; gap: 10px 22px; flex-wrap: wrap; font-size: 14px; color: rgba(255,255,255,.62); }
+  .khero-noot li { display: inline-flex; align-items: center; gap: 8px; }
+  .khero-noot li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lavendel); }
+
+  .tel-wrap { justify-self: center; text-align: center; }
+  .tel { width: min(320px, 78vw); margin: 0 auto; padding: 10px; border-radius: 42px; background: linear-gradient(160deg, #2A2540, #15121F); border: 1px solid rgba(196,181,253,.22); box-shadow: 0 40px 90px -30px rgba(109,40,217,.65), 0 0 0 1px rgba(0,0,0,.4) inset; transform: rotate(2deg); }
+  .tel-scherm { border-radius: 33px; background: #fff; color: var(--tekst); padding: 22px 16px 18px; text-align: left; display: grid; gap: 8px; }
+  .tel-kop { padding: 0 2px 8px; border-bottom: 1px solid var(--lijn); margin-bottom: 4px; }
+  .tel-kop b { display: block; font-size: 17px; letter-spacing: -.02em; }
+  .tel-kop span { font-size: 12px; color: var(--tekst-zacht); }
+  .tel-stap { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--tekst-zacht); margin-top: 6px; }
+  .tel-stap u { text-decoration: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--nevel); color: var(--paars); font-size: 11px; }
+  .tel-rij { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--lijn); border-radius: 12px; font-size: 13px; }
+  .tel-rij em { font-style: normal; color: var(--tekst-zacht); font-size: 12px; }
+  .tel-rij.aan { border-color: var(--indigo); background: var(--nevel); box-shadow: 0 0 0 1px var(--indigo) inset; }
+  .tel-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tel-chips i { font-style: normal; font-size: 12px; font-weight: 500; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--lijn); }
+  .tel-chips.tijden { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tel-chips.tijden i { text-align: center; border-radius: 10px; }
+  .tel-chips i.aan { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .tel-knop { margin-top: 10px; text-align: center; padding: 12px; border-radius: 999px; background: var(--verloop); color: #fff; font-weight: 700; font-size: 14px; }
+  .tel-noot { margin: 22px auto 0; font-size: 13px; color: rgba(255,255,255,.5); max-width: 280px; }
+
+  .blok { padding: 104px 0; }
+  .blok-nevel { background: var(--nevel); }
+  .wrap.smal { max-width: 820px; }
+  .blok-kop { max-width: 680px; margin: 0 0 48px; }
+  .etiket { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--paars); margin-bottom: 14px; }
+  .blok-kop h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; text-wrap: balance; }
+  .blok-kop p { margin: 14px 0 0; font-size: 18px; color: var(--tekst-zacht); }
+
+  .kaarten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .kaart { background: #fff; border: 1px solid var(--lijn); border-radius: var(--radius); padding: 28px 24px; }
+  .kaart .ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--nevel); color: var(--paars); margin-bottom: 18px; }
+  .kaart .ico svg { width: 22px; height: 22px; }
+  .kaart h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .kaart p { margin: 0; color: var(--tekst-zacht); font-size: 15.5px; }
+
+  .stappen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stappen li { background: #fff; border: 1px solid var(--lijn); border-radius: var(--radius); padding: 26px 24px; }
+  .stappen b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--verloop); color: #fff; font-size: 16px; margin-bottom: 16px; }
+  .stappen h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .stappen p { margin: 0; color: var(--tekst-zacht); font-size: 15.5px; }
+
+  .prijzen { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
+  .prijskaart { border: 1px solid var(--lijn); border-radius: 26px; padding: 32px; background: #fff; display: flex; flex-direction: column; align-items: flex-start; }
+  .prijskaart .vlag { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--nevel); color: var(--paars); }
+  .bedrag { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .bedrag strong { font-size: 60px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .bedrag span { color: var(--tekst-zacht); font-size: 16px; }
+  .bedrag s { font-size: 22px; color: var(--tekst-zacht); }
+  .prijskaart .bij { margin: 0 0 26px; color: var(--tekst-zacht); font-size: 15.5px; }
+  .prijskaart .btn { margin-top: auto; }
+  .prijskaart.actie { background: var(--grafiet); color: #fff; border-color: transparent; position: relative; isolation: isolate; box-shadow: 0 30px 70px -30px rgba(109,40,217,.6); }
+  .prijskaart.actie::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: var(--verloop-donker); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; pointer-events: none; }
+  .prijskaart.actie .vlag { background: rgba(196,181,253,.14); color: var(--lavendel); }
+  .prijskaart.actie .bedrag span, .prijskaart.actie .bedrag s, .prijskaart.actie .bij { color: rgba(255,255,255,.66); }
+  .btn-rand { border: 1.5px solid var(--lijn); color: var(--paars); background: #fff; }
+  .btn-rand:hover { border-color: var(--paars); transform: translateY(-2px); }
+  .inbegrepen { max-width: 900px; margin-top: 20px; border: 1px solid var(--lijn); border-radius: 26px; padding: 30px 32px; }
+  .inbegrepen h3 { font-size: 19px; font-weight: 800; margin-bottom: 16px; }
+  .inbegrepen ul, .verschil ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px 28px; }
+  .inbegrepen ul { grid-template-columns: 1fr 1fr; }
+  .inbegrepen li, .verschil li { position: relative; padding-left: 28px; font-size: 16px; }
+  .inbegrepen li::before, .verschil .wij li::before { content: ""; position: absolute; left: 0; top: .32em; width: 18px; height: 18px; border-radius: 50%; background: var(--nevel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236D28D9' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .klein { margin: 22px 0 0; font-size: 14px; color: var(--tekst-zacht); }
+
+  .verschil { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
+  .kolom { background: #fff; border: 1px solid var(--lijn); border-radius: 26px; padding: 30px 32px; }
+  .kolom h3 { font-size: 19px; font-weight: 800; margin-bottom: 18px; }
+  .kolom:not(.wij) { color: var(--tekst-zacht); }
+  .kolom:not(.wij) h3 { color: var(--tekst); }
+  .kolom:not(.wij) li::before { content: ""; position: absolute; left: 4px; top: .68em; width: 10px; height: 2px; border-radius: 2px; background: #B8B2CF; }
+  .kolom.wij { border-color: var(--indigo); box-shadow: 0 0 0 1px var(--indigo) inset, 0 24px 60px -34px rgba(91,79,230,.7); }
+  .kolom.wij li::before { background-color: #fff; }
+
+  .vragen { display: grid; gap: 12px; }
+  .vragen details { border: 1px solid var(--lijn); border-radius: 18px; background: #fff; padding: 0 24px; }
+  .vragen summary { list-style: none; cursor: pointer; padding: 20px 34px 20px 0; font-weight: 700; font-size: 17px; position: relative; }
+  .vragen summary::-webkit-details-marker { display: none; }
+  .vragen summary::after { content: ""; position: absolute; right: 2px; top: 50%; width: 10px; height: 10px; border-right: 2.5px solid var(--paars); border-bottom: 2.5px solid var(--paars); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+  .vragen details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  .vragen summary:focus-visible { outline: 3px solid #60A5FA; outline-offset: 4px; border-radius: 8px; }
+  .vragen details p { margin: 0 0 22px; color: var(--tekst-zacht); max-width: 640px; }
+
+  /* Voorbeelden */
+  .voorbeelden { background: var(--grafiet); color: #fff; padding-top: 88px; position: relative; }
+  .voorbeelden::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(196,181,253,.14); }
+  .voorbeelden .etiket { color: var(--lavendel); }
+  .voorbeelden .blok-kop p { color: rgba(255,255,255,.68); }
+  .vb-baan-wrap { max-width: var(--max); margin: 0 auto; }
+  .vb-baan { list-style: none; margin: 0; padding: 4px 24px 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 22px; }
+  .vb { min-width: 0; }
+  .vb-toestel { display: block; padding: 6px; border-radius: 30px; background: linear-gradient(160deg, #2A2540, #15121F); border: 1px solid rgba(196,181,253,.2); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); transition: transform .25s ease, border-color .25s ease; }
+  .vb-toestel img { width: 100%; height: auto; border-radius: 24px; background: #0B0A12; }
+  a.vb-toestel:hover { transform: translateY(-4px); border-color: rgba(196,181,253,.55); }
+  a.vb-toestel:focus-visible, .vb-link:focus-visible { outline: 3px solid #60A5FA; outline-offset: 4px; }
+  .vb-soort { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .vb-soort.concept { background: rgba(196,181,253,.12); color: var(--lavendel); }
+  .vb-soort.demo { background: rgba(96,165,250,.16); color: #93C5FD; }
+  .vb h3 { font-size: 17px; font-weight: 800; margin: 8px 0 2px; letter-spacing: -.02em; }
+  .vb p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.6); line-height: 1.4; }
+  .vb-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 1px; }
+  .vb-link svg { width: 14px; height: 14px; }
+  .vb-uitleg { margin: 44px 0 0; max-width: 760px; font-size: 14px; color: rgba(255,255,255,.55); }
+  .vb-uitleg b { color: rgba(255,255,255,.85); }
+  #voorbeelden { scroll-margin-top: 84px; }
+  @media (max-width: 1000px) {
+    .vb-baan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .vb-baan-wrap { overflow: hidden; }
+    .vb-baan { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 12px; }
+    .vb-baan::-webkit-scrollbar { display: none; }
+    .vb { flex: 0 0 62%; max-width: 250px; scroll-snap-align: start; }
+  }
+
+  #krijgt, #werkt, #prijs, #verschil, #vragen, #demo { scroll-margin-top: 84px; }
+
+  @media (max-width: 1080px) {
+    .kaarten, .stappen { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .khero { padding: 124px 0 80px; }
+    .khero-raster { grid-template-columns: 1fr; gap: 56px; }
+    .tel { transform: none; }
+    .blok { padding: 80px 0; }
+  }
+  @media (max-width: 680px) {
+    .kaarten, .stappen, .prijzen, .verschil, .inbegrepen ul { grid-template-columns: 1fr; }
+    .khero .lead { font-size: 18px; }
+    .khero-cta .btn { width: 100%; justify-content: center; }
+    .prijskaart, .inbegrepen, .kolom { padding: 26px 22px; }
+    .bedrag strong { font-size: 52px; }
+    .prijskaart .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+    .cta-blok .btn { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tel { transform: none; }
+  }
+</style>
+</head>
+<body>
+<script>
+  (function () {
+    var d = document.documentElement; d.classList.add('js');
+    d.classList.add('intro-aan');
+  })();
+</script>
+
+<div class="titel" id="intro" role="dialog" aria-label="Welkom bij Flowsmid voor kappers en barbers">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="intro-vignet"></div>
+  <a class="intro-mijn" href="https://flowsmid.nl/mijn/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Mijn Flowsmid</a>
+  <button class="intro-skip" id="introSkip" type="button">Overslaan</button>
+  <div class="intro-kern">
+    <div>
+      <div class="intro-logo">
+        <svg class="intro-mark" id="introMark" viewBox="3.5 3.5 56 56" aria-hidden="true">
+          <defs><linearGradient id="introVerloop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+          <path class="lijn l1" pathLength="1" d="M14 30H22A6 6 0 0 1 28 36V50"/>
+          <path class="lijn l2" pathLength="1" d="M21 14H30A10 10 0 0 1 40 24V40A10 10 0 0 0 50 50"/>
+          <circle class="ring" pathLength="1" cx="14" cy="14" r="6"/>
+          <circle class="golf" cx="50" cy="50" r="7"/>
+          <circle class="golf g2" cx="50" cy="50" r="7"/>
+          <circle class="stip" id="introStip" cx="50" cy="50" r="7"/>
+        </svg>
+        <img class="intro-woord" src="/assets/flowsmid-woordmerk-kleur-donkere-achtergrond.svg" alt="Flowsmid">
+      </div>
+      <p class="intro-slogan" id="introSlogan">Je eigen afsprakensite. <b>Eerst gratis proberen.</b></p>
+      <div class="intro-knop">
+        <button class="btn btn-primair" id="introIn" type="button">Bekijk de website
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <span class="intro-hint">of druk op Enter</span>
+      </div>
+    </div>
+  </div>
+  <div class="intro-balk"></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="https://flowsmid.nl/" class="nav-logo" aria-label="Flowsmid, naar de homepage">
+      <img src="/assets/flowsmid-logo-horizontaal-kleur-donkere-achtergrond.svg" alt="Flowsmid">
+    </a>
+    <nav class="nav-links" aria-label="Hoofdmenu">
+      <a href="#voorbeelden">Voorbeelden</a>
+      <a href="#krijgt">Wat je krijgt</a>
+      <a href="#werkt">Zo werkt het</a>
+      <a href="#prijs">Prijs</a>
+      <a href="#vragen">Vragen</a>
+      <a href="#demo" class="btn btn-primair">Gratis demo</a>
+      <button type="button" class="menu-knop" aria-expanded="false" aria-controls="menuPaneel" aria-label="Menu openen"><i></i><i></i><i></i></button>
+    </nav>
+  </div>
+  <div class="menu-paneel" id="menuPaneel" hidden><nav class="menu-kaart" aria-label="Menu"></nav></div>
+</header>
+
+<main>
+  <section class="khero">
+    <div class="gloed gloed-1"></div>
+    <div class="gloed gloed-2"></div>
+    <div class="wrap khero-raster">
+      <div>
+        <span class="label"><i></i>Voor kappers en barbers</span>
+        <h1>Je eigen afsprakensite, <span class="grad-donker">in jouw stijl.</span></h1>
+        <p class="lead">Klanten boeken dag en nacht zelf een afspraak, op jouw eigen website. Geen platform ertussen en geen aanschafbedrag. Je probeert het eerst gratis.</p>
+        <div class="khero-cta">
+          <a href="#demo" class="btn btn-primair">Vraag je gratis demo aan
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="https://kapperdemo.flowsmid.nl/" target="_blank" rel="noopener" class="btn btn-ghost">Probeer de voorbeeldsite</a>
+        </div>
+        <ul class="khero-noot">
+          <li>Eerst een gratis proefperiode</li>
+          <li>Jouw logo, kleuren en foto's</li>
+          <li>Vast bedrag per maand</li>
+        </ul>
+      </div>
+      <div class="tel-wrap" aria-hidden="true">
+        <div class="tel">
+          <div class="tel-scherm">
+            <div class="tel-kop"><b>Jouw Barbershop</b><span>Online afspraak maken</span></div>
+            <div class="tel-stap"><u>1</u>Kies je behandeling</div>
+            <div class="tel-rij aan"><span>Knippen</span><em>30 min</em><b>€ 25</b></div>
+            <div class="tel-rij"><span>Knippen en baard</span><em>45 min</em><b>€ 35</b></div>
+            <div class="tel-stap"><u>2</u>Kies je kapper</div>
+            <div class="tel-chips"><i class="aan">Sam</i><i>Noah</i><i>Geen voorkeur</i></div>
+            <div class="tel-stap"><u>3</u>Kies een tijd</div>
+            <div class="tel-chips tijden"><i>10:00</i><i class="aan">10:30</i><i>11:15</i><i>13:00</i><i>14:30</i><i>16:00</i></div>
+            <div class="tel-knop">Afspraak bevestigen</div>
+          </div>
+        </div>
+        <p class="tel-noot">Voorbeeld. Jouw site krijgt je eigen naam, kleuren en prijzen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok voorbeelden" id="voorbeelden">
+    <div class="wrap">
+      <div class="blok-kop onthul">
+        <span class="etiket">Voorbeelden</span>
+        <h2>Elke zaak zijn eigen site.</h2>
+        <p>Geen twee zijn hetzelfde. Dit zijn de intro's van sites die we voor kappers en barbers in de regio ontwierpen.</p>
+      </div>
+    </div>
+    <div class="vb-baan-wrap">
+      <ul class="vb-baan" aria-label="Voorbeelden van afsprakensites">
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/dinero.jpg" alt="Intro van het voorbeeldontwerp voor Barbershop Dinero" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Barbershop Dinero</h3>
+          <p>Barbershop · Spijkenisse</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/oceanbarber.jpg" alt="Intro van het voorbeeldontwerp voor Barbershop Ocean" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Barbershop Ocean</h3>
+          <p>Barbershop en kapsalon · Hoogvliet</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/cutbydjo.jpg" alt="Intro van het voorbeeldontwerp voor Cut by DJo" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Cut by DJo</h3>
+          <p>Barber · Spijkenisse</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/barberholics.jpg" alt="Intro van het voorbeeldontwerp voor Barber Holics" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Barber Holics</h3>
+          <p>Barbershop · Spijkenisse</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/chakri.jpg" alt="Intro van het voorbeeldontwerp voor Chakri" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Chakri</h3>
+          <p>Dames- en herenkapsalon · Spijkenisse</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/dailyserved.jpg" alt="Intro van het voorbeeldontwerp voor Daily Served" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Daily Served</h3>
+          <p>Barber en lash studio · Spijkenisse</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/ghaznny.jpg" alt="Intro van het voorbeeldontwerp voor Ghaznny" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>Ghaznny</h3>
+          <p>Barbershop en clinic · Spijkenisse</p>
+        </li>
+        <li class="vb">
+          <div class="vb-toestel"><img src="/img/ghimbarber.jpg" alt="Intro van het voorbeeldontwerp voor GhimBarber" width="468" height="936" decoding="async"></div>
+          <span class="vb-soort concept">Concept</span>
+          <h3>GhimBarber</h3>
+          <p>Barber · Schiedam</p>
+        </li>
+        <li class="vb">
+          <a class="vb-toestel" href="https://kapperdemo.flowsmid.nl/" target="_blank" rel="noopener" aria-label="Open de voorbeeldsite (nieuw venster)"><img src="/img/kapperdemo.jpg" alt="Intro van de voorbeeldsite met de tekst Jouw logo" width="468" height="936" decoding="async"></a>
+          <span class="vb-soort demo">Demo</span>
+          <h3>Jouw zaak</h3>
+          <p>Voorbeeldsite om zelf uit te proberen</p>
+          <a class="vb-link" href="https://kapperdemo.flowsmid.nl/" target="_blank" rel="noopener">Probeer hem uit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="vb-uitleg"><b>Concept</b> betekent: een voorbeeldontwerp dat we voor een zaak maakten, om te laten zien hoe hun site eruit kan zien. Het zijn geen opgeleverde klantprojecten, daarom laten we alleen de intro zien. De <b>demo</b> kun je zelf uitproberen, inclusief het boeken van een afspraak.</p>
+    </div>
+  </section>
+
+  <section class="blok" id="krijgt">
+    <div class="wrap">
+      <div class="blok-kop onthul">
+        <span class="etiket">Wat je krijgt</span>
+        <h2>Een complete website met online afspraken.</h2>
+        <p>Geen standaardpagina op een platform, maar een site die er uitziet als jouw zaak.</p>
+      </div>
+      <div class="kaarten">
+        <article class="kaart onthul">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.3l6-.7z"/></svg></span>
+          <h3>Jouw merk en stijl</h3>
+          <p>Je logo, je kleuren en je eigen foto's. Met een eigen geanimeerde intro, zodat de eerste indruk klopt.</p>
+        </article>
+        <article class="kaart onthul">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+          <h3>Dag en nacht boeken</h3>
+          <p>Klanten kiezen zelf een behandeling, een kapper en een tijd. Verzetten en annuleren doen ze ook zelf.</p>
+        </article>
+        <article class="kaart onthul">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 13h9"/></svg></span>
+          <h3>Je eigen beheer</h3>
+          <p>Alle afspraken komen binnen in je eigen agenda. Je beheert daar ook het rooster van iedere kapper.</p>
+        </article>
+        <article class="kaart onthul">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Alles geregeld</h3>
+          <p>Hosting, een beveiligde verbinding, onderhoud en updates zitten erbij. Loop je vast, dan helpen we je per mail of telefoon.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok blok-nevel" id="werkt">
+    <div class="wrap">
+      <div class="blok-kop onthul">
+        <span class="etiket">Zo werkt het</span>
+        <h2>Eerst zien, dan pas beslissen.</h2>
+        <p>Je betaalt niets voordat je weet dat het voor jouw zaak werkt.</p>
+      </div>
+      <ol class="stappen">
+        <li class="onthul"><b>1</b><h3>Je vraagt een demo aan</h3><p>Stuur de naam van je zaak. Een Instagram-account of je huidige prijslijst is genoeg om mee te beginnen.</p></li>
+        <li class="onthul"><b>2</b><h3>We bouwen je site</h3><p>In jouw stijl, met je behandelingen, prijzen en kappers erin. Dat kost je niets.</p></li>
+        <li class="onthul"><b>3</b><h3>Je probeert hem uit</h3><p>Tijdens de gratis proefperiode gebruik je de site met echte klanten. Bevalt het niet, dan stop je zonder kosten.</p></li>
+        <li class="onthul"><b>4</b><h3>Je gaat door</h3><p>Voor een vast bedrag per maand. We houden de site in de lucht en helpen je als er iets is.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="blok" id="prijs">
+    <div class="wrap">
+      <div class="blok-kop onthul">
+        <span class="etiket">Prijs</span>
+        <h2>Een vast bedrag per maand.</h2>
+        <p>Je koopt geen website in één keer. Je betaalt per maand, en alles wat je nodig hebt zit erin.</p>
+      </div>
+      <div class="prijzen">
+        <article class="prijskaart actie onthul">
+          <span class="vlag">Introductieactie · voor de eerstvolgende 3 zaken</span>
+          <div class="bedrag"><s>€ 79</s><strong>€ 49</strong><span>per maand</span></div>
+          <p class="bij">De eerste 24 maanden. Daarna € 79 per maand.</p>
+          <a href="#demo" class="btn btn-primair">Vraag je gratis demo aan</a>
+        </article>
+        <article class="prijskaart onthul">
+          <span class="vlag">Standaard</span>
+          <div class="bedrag"><strong>€ 79</strong><span>per maand</span></div>
+          <p class="bij">Geen aanschafbedrag en geen commissie per afspraak.</p>
+          <a href="#demo" class="btn btn-rand">Vraag je gratis demo aan</a>
+        </article>
+      </div>
+      <div class="inbegrepen onthul">
+        <h3>Dit zit er altijd in</h3>
+        <ul>
+          <li>Ontwerp, bouw en inrichting van je site</li>
+          <li>Het online afsprakensysteem</li>
+          <li>Hosting en een beveiligde verbinding</li>
+          <li>Een webadres zoals jouwzaak.flowsmid.nl</li>
+          <li>Onderhoud en beveiligingsupdates</li>
+          <li>Hulp per mail of telefoon</li>
+        </ul>
+        <p class="klein">Bedragen zijn exclusief btw. De looptijd is 24 maanden en daarna steeds 12 maanden. Een eigen domeinnaam, bijvoorbeeld jouwzaak.nl, kost € 25 per maand extra. Aanpassingen aan de site nadat hij live staat kosten € 75 per uur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok blok-nevel" id="verschil">
+    <div class="wrap">
+      <div class="blok-kop onthul">
+        <span class="etiket">Het verschil</span>
+        <h2>Waarom niet gewoon een boekingsplatform?</h2>
+        <p>Een platform kan per maand goedkoper zijn. Je krijgt er alleen geen eigen website voor terug.</p>
+      </div>
+      <div class="verschil onthul">
+        <div class="kolom">
+          <h3>Op een boekingsplatform</h3>
+          <ul>
+            <li>Je staat tussen andere zaken uit de buurt</li>
+            <li>Elke pagina ziet er hetzelfde uit</li>
+            <li>Klanten leren het platform kennen, niet jouw zaak</li>
+          </ul>
+        </div>
+        <div class="kolom wij">
+          <h3>Met je eigen afsprakensite</h3>
+          <ul>
+            <li>Bezoekers zien alleen jouw zaak</li>
+            <li>De site heeft jouw logo, kleuren en foto's</li>
+            <li>De gegevens van je klanten zijn van jou</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok" id="vragen">
+    <div class="wrap smal">
+      <div class="blok-kop onthul">
+        <span class="etiket">Vragen</span>
+        <h2>Goed om te weten.</h2>
+      </div>
+      <div class="vragen onthul">
+        <details>
+          <summary>Zit ik meteen ergens aan vast?</summary>
+          <p>Nee. Je begint met een gratis proefperiode. Wil je niet verder, dan laat je dat voor het einde van die periode per mail weten en betaal je niets. Ga je wel door, dan loopt het abonnement 24 maanden.</p>
+        </details>
+        <details>
+          <summary>Kan de site op mijn eigen domeinnaam?</summary>
+          <p>Ja. Standaard krijg je een adres zoals jouwzaak.flowsmid.nl. Een eigen domeinnaam kost € 25 per maand extra. Heb je er nog geen, dan registreren we hem voor € 35 per jaar.</p>
+        </details>
+        <details>
+          <summary>Wat als ik het ontwerp niet mooi vind?</summary>
+          <p>Dan passen we het één keer kosteloos aan naar jouw wensen. Je ziet de site altijd eerst als demo, voordat je iets beslist.</p>
+        </details>
+        <details>
+          <summary>Wat kan ik zelf aanpassen?</summary>
+          <p>Je afspraken en het rooster van je kappers beheer je zelf. Wil je later iets aan de site zelf veranderen, zoals een nieuwe pagina of een extra functie, dan doen we dat voor € 75 per uur.</p>
+        </details>
+        <details>
+          <summary>Wat gebeurt er na 24 maanden?</summary>
+          <p>Het abonnement loopt door met steeds 12 maanden. Opzeggen kan tot een maand voor het einde van de lopende periode. Je kunt de site ook afkopen en zelf houden: € 595 voor de website, of € 850 met het afsprakensysteem erbij.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="demo">
+    <div class="wrap">
+      <div class="cta-blok onthul">
+        <img class="merk" src="/assets/favicon.svg" alt="" aria-hidden="true" style="filter: brightness(0) invert(1);">
+        <div>
+          <h2>Benieuwd hoe jouw zaak eruitziet?</h2>
+          <p>Stuur de naam van je zaak en we bouwen gratis een demo in jouw stijl. Pas als je zeker weet dat het werkt, ga je door. Mailen kan naar info@flowsmid.nl.</p>
+        </div>
+        <a href="mailto:info@flowsmid.nl?subject=Gratis%20demo%20afsprakensite&amp;body=Naam%20van%20mijn%20zaak%3A%0AInstagram%20of%20website%3A%0ATelefoon%3A" class="btn btn-wit">Vraag je gratis demo aan
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/assets/flowsmid-logo-horizontaal-kleur.svg" alt="Flowsmid">
+    <p>© <span id="jaar">2026</span> Flowsmid · Software op maat voor ondernemers</p>
+    <p>Gevestigd in Spijkenisse · KVK 98349511</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    function opScroll() { nav.classList.toggle('scrolled', window.scrollY > 20); }
+    window.addEventListener('scroll', opScroll, { passive: true });
+    opScroll();
+
+    document.getElementById('jaar').textContent = new Date().getFullYear();
+
+    var items = document.querySelectorAll('.onthul');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('zichtbaar'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var el = e.target;
+          var siblings = Array.prototype.indexOf.call(el.parentNode.children, el);
+          el.style.transitionDelay = Math.min(siblings, 4) * 80 + 'ms';
+          el.classList.add('zichtbaar');
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  /* Titelscherm: deeltjesstroom die naar het beeldmerk trekt, daarna onthulling van de site */
+  (function () {
+    var d = document.documentElement;
+    if (!d.classList.contains('intro-aan')) return;
+    var intro = document.getElementById('intro');
+    var minder = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Slogan woord voor woord
+    var slogan = document.getElementById('introSlogan');
+    var t = 2.7;
+    (function splits(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            var sp = document.createElement('span'); sp.textContent = w;
+            sp.style.animationDelay = t.toFixed(2) + 's'; t += 0.11; frag.appendChild(sp);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { splits(n); }
+      });
+    })(slogan);
+
+    // Canvas
+    var c = document.getElementById('introCanvas'), ctx = c.getContext('2d');
+    var W, H, dpr, deeltjes = [], start = performance.now(), loopt = true, doel = { x: 0, y: 0 };
+    var kleuren = ['196,181,253', '167,139,250', '139,92,246', '96,165,250', '59,130,246'];
+    function maat() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var r = document.getElementById('introStip').getBoundingClientRect();
+      doel.x = r.left + r.width / 2; doel.y = r.top + r.height / 2;
+      ctx.fillStyle = '#0B0A12'; ctx.fillRect(0, 0, W, H);
+    }
+    function nieuw(p) {
+      p = p || {};
+      p.x = Math.random() * W * 1.2 - W * 0.1; p.y = Math.random() * H;
+      p.v = 0.6 + Math.random() * 1.6; p.k = kleuren[(Math.random() * kleuren.length) | 0];
+      p.a = 0.25 + Math.random() * 0.6; p.w = 0.6 + Math.random() * 1.6; p.leven = 0;
+      p.fase = Math.random() * Math.PI * 2;
+      return p;
+    }
+    maat();
+    var aantal = Math.round(Math.min(520, (W * H) / 2600));
+    for (var i = 0; i < aantal; i++) deeltjes.push(nieuw());
+    window.addEventListener('resize', maat);
+
+    var burst = [];
+    function knal() {
+      for (var i = 0; i < 90; i++) {
+        var hoek = Math.random() * Math.PI * 2, snel = 2 + Math.random() * 7;
+        burst.push({ x: doel.x, y: doel.y, vx: Math.cos(hoek) * snel, vy: Math.sin(hoek) * snel, l: 1, k: kleuren[(Math.random() * kleuren.length) | 0] });
+      }
+    }
+    var geknald = false;
+
+    function frame(nu) {
+      if (!loopt) return;
+      var tijd = (nu - start) / 1000;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(11,10,18,0.16)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      // aantrekking naar het beeldmerk groeit tot de stip verschijnt, daarna laat het los
+      var trek = tijd < 1.8 ? Math.min(tijd / 1.8, 1) * 0.9 : Math.max(0, 0.9 - (tijd - 1.8) * 1.2);
+      for (var i = 0; i < deeltjes.length; i++) {
+        var p = deeltjes[i];
+        var hoek = Math.sin(p.y * 0.006 + tijd * 0.6 + p.fase) * 0.6 + Math.cos(p.x * 0.004 - tijd * 0.4) * 0.4;
+        var vx = Math.cos(hoek) * p.v * 1.6, vy = Math.sin(hoek) * p.v;
+        var dx = doel.x - p.x, dy = doel.y - p.y, afst = Math.sqrt(dx * dx + dy * dy) + 1;
+        vx += dx / afst * trek * 3.2; vy += dy / afst * trek * 3.2;
+        var ox = p.x, oy = p.y;
+        p.x += vx; p.y += vy; p.leven++;
+        if (afst < 18 && trek > 0.3) { nieuw(p); p.x = -10; continue; }
+        if (p.x > W + 20 || p.x < -40 || p.y < -20 || p.y > H + 20) { nieuw(p); p.x = -10; continue; }
+        var fade = Math.min(p.leven / 30, 1);
+        ctx.strokeStyle = 'rgba(' + p.k + ',' + (p.a * fade) + ')';
+        ctx.lineWidth = p.w; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      if (!geknald && tijd > 1.8) { geknald = true; knal(); }
+      for (var j = burst.length - 1; j >= 0; j--) {
+        var b = burst[j]; b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96; b.l -= 0.012;
+        if (b.l <= 0) { burst.splice(j, 1); continue; }
+        ctx.fillStyle = 'rgba(' + b.k + ',' + b.l + ')';
+        ctx.beginPath(); ctx.arc(b.x, b.y, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+      // zachte gloed rond het beeldmerk
+      var g = ctx.createRadialGradient(doel.x, doel.y, 0, doel.x, doel.y, 220);
+      var gl = tijd > 1.8 ? Math.max(0, 0.18 - (tijd - 1.8) * 0.04) + 0.04 : 0.04 + trek * 0.08;
+      g.addColorStop(0, 'rgba(96,165,250,' + gl + ')'); g.addColorStop(1, 'rgba(96,165,250,0)');
+      ctx.fillStyle = g; ctx.fillRect(doel.x - 220, doel.y - 220, 440, 440);
+      requestAnimationFrame(frame);
+    }
+    if (!minder) requestAnimationFrame(frame);
+    else {
+      // geen beweging: alles direct tonen
+      intro.querySelectorAll('*').forEach(function (el) { el.style.animation = 'none'; });
+      intro.querySelectorAll('.lijn,.ring').forEach(function (el) { el.style.strokeDashoffset = 0; });
+      document.getElementById('introStip').style.transform = 'scale(1)';
+      var w = intro.querySelector('.intro-woord'); w.style.clipPath = 'none'; w.style.filter = 'none'; w.style.opacity = 1;
+      slogan.querySelectorAll('span').forEach(function (s) { s.style.opacity = 1; s.style.transform = 'none'; s.style.filter = 'none'; });
+      var k = intro.querySelector('.intro-knop'); k.style.opacity = 1; k.style.transform = 'none';
+    }
+
+    var klaar = false;
+    function binnen() {
+      if (klaar) return; klaar = true; document.removeEventListener('keydown', toets);
+      var r = document.getElementById('introStip').getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      intro.style.clipPath = 'circle(150% at ' + cx + 'px ' + cy + 'px)';
+      intro.offsetWidth;
+      intro.classList.add('weg');
+      d.classList.add('site-in');
+      intro.style.clipPath = 'circle(0px at ' + cx + 'px ' + cy + 'px)';
+      setTimeout(function () {
+        loopt = false; window.removeEventListener('resize', maat); d.classList.remove('intro-aan'); intro.remove();
+        setTimeout(function () { d.classList.remove('site-in'); }, 1300);
+      }, minder ? 0 : 1100);
+    }
+    document.getElementById('introIn').addEventListener('click', binnen);
+    document.getElementById('introSkip').addEventListener('click', binnen);
+    function toets(e) { if (e.target && e.target.closest && e.target.closest('a')) return; if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') { e.preventDefault(); binnen(); } }
+    document.addEventListener('keydown', toets);
+    intro.addEventListener('wheel', binnen, { passive: true });
+    if (!minder) setTimeout(binnen, 7500);
+  })();
+</script>
+<script>
+  // nav.mjs: menu rechtsboven, gevuld met de links uit de kop
+  (function () {
+    var nav = document.getElementById('nav'); if (!nav) return;
+    var knop = nav.querySelector('.menu-knop'), paneel = document.getElementById('menuPaneel');
+    if (!knop || !paneel) return;
+    var kaart = paneel.querySelector('.menu-kaart');
+    var links = nav.querySelectorAll('.nav-links a:not(.btn)');
+    var gezien = {};
+    links.forEach(function (a) {
+      var h = a.getAttribute('href'); if (gezien[h]) return; gezien[h] = 1;
+      var k = a.cloneNode(true); k.removeAttribute('class'); kaart.appendChild(k);
+    });
+    var cta = nav.querySelector('.nav-links a.btn-primair');
+    if (cta) { var c = cta.cloneNode(true); c.textContent = 'Vraag een gratis pilot aan'; kaart.appendChild(c); }
+    var open = false, timer;
+    function zet(aan) {
+      if (aan === open) return; open = aan; clearTimeout(timer);
+      knop.setAttribute('aria-expanded', String(aan));
+      knop.setAttribute('aria-label', aan ? 'Menu sluiten' : 'Menu openen');
+      if (aan) { paneel.hidden = false; void paneel.offsetWidth; nav.classList.add('menu-open'); }
+      else { nav.classList.remove('menu-open'); timer = setTimeout(function () { if (!open) paneel.hidden = true; }, 220); }
+    }
+    knop.addEventListener('click', function (e) { e.stopPropagation(); zet(!open); });
+    kaart.addEventListener('click', function (e) { if (e.target.closest('a')) zet(false); });
+    document.addEventListener('click', function (e) { if (open && !nav.contains(e.target)) zet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { zet(false); knop.focus(); } });
+    window.addEventListener('resize', function () { if (open && window.innerWidth > 1000) zet(false); });
+  })();
+</script>
+</body>
+</html>
