@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MTF Socials</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MTF Socials">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--inkt:#0b0b11;--vlak:#15141c;--vlak2:#1d1b26;--lijn:rgba(255,202,89,.22);--goud:#ffca59;--goud2:#f2b43c;--tekst:#f3ead8;--zacht:#bdb5a8;--rood:#b01214;--groen:#3fae6a;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--inkt);color:var(--tekst);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100%}
+body{padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom));background:radial-gradient(ellipse 100% 40% at 50% 0,rgba(148,12,13,.22),transparent 70%),var(--inkt);background-attachment:fixed}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--goud);margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* Intro: speelt bij elk bezoek */
+#intro{position:fixed;inset:0;z-index:50;background:#08080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease,visibility .5s}
+#intro.weg{opacity:0;visibility:hidden}
+#intro img{width:128px;height:128px;border-radius:50%;object-fit:cover;animation:logoIn .9s cubic-bezier(.2,.9,.3,1.2) both;box-shadow:0 0 0 2px var(--goud),0 0 60px rgba(255,202,89,.35)}
+#intro .naam{font-family:var(--serif);font-size:34px;color:var(--goud);animation:op .7s .35s both}
+#intro .streep{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--goud),transparent);animation:streep .9s .5s forwards}
+#intro .onder{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--zacht);animation:op .7s .7s both}
+@keyframes logoIn{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes op{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes streep{to{width:220px}}
+@media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* Inloggen */
+#login{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center;gap:18px;padding-top:30px}
+#login .kop{text-align:center}
+#login .kop img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 2px var(--goud)}
+#login h1{font-size:34px;margin-top:10px}
+#login p{color:var(--zacht);margin:6px 0 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-size:14px;color:var(--zacht)}
+input[type=email],input[type=password]{background:var(--vlak);border:1px solid var(--lijn);border-radius:14px;padding:14px 16px;font-size:17px;color:var(--tekst);width:100%;outline:none}
+input:focus{border-color:var(--goud)}
+.knop{border:0;border-radius:999px;padding:14px 22px;min-height:50px;font-weight:700;font-size:16px;background:linear-gradient(180deg,#ffd77d,var(--goud2));color:#1a1206;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.knop.lijn{background:none;border:1px solid var(--goud);color:var(--goud)}
+.knop.stil{background:var(--vlak2);color:var(--tekst);border:1px solid var(--lijn)}
+.knop.klein{min-height:40px;padding:8px 16px;font-size:14px}
+.knop:disabled{opacity:.55}
+.knop.goed{background:var(--groen);color:#fff}
+.fout{color:#ff9d93;font-size:14px;min-height:1.2em;margin:0}
+
+/* Kop */
+header.balk{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+header.balk img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px var(--goud)}
+header.balk h1{font-size:24px;line-height:1.1}
+header.balk small{display:block;color:var(--zacht);font-size:13px}
+
+/* Kaarten */
+.kaart{background:var(--vlak);border:1px solid var(--lijn);border-radius:20px;padding:16px;margin:14px 0}
+.kaart h2{font-size:25px;line-height:1.15}
+.kaart h3{font-size:18px;margin-bottom:8px}
+.etiket{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--goud);border:1px solid var(--lijn);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.etiket.goed{color:#7be0a2;border-color:rgba(123,224,162,.4)}
+.etiket.grijs{color:var(--zacht)}
+.zacht{color:var(--zacht);font-size:14px;margin:6px 0 0}
+.beeld{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px 6px;-webkit-overflow-scrolling:touch}
+.beeld figure{flex:none;width:72%;margin:0;scroll-snap-align:center}
+.beeld figure.story{width:50%}
+.beeld img{display:block;width:100%;border-radius:14px;border:1px solid var(--lijn);background:#000}
+.beeld figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--zacht)}
+.tekstblok{background:var(--vlak2);border:1px solid var(--lijn);border-radius:16px;padding:14px;margin-top:12px}
+.tekstblok .boven{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tekstblok strong{font-size:14px;color:var(--goud);letter-spacing:.04em}
+.tekstblok pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;color:var(--tekst);user-select:text;-webkit-user-select:text}
+.rij{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rij .knop{flex:1 1 140px}
+ol.stappen{margin:8px 0 0;padding-left:20px;color:var(--tekst);font-size:15px}
+ol.stappen li{margin:5px 0}
+.acties label{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--tekst);padding:10px 0;border-top:1px solid var(--lijn)}
+.acties label:first-of-type{border-top:0}
+.acties input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--goud);background:none;margin:0;display:grid;place-items:center}
+.acties input:checked{background:var(--goud)}
+.acties input:checked::after{content:"✓";color:#1a1206;font-weight:700;font-size:16px}
+.acties input:checked+span{color:var(--zacht);text-decoration:line-through}
+.tip{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--zacht);margin-top:12px}
+.tip b{color:var(--tekst);font-weight:600}
+.lijst button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--vlak);border:1px solid var(--lijn);border-radius:16px;padding:10px;margin:10px 0}
+.lijst img{width:56px;height:70px;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.lijst b{display:block;font-family:var(--serif);font-weight:400;color:var(--goud);font-size:17px;line-height:1.2}
+.lijst small{color:var(--zacht)}
+.schakel{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.schakel input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:31px;border-radius:999px;background:#5a5866;position:relative;margin:0;transition:background .15s}
+.schakel input::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:transform .15s}
+.schakel input:checked{background:var(--groen)}
+.schakel input:checked::after{transform:translateX(21px)}
+.melding{background:rgba(255,202,89,.1);border:1px solid var(--lijn);border-radius:16px;padding:12px 14px;margin:14px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+
+nav.onder{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--lijn);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
+nav.onder button{flex:1;background:none;border:0;padding:8px 4px;color:var(--zacht);font-size:12px;display:grid;justify-items:center;gap:3px;border-radius:12px}
+nav.onder svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.onder button[aria-current=page]{color:var(--goud)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--goud);color:#1a1206;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:30;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.aan{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><img src="logo.png" alt=""><div class="naam">MTF Socials</div><div class="streep"></div><div class="onder">Mom’s Thai Food</div></div>
+
+<main class="wrap">
+  <section id="login" hidden>
+    <div class="kop"><img src="logo.png" alt=""><h1>MTF Socials</h1><p>Elke dag een post voor Instagram en Facebook.</p></div>
+    <form id="loginForm" autocomplete="on">
+      <label>E-mailadres<input type="email" id="email" name="email" autocomplete="username" inputmode="email" required></label>
+      <label>Wachtwoord<input type="password" id="wachtwoord" name="password" autocomplete="current-password" required></label>
+      <p class="fout" id="loginFout" role="alert"></p>
+      <button class="knop" type="submit">Inloggen</button>
+      <p class="zacht" style="text-align:center">Log in met je account van Mom’s Thai Food, hetzelfde als voor het beheer.</p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <header class="balk"><img src="logo.png" alt=""><div><h1>MTF Socials</h1><small id="groet"></small></div></header>
+    <div id="vandaag"></div>
+    <div id="eerder" hidden></div>
+    <div id="instellingen" hidden></div>
+  </section>
+</main>
+
+<nav class="onder" id="nav" hidden>
+  <button data-tab="vandaag" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Vandaag</button>
+  <button data-tab="eerder"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Eerder</button>
+  <button data-tab="instellingen"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 004 0"/></svg>Meldingen</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{
+const SUPA='https://uywydquzvdbpfjjrwsbt.supabase.co', SLEUTEL='sb_publishable_J1Ewyl4he9-KRj_jv8fIPA_S8vZ2v5_';
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bewaar={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let sessie=bewaar.get('mtf_socials_sessie'), data=null, tab='vandaag', open=null, push={laden:true};
+
+/* Intro bij elk bezoek */
+setTimeout(()=>$('#intro').classList.add('weg'),1900);
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('aan');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('aan'),2200);}
+
+/* ---------- Inloggen ---------- */
+async function auth(pad,body){
+  let r;try{r=await fetch(SUPA+'/auth/v1/'+pad,{method:'POST',headers:{'Content-Type':'application/json',apikey:SLEUTEL},body:JSON.stringify(body)});}catch{throw Error('Geen verbinding. Probeer het zo opnieuw.');}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(r.status===400?'E-mailadres of wachtwoord klopt niet.':(d.msg||d.error_description||'Inloggen lukt nu niet.'));
+  return d;
+}
+function zetSessie(d){sessie=d?{a:d.access_token,r:d.refresh_token,tot:Date.now()+(d.expires_in||3600)*1000}:null;bewaar.set('mtf_socials_sessie',sessie);}
+let verversen=null;
+async function token(){
+  if(!sessie)return '';
+  if(Date.now()<sessie.tot-60000)return sessie.a;
+  verversen??=auth('token?grant_type=refresh_token',{refresh_token:sessie.r}).then(zetSessie).catch(()=>zetSessie(null)).finally(()=>verversen=null);
+  await verversen;return sessie?.a||'';
+}
+async function roep(functie,actie,extra={}){
+  const t=await token();if(!t){toonLogin();throw Error('Log opnieuw in.');}
+  let r;try{r=await fetch(SUPA+'/functions/v1/'+functie,{method:'POST',headers:{'Content-Type':'application/json',apikey:SLEUTEL,Authorization:'Bearer '+t},body:JSON.stringify({actie,...extra})});}catch{throw Error('Geen verbinding. Probeer het zo opnieuw.');}
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401){zetSessie(null);toonLogin();throw Error('Log opnieuw in.');}
+  if(!r.ok||d.fout)throw Error(d.fout||'Er ging iets mis. Probeer het opnieuw.');
+  return d;
+}
+function toonLogin(){$('#app').hidden=true;$('#nav').hidden=true;$('#login').hidden=false;}
+$('#loginForm').onsubmit=async e=>{
+  e.preventDefault();const b=e.submitter||$('#loginForm button');b.disabled=true;$('#loginFout').textContent='';
+  try{zetSessie(await auth('token?grant_type=password',{email:$('#email').value.trim(),password:$('#wachtwoord').value}));$('#wachtwoord').value='';await start();}
+  catch(err){$('#loginFout').textContent=err.message;}
+  b.disabled=false;
+};
+
+/* ---------- Gegevens ---------- */
+const datumTekst=d=>new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long'}).format(new Date(d+'T12:00:00'));
+async function laad(stil){
+  try{data=await roep('mtf-socials','lijst');teken();}
+  catch(e){if(!stil&&sessie)$('#vandaag').innerHTML=`<div class="kaart"><p class="fout">${esc(e.message)}</p><div class="rij"><button class="knop lijn" id="opnieuw">Opnieuw proberen</button></div></div>`,$('#opnieuw').onclick=()=>laad();}
+}
+async function start(){
+  if(!sessie)return toonLogin();
+  $('#login').hidden=true;$('#app').hidden=false;$('#nav').hidden=false;
+  $('#vandaag').innerHTML='<div class="kaart"><p class="zacht">Laden…</p></div>';
+  await laad();
+  if(sessie){$('#groet').textContent=data?.naam?'Hoi '+data.naam.split(' ')[0]:'';pushLaad();}
+}
+
+/* ---------- Post tonen ---------- */
+function captionIG(p){return [p.caption_instagram,p.hashtags].filter(Boolean).join('\n\n');}
+function blok(titel,tekst,id){return tekst?`<div class="tekstblok"><div class="boven"><strong>${esc(titel)}</strong><button class="knop klein" data-kopieer="${id}">Kopieer</button></div><pre id="${id}">${esc(tekst)}</pre></div>`:'';}
+function postHtml(p,isVandaag){
+  const st=p.status==='geplaatst'?`<span class="etiket goed">Geplaatst${p.geplaatst_door?' door '+esc(p.geplaatst_door.split(' ')[0]):''}</span>`:p.status==='overgeslagen'?'<span class="etiket grijs">Overgeslagen</span>':`<span class="etiket">${isVandaag?'Post van vandaag':'Nog niet geplaatst'}</span>`;
+  const beelden=p.bestanden.map((b,i)=>`<figure class="${b.soort==='story'?'story':''}"><img src="${esc(b.adres)}" alt="${esc(b.soort==='story'?'Artwork voor je story':'Artwork voor de feed')}" loading="lazy"><figcaption><span>${b.soort==='story'?'Story':'Feed · Instagram en Facebook'}</span><button class="knop klein" data-bewaar="${i}">Bewaar</button></figcaption></figure>`).join('');
+  const acties=(p.acties||[]).length?`<div class="kaart acties"><h3>Vandaag ook even doen</h3>${p.acties.map((a,i)=>`<label><input type="checkbox" data-actie="${i}" ${a.gedaan?'checked':''}><span>${esc(a.tekst)}</span></label>`).join('')}</div>`:'';
+  return `<div class="kaart" data-post="${esc(p.id)}">
+    ${st}<h2>${esc(p.titel)}</h2><p class="zacht">${esc(datumTekst(p.datum))}</p>
+    <div class="beeld">${beelden}</div>
+    ${blok('Tekst voor Instagram',captionIG(p),'t-ig')}
+    ${blok('Tekst voor Facebook',p.caption_facebook,'t-fb')}
+    ${blok('Tekst op je story',p.story_tekst,'t-st')}
+    ${p.beste_tijd?`<div class="tip"><span>🕒</span><span><b>Beste moment:</b> ${esc(p.beste_tijd)}</span></div>`:''}
+    ${p.uitleg?`<div class="tip"><span>💡</span><span>${esc(p.uitleg)}</span></div>`:''}
+    <div class="rij"><a class="knop lijn" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram</a><a class="knop lijn" href="https://www.facebook.com/" target="_blank" rel="noopener">Open Facebook</a></div>
+    <div class="rij">${p.status==='geplaatst'?'<button class="knop stil" data-status="nieuw">Toch nog niet geplaatst</button>':`<button class="knop" data-status="geplaatst">Geplaatst ✓</button>${p.status==='overgeslagen'?'':'<button class="knop stil" data-status="overgeslagen">Sla over</button>'}`}</div>
+  </div>${acties}
+  <div class="kaart"><h3>Zo plaats je de post</h3><ol class="stappen"><li>Tik bij het artwork op <b>Bewaar</b> en kies <b>Bewaar afbeelding</b>.</li><li>Tik bij de tekst op <b>Kopieer</b>.</li><li>Open Instagram, kies de afbeelding en plak de tekst.</li><li>Zet in Instagram “Deel op Facebook” aan, of plaats hem daar apart.</li><li>Deel de story-versie in je story en tik hier op <b>Geplaatst</b>.</li></ol></div>`;
+}
+function koppel(el,p){
+  el.querySelectorAll('[data-kopieer]').forEach(b=>b.onclick=()=>kopieer(el.querySelector('#'+b.dataset.kopieer).textContent,b));
+  el.querySelectorAll('[data-bewaar]').forEach(b=>b.onclick=()=>bewaarBeeld(p.bestanden[+b.dataset.bewaar],b));
+  el.querySelectorAll('[data-status]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const d=await roep('mtf-socials','status',{id:p.id,status:b.dataset.status});Object.assign(p,d.post);toast(b.dataset.status==='geplaatst'?'Top, staat genoteerd!':'Bijgewerkt');teken();}catch(e){toast(e.message);b.disabled=false;}});
+  el.querySelectorAll('[data-actie]').forEach(c=>c.onchange=async()=>{try{const d=await roep('mtf-socials','actie',{id:p.id,index:+c.dataset.actie,gedaan:c.checked});p.acties=d.acties;}catch(e){c.checked=!c.checked;toast(e.message);}});
+}
+async function kopieer(tekst,knop){
+  let ok=false;
+  try{await navigator.clipboard.writeText(tekst);ok=true;}catch{
+    const t=document.createElement('textarea');t.value=tekst;t.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.append(t);t.focus();t.select();try{ok=document.execCommand('copy');}catch{}t.remove();
+  }
+  if(ok){const oud=knop.textContent;knop.textContent='Gekopieerd ✓';knop.classList.add('goed');setTimeout(()=>{knop.textContent=oud;knop.classList.remove('goed');},1800);}
+  else toast('Kopiëren lukt niet. Houd de tekst ingedrukt en kies Kopieer.');
+}
+async function bewaarBeeld(b,knop){
+  knop.disabled=true;
+  try{
+    const r=await fetch(b.adres);if(!r.ok)throw 0;
+    const blob=await r.blob(),file=new File([blob],b.naam,{type:b.mime||blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){if(e?.name!=='AbortError')throw e;}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.naam;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Gedownload');}
+  }catch{toast('Bewaren lukt niet. Houd de afbeelding ingedrukt en kies Bewaar.');}
+  knop.disabled=false;
+}
+
+function teken(){
+  if(!data)return;
+  const posts=data.posts,vandaag=posts.filter(p=>p.datum===data.vandaag),v=$('#vandaag');
+  const meld=!push.laden&&!push.aan?`<div class="melding"><span>Krijg een melding zodra de post klaarstaat.</span><button class="knop klein" id="naarMeld">Zet aan</button></div>`:'';
+  if(vandaag.length){v.innerHTML=meld+postHtml(vandaag[0],true);koppel(v,vandaag[0]);}
+  else{
+    const klaar=posts.find(p=>p.status==='nieuw');
+    v.innerHTML=meld+`<div class="kaart"><span class="etiket grijs">${esc(datumTekst(data.vandaag))}</span><h2>De post van vandaag komt eraan</h2><p class="zacht">Elke dag rond 10:00 staat hier een nieuwe post met artwork en tekst klaar. Je krijgt een melding zodra het zover is.</p><div class="rij"><button class="knop lijn" id="ververs">Kijk opnieuw</button></div></div>`+(klaar?'<p class="zacht" style="margin:18px 4px 0">Deze stond nog klaar:</p>'+postHtml(klaar,false):'');
+    $('#ververs').onclick=()=>laad();if(klaar)koppel(v,klaar);
+  }
+  const nm=$('#naarMeld');if(nm)nm.onclick=()=>kies('instellingen');
+  /* Eerder */
+  const e=$('#eerder'),rest=posts.filter(p=>p.datum!==data.vandaag);
+  if(open&&rest.some(p=>p.id===open)){const p=rest.find(p=>p.id===open);e.innerHTML=`<div class="rij" style="margin-top:6px"><button class="knop stil klein" id="terug" style="flex:none">‹ Terug</button></div>`+postHtml(p,false);koppel(e,p);$('#terug').onclick=()=>{open=null;teken();};}
+  else e.innerHTML=`<div class="kaart"><h3>Eerdere posts</h3><p class="zacht">${rest.length?'Tik op een post om het artwork en de tekst opnieuw te pakken.':'Hier komen de posts van eerdere dagen te staan.'}</p></div><div class="lijst">${rest.map(p=>`<button data-open="${esc(p.id)}">${p.bestanden[0]?`<img src="${esc(p.bestanden[0].adres)}" alt="" loading="lazy">`:''}<span><b>${esc(p.titel)}</b><small>${esc(datumTekst(p.datum))} · ${p.status==='geplaatst'?'geplaatst':p.status==='overgeslagen'?'overgeslagen':'nog niet geplaatst'}</small></span></button>`).join('')}</div>`;
+  e.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{open=b.dataset.open;teken();scrollTo(0,0);});
+  tekenPush();
+}
+function kies(t){tab=t;open=null;for(const n of ['vandaag','eerder','instellingen'])$('#'+n).hidden=n!==t;document.querySelectorAll('nav.onder button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));teken();scrollTo(0,0);}
+document.querySelectorAll('nav.onder button').forEach(b=>b.onclick=()=>kies(b.dataset.tab));
+
+/* ---------- Meldingen ---------- */
+const alsApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const kanPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const sleutelBytes=s=>{const t=s.replace(/-/g,'+').replace(/_/g,'/'),b=atob(t+'='.repeat((4-t.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));};
+let reg=null;
+async function pushLaad(){
+  push={laden:true};
+  try{
+    if(kanPush()){
+      reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+      const abo=Notification.permission==='granted'?await reg.pushManager.getSubscription():null;
+      const d=await roep('mtf-push','status',abo?{endpoint:abo.endpoint}:{});
+      push={sleutel:d.sleutel,abo,aan:!!(abo&&d.aan&&d.prefs?.social),mag:d.soorten.some(s=>s.id==='social')};
+    }else push={kan:false};
+  }catch(e){push={fout:e.message};}
+  push.laden=false;teken();
+}
+function tekenPush(){
+  const el=$('#instellingen');let h;
+  if(push.laden)h='<div class="kaart"><p class="zacht">Laden…</p></div>';
+  else if(push.kan===false)h=isIOS()&&!alsApp()
+    ?'<div class="kaart"><h3>Zet de app eerst op je beginscherm</h3><p class="zacht">Op een iPhone werken meldingen alleen in de app op je beginscherm.</p><ol class="stappen"><li>Open deze pagina in <b>Safari</b>.</li><li>Tik onderin op <b>Deel</b> (het vierkantje met de pijl omhoog).</li><li>Kies <b>Zet op beginscherm</b> en tik op Voeg toe.</li><li>Open MTF Socials vanaf je beginscherm, log in en zet hier de meldingen aan.</li></ol></div>'
+    :'<div class="kaart"><h3>Meldingen werken hier niet</h3><p class="zacht">'+(isIOS()?'Werk je iPhone bij naar iOS 16.4 of nieuwer.':'Deze browser ondersteunt geen meldingen. Gebruik Safari, Chrome of Edge.')+'</p></div>';
+  else{
+    const geweigerd=kanPush()&&Notification.permission==='denied';
+    h=`<div class="kaart"><label class="schakel"><span><b style="color:var(--tekst);font-size:16px">Melding bij een nieuwe post</b><span class="zacht" style="display:block;margin:2px 0 0">${push.aan?'Staat aan op dit apparaat.':geweigerd?'Geblokkeerd in de instellingen van dit apparaat.':'Staat uit op dit apparaat.'}</span></span><input type="checkbox" id="pushAan" ${push.aan?'checked':''} ${geweigerd||push.bezig?'disabled':''} aria-label="Melding bij een nieuwe post"></label>
+    ${geweigerd?`<p class="zacht">${isIOS()?'Ga naar Instellingen, Meldingen, kies MTF Socials en zet “Sta meldingen toe” aan.':'Sta meldingen voor deze website toe via het slotje in de adresbalk.'}</p>`:''}
+    <p class="fout" role="alert">${esc(push.fout||'')}</p>
+    ${push.aan?'<div class="rij"><button class="knop lijn klein" id="pushTest">Stuur een testmelding</button></div>':''}</div>`;
+  }
+  el.innerHTML=h+`<div class="kaart"><h3>Account</h3><p class="zacht">${data?.naam?'Ingelogd als '+esc(data.naam)+'.':''} De post komt elke dag rond 10:00.</p><div class="rij"><button class="knop stil klein" id="uit">Uitloggen</button></div></div>`;
+  $('#uit').onclick=async()=>{const t=sessie?.a;zetSessie(null);data=null;toonLogin();if(t)fetch(SUPA+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SLEUTEL,Authorization:'Bearer '+t}}).catch(()=>{});};
+  const s=$('#pushAan');if(s)s.onchange=()=>s.checked?pushAan():pushUit();
+  const t=$('#pushTest');if(t)t.onclick=async()=>{t.disabled=true;try{await roep('mtf-push','test',{endpoint:push.abo.endpoint});toast('Testmelding verstuurd');}catch(e){toast(e.message);}t.disabled=false;};
+}
+function pushAan(){
+  /* De vraag om toestemming moet direct op de tik volgen (eis van iOS). */
+  const vraag=Notification.requestPermission();push.bezig=true;push.fout='';
+  (async()=>{
+    try{
+      const toestemming=await vraag;
+      if(toestemming!=='granted')throw Error(toestemming==='denied'?'Je hebt meldingen geweigerd. Sta ze toe in de instellingen van je apparaat.':'Je hebt nog geen toestemming gegeven voor meldingen.');
+      const sleutel=sleutelBytes(push.sleutel);
+      let abo=await reg.pushManager.getSubscription();
+      if(abo){const oud=abo.options?.applicationServerKey?new Uint8Array(abo.options.applicationServerKey):null;if(oud&&(oud.length!==sleutel.length||oud.some((b,i)=>b!==sleutel[i]))){await abo.unsubscribe();abo=null;}}
+      if(!abo)abo=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:sleutel});
+      const d=await roep('mtf-push','aanmelden',{abonnement:abo.toJSON(),apparaat:'MTF Socials · '+navigator.userAgent,prefs:{social:true}});
+      if(!d.prefs?.social)throw Error('Dit account mag geen meldingen over de socials krijgen.');
+      push.abo=abo;push.aan=true;toast('Meldingen staan aan');
+    }catch(e){push.fout=e.message||'Er ging iets mis.';push.aan=false;}
+    push.bezig=false;teken();
+  })();
+}
+async function pushUit(){
+  push.bezig=true;push.fout='';
+  try{const abo=push.abo||(reg&&await reg.pushManager.getSubscription());if(abo){await roep('mtf-push','afmelden',{endpoint:abo.endpoint});await abo.unsubscribe().catch(()=>{});}push.abo=null;push.aan=false;}
+  catch(e){push.fout=e.message;}
+  push.bezig=false;teken();
+}
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sessie&&data)laad(true);});
+start();
+})();
+</script>
+</body>
+</html>

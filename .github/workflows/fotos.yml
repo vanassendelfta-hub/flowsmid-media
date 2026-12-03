@@ -1,0 +1,47 @@
+# Haalt de echte gerechtfoto's van het menu van Mom's Thai Food op en zet ze in beeld/menu/,
+# zodat de dagelijkse taak ze kan gebruiken voor het artwork. Start door beeld/menu/.sync te wijzigen.
+name: MTF menufoto's bijwerken
+on:
+  workflow_dispatch:
+  push:
+    branches: [mtf-socials]
+    paths: ['beeld/menu/.sync', '.github/workflows/fotos.yml']
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: mtf-socials }
+      - name: Foto's ophalen
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, urllib.request
+          basis = "https://uywydquzvdbpfjjrwsbt.supabase.co"
+          sleutel = "sb_publishable_J1Ewyl4he9-KRj_jv8fIPA_S8vZ2v5_"   # openbare sleutel, staat ook in de website
+          req = urllib.request.Request(basis + "/rest/v1/menu_items?select=id,name,category,price,image_url&active=eq.true", headers={"apikey": sleutel, "Authorization": "Bearer " + sleutel})
+          menu = json.load(urllib.request.urlopen(req, timeout=30))
+          doel = pathlib.Path("beeld/menu"); doel.mkdir(parents=True, exist_ok=True)
+          lijst = []
+          for m in menu:
+              url = m.get("image_url") or ""
+              if not url.startswith(basis + "/storage/v1/object/public/menu-images/"): continue
+              ext = (re.search(r"\.(jpg|jpeg|png|webp)$", url, re.I) or [None, "jpg"])[1].lower()
+              naam = re.sub(r"[^a-z0-9-]", "", m["id"].lower()) + "." + ext
+              try:
+                  data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "mtf-socials"}), timeout=60).read()
+              except Exception as e:
+                  print("overgeslagen", m["id"], e); continue
+              if len(data) < 2000 or len(data) > 8_000_000: continue
+              (doel / naam).write_bytes(data)
+              lijst.append({"id": m["id"], "naam": m["name"], "bestand": "beeld/menu/" + naam})
+          (doel / "index.json").write_text(json.dumps(sorted(lijst, key=lambda x: x["naam"]), ensure_ascii=False, indent=1) + "\n")
+          print(len(lijst), "foto's")
+          PY
+      - name: Vastleggen
+        run: |
+          git config user.name "mtf-socials"
+          git config user.email "actions@users.noreply.github.com"
+          git add beeld/menu
+          git diff --cached --quiet || (git commit -m "Menufoto's bijgewerkt" && git push)
