@@ -35,7 +35,7 @@ Alleen als de ingebouwde browser van de Claude-app bereikbaar is (tools `mcp__re
 - Feiten komen alleen uit deze bronnen:
   - de kapperspagina: branch `sites-kappers`, bestand `sites/kappers/bron/pagina.html` (live op kappers.flowsmid.nl);
   - prijs en voorwaarden: `select code, maandbedrag, maandbedrag_na_looptijd, looptijd_maanden, max_plekken from flowsmid.contract_sjablonen where actief;`
-  - is de actie nog open: `select count(*) from flowsmid.contracten where sjabloon = 'lease-aanbieding' and status not in ('concept','vervallen');` vergelijken met `max_plekken`. Vol: de actie niet meer noemen.
+  - is de actie nog open: `select count(*) from flowsmid.contracten where sjabloon = 'lease-aanbieding' and status in ('Verstuurd','Getekend');` vergelijken met `max_plekken`. Vol: de actie niet meer noemen.
 - Noem je een prijs, dan de normale prijs en de actie samen, exclusief btw.
 - Niet verzinnen: geen reviews, klanten, aantallen, resultaten of garanties. Geen concurrenten bij naam.
 - `voorbeeld`: alleen de algemene demo (`beeld/tel-jouwlogo.png`, kapperdemo.flowsmid.nl) of werk voor een echte klant. Een zaak waarvoor alleen een demo of concept is gemaakt (een prospect) komt niet met naam, logo of beeld in een post.
