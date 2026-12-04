@@ -100,6 +100,28 @@ ol.stappen li{margin:5px 0}
 .schakel input:checked::after{transform:translateX(21px)}
 .melding{background:rgba(255,202,89,.1);border:1px solid var(--lijn);border-radius:16px;padding:12px 14px;margin:14px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
 
+/* Video aanvragen */
+.keuze{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.keuze button{text-align:left;background:var(--vlak2);border:1.5px solid var(--lijn);border-radius:16px;padding:12px;color:var(--tekst);display:grid;gap:4px;align-content:start}
+.keuze button b{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--goud);line-height:1.2}
+.keuze button small{color:var(--zacht);font-size:13px;line-height:1.35}
+.keuze button[aria-pressed=true]{border-color:var(--goud);background:rgba(255,202,89,.1)}
+.veld{display:grid;gap:6px;font-size:14px;color:var(--zacht);margin-top:14px}
+select,textarea{font:inherit;font-size:16px;color:var(--tekst);background:var(--vlak2);border:1px solid var(--lijn);border-radius:14px;padding:12px 14px;width:100%;outline:none}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--goud) 50%),linear-gradient(135deg,var(--goud) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+textarea{min-height:92px;resize:vertical}
+select:focus,textarea:focus{border-color:var(--goud)}
+.gekozen{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.gekozen li{display:flex;align-items:center;gap:10px;background:var(--vlak2);border:1px solid var(--lijn);border-radius:12px;padding:8px 8px 8px 12px;font-size:14px}
+.gekozen li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gekozen li small{color:var(--zacht);flex:none}
+.gekozen li button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--lijn);background:none;color:var(--zacht);font-size:18px;line-height:1}
+.voortgang{height:8px;border-radius:999px;background:var(--vlak2);overflow:hidden;margin-top:12px}
+.voortgang i{display:block;height:100%;width:0;background:var(--goud);transition:width .2s}
+.film{display:block;width:100%;max-width:300px;margin:14px auto 0;border-radius:14px;border:1px solid var(--lijn);background:#000;aspect-ratio:9/16}
+.etiket.bezig{color:#9fd0ff;border-color:rgba(159,208,255,.4)}
+.etiket.mis{color:#ff9d93;border-color:rgba(255,157,147,.4)}
+
 nav.onder{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--lijn);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
 nav.onder button{flex:1;background:none;border:0;padding:8px 4px;color:var(--zacht);font-size:12px;display:grid;justify-items:center;gap:3px;border-radius:12px}
 nav.onder svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -127,6 +149,7 @@ nav.onder button[aria-current=page]{color:var(--goud)}
     <header class="balk"><img src="logo.png" alt=""><div><h1>MTF Socials</h1><small id="groet"></small></div></header>
     <div id="vandaag"></div>
     <div id="eerder" hidden></div>
+    <div id="video" hidden><div id="videoForm"></div><div id="videoLijst"></div></div>
     <div id="instellingen" hidden></div>
   </section>
 </main>
@@ -134,6 +157,7 @@ nav.onder button[aria-current=page]{color:var(--goud)}
 <nav class="onder" id="nav" hidden>
   <button data-tab="vandaag" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Vandaag</button>
   <button data-tab="eerder"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Eerder</button>
+  <button data-tab="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/></svg>Video</button>
   <button data-tab="instellingen"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 004 0"/></svg>Meldingen</button>
 </nav>
 <div id="toast" role="status"></div>
@@ -237,7 +261,7 @@ async function bewaarBeeld(b,knop){
     const blob=await r.blob(),file=new File([blob],b.naam,{type:b.mime||blob.type});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});}catch(e){if(e?.name!=='AbortError')throw e;}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.naam;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Gedownload');}
-  }catch{toast('Bewaren lukt niet. Houd de afbeelding ingedrukt en kies Bewaar.');}
+  }catch{toast((b.mime||'').startsWith('video')?'Bewaren lukt niet. Probeer het opnieuw met wifi aan.':'Bewaren lukt niet. Houd de afbeelding ingedrukt en kies Bewaar.');}
   knop.disabled=false;
 }
 
@@ -257,10 +281,114 @@ function teken(){
   if(open&&rest.some(p=>p.id===open)){const p=rest.find(p=>p.id===open);e.innerHTML=`<div class="rij" style="margin-top:6px"><button class="knop stil klein" id="terug" style="flex:none">‹ Terug</button></div>`+postHtml(p,false);koppel(e,p);$('#terug').onclick=()=>{open=null;teken();};}
   else e.innerHTML=`<div class="kaart"><h3>Eerdere posts</h3><p class="zacht">${rest.length?'Tik op een post om het artwork en de tekst opnieuw te pakken.':'Hier komen de posts van eerdere dagen te staan.'}</p></div><div class="lijst">${rest.map(p=>`<button data-open="${esc(p.id)}">${p.bestanden[0]?`<img src="${esc(p.bestanden[0].adres)}" alt="" loading="lazy">`:''}<span><b>${esc(p.titel)}</b><small>${esc(datumTekst(p.datum))} · ${p.status==='geplaatst'?'geplaatst':p.status==='overgeslagen'?'overgeslagen':'nog niet geplaatst'}</small></span></button>`).join('')}</div>`;
   e.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{open=b.dataset.open;teken();scrollTo(0,0);});
+  tekenVideos();
   tekenPush();
 }
-function kies(t){tab=t;open=null;for(const n of ['vandaag','eerder','instellingen'])$('#'+n).hidden=n!==t;document.querySelectorAll('nav.onder button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));teken();scrollTo(0,0);}
+function kies(t){tab=t;open=null;for(const n of ['vandaag','eerder','video','instellingen'])$('#'+n).hidden=n!==t;if(t==='video')tekenVideoForm();document.querySelectorAll('nav.onder button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));teken();scrollTo(0,0);}
 document.querySelectorAll('nav.onder button').forEach(b=>b.onclick=()=>kies(b.dataset.tab));
+
+/* ---------- Video aanvragen ---------- */
+let vf={soort:'reel',onderwerp:'',wens:'',files:[],bezig:false,fout:''};
+const mb=n=>n>=1048576?(n/1048576).toFixed(n>=10485760?0:1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' kB';
+const mimeVan=f=>f.type||({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',heif:'image/heif',mp4:'video/mp4',mov:'video/quicktime'}[(f.name.split('.').pop()||'').toLowerCase()]||'');
+function tekenVideoForm(){
+  const el=$('#videoForm');if(!data||vf.bezig)return;
+  const max=data.video||{maxBestanden:6,maxGrootte:52428800,soorten:[]};
+  const groepen={};(data.gerechten||[]).forEach(g=>(groepen[g.groep||'Overig']??=[]).push(g.naam));
+  const opties=Object.entries(groepen).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(n=>`<option${n===vf.onderwerp?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`).join('');
+  const reel=vf.soort==='reel';
+  el.innerHTML=`<div class="kaart"><h2>Vraag een video aan</h2><p class="zacht">Kies wat je wilt. Meestal staat de video binnen een uur klaar (tussen 9:00 en 21:00) en krijg je een melding.</p>
+    <div class="keuze"><button type="button" data-soort="reel" aria-pressed="${reel}"><b>Reel van onze foto’s</b><small>Korte video in onze stijl, met de foto’s van het menu.</small></button><button type="button" data-soort="montage" aria-pressed="${!reel}"><b>Montage van eigen opnames</b><small>Jij stuurt foto’s of filmpjes, wij maken er één video van.</small></button></div>
+    ${reel?`<label class="veld">Gerecht<select id="vOnderwerp"><option value="">Geen vast gerecht</option>${opties}</select></label>`
+      :`<div class="veld">Foto’s en filmpjes<div><button type="button" class="knop lijn klein" id="vKies">${vf.files.length?'Voeg meer toe':'Kies foto’s of filmpjes'}</button><input type="file" id="vBestanden" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple hidden></div>
+        ${vf.files.length?`<ul class="gekozen">${vf.files.map((f,i)=>`<li><span>${esc(f.name)}</span><small>${mb(f.size)}</small><button type="button" data-weg="${i}" aria-label="Verwijder ${esc(f.name)}">×</button></li>`).join('')}</ul>`:''}
+        <span>Hooguit ${max.maxBestanden} bestanden van elk hooguit ${mb(max.maxGrootte)}. Houd filmpjes kort (tot zo’n 20 seconden) en film staand.</span></div>`}
+    <label class="veld">${reel?'Wat wil je erin? (mag leeg)':'Wat moet erin staan?'}<textarea id="vWens" maxlength="600" placeholder="${reel?'Bijvoorbeeld: laat zien dat het nieuw is, of noem dat je tot 19:30 kunt bestellen.':'Bijvoorbeeld: zo maken wij onze loempia’s, met aan het eind de bestelknop.'}">${esc(vf.wens)}</textarea></label>
+    <p class="fout" role="alert" id="vFout">${esc(vf.fout)}</p>
+    <div class="rij" style="margin-top:4px"><button class="knop" id="vStuur">Vraag video aan</button></div></div>`;
+  el.querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{vf.soort=b.dataset.soort;vf.fout='';tekenVideoForm();});
+  $('#vWens').oninput=e=>vf.wens=e.target.value;
+  const o=$('#vOnderwerp');if(o)o.onchange=()=>vf.onderwerp=o.value;
+  const k=$('#vKies');if(k){const inp=$('#vBestanden');k.onclick=()=>inp.click();inp.onchange=()=>{
+    vf.fout='';
+    for(const f of inp.files){
+      if(vf.files.length>=max.maxBestanden){vf.fout='Je kunt hooguit '+max.maxBestanden+' bestanden toevoegen.';break;}
+      if(max.soorten.length&&!max.soorten.includes(mimeVan(f))){vf.fout='Dit soort bestand kan niet: '+f.name+'. Kies een foto of een filmpje.';continue;}
+      if(f.size>max.maxGrootte){vf.fout=f.name+' is te groot ('+mb(f.size)+'). Kies een korter filmpje.';continue;}
+      vf.files.push(f);
+    }
+    tekenVideoForm();};}
+  el.querySelectorAll('[data-weg]').forEach(b=>b.onclick=()=>{vf.files.splice(+b.dataset.weg,1);vf.fout='';tekenVideoForm();});
+  $('#vStuur').onclick=videoStuur;
+}
+function stuurBestand(adres,f,bij){return new Promise((ok,nee)=>{
+  const x=new XMLHttpRequest(),fd=new FormData();fd.append('cacheControl','3600');fd.append('',f);
+  x.open('PUT',adres);x.setRequestHeader('apikey',SLEUTEL);x.setRequestHeader('Authorization','Bearer '+SLEUTEL);
+  x.upload.onprogress=e=>{if(e.lengthComputable)bij(e.loaded/e.total);};
+  x.onload=()=>x.status>=200&&x.status<300?ok():nee(Error('Uploaden van '+f.name+' is niet gelukt.'));
+  x.onerror=()=>nee(Error('De verbinding viel weg tijdens het uploaden. Probeer het opnieuw, liefst met wifi.'));
+  x.send(fd);});}
+async function videoStuur(){
+  const el=$('#videoForm');vf.fout='';
+  if(vf.soort==='montage'&&!vf.files.length){vf.fout='Voeg minstens één foto of filmpje toe.';return tekenVideoForm();}
+  if(vf.soort==='reel'&&!vf.onderwerp&&!vf.wens.trim()){vf.fout='Kies een gerecht of schrijf op waar de video over moet gaan.';return tekenVideoForm();}
+  const montage=vf.soort==='montage',files=vf.files.slice();let id=null;
+  vf.bezig=true;
+  el.innerHTML=`<div class="kaart"><h2>${montage?'Bezig met uploaden':'Aanvraag versturen'}</h2><p class="zacht" id="vStand">Even geduld…</p><div class="voortgang"><i id="vBalk"></i></div>${montage?'<p class="zacht">Laat de app open tot het uploaden klaar is.</p>':''}</div>`;
+  try{
+    const d=await roep('mtf-socials','video_nieuw',{soort:vf.soort,onderwerp:montage?'':vf.onderwerp,wens:vf.wens,bestanden:montage?files.map(f=>({naam:f.name,mime:mimeVan(f),grootte:f.size})):[]});
+    id=d.video.id;
+    if(montage){
+      const totaal=files.reduce((a,f)=>a+f.size,0);let klaar=0;
+      for(let i=0;i<files.length;i++){
+        $('#vStand').textContent=`Bestand ${i+1} van ${files.length}: ${files[i].name}`;
+        await stuurBestand(d.uploads[i].adres,files[i],deel=>{$('#vBalk').style.width=Math.round((klaar+deel*files[i].size)/totaal*100)+'%';});
+        klaar+=files[i].size;
+      }
+      await roep('mtf-socials','video_verstuur',{id});
+    }
+    vf={soort:vf.soort,onderwerp:'',wens:'',files:[],bezig:false,fout:''};
+    toast('Aangevraagd! Je krijgt een melding.');
+    await laad(true);tekenVideoForm();
+  }catch(e){
+    if(id&&montage)roep('mtf-socials','video_annuleer',{id}).catch(()=>{});
+    vf.bezig=false;vf.fout=e.message||'Er ging iets mis. Probeer het opnieuw.';tekenVideoForm();
+  }
+}
+const tijdTekst=t=>new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(t));
+function videoHtml(v,i){
+  const naam=v.titel||v.onderwerp||(v.wens||'').slice(0,60)||(v.soort==='montage'?'Montage van eigen opnames':'Reel');
+  const wie=v.aangevraagd_door?' door '+esc(v.aangevraagd_door.split(' ')[0]):'';
+  const onder=`<p class="zacht">${v.soort==='montage'?'Montage van eigen opnames':'Reel van onze foto’s'} · aangevraagd ${esc(tijdTekst(v.aangemaakt_op))}${wie}</p>`;
+  if(v.status==='klaar'||v.status==='geplaatst'){
+    const film=v.bestanden.find(b=>(b.mime||'').startsWith('video')),poster=v.bestanden.find(b=>(b.mime||'').startsWith('image'));
+    return `<div class="kaart" data-video="${i}">${v.status==='geplaatst'?`<span class="etiket goed">Geplaatst${v.geplaatst_door?' door '+esc(v.geplaatst_door.split(' ')[0]):''}</span>`:'<span class="etiket">Video staat klaar</span>'}<h2>${esc(naam)}</h2>${onder}
+      ${film?`<video class="film" controls playsinline preload="metadata" src="${esc(film.adres)}"${poster?` poster="${esc(poster.adres)}"`:''}></video><div class="rij"><button class="knop" data-film>Bewaar video</button></div>`:''}
+      ${blok('Tekst voor Instagram',captionIG(v),'v'+i+'-ig')}${blok('Tekst voor Facebook',v.caption_facebook,'v'+i+'-fb')}
+      ${v.uitleg?`<div class="tip"><span>💡</span><span>${esc(v.uitleg)}</span></div>`:''}
+      <div class="tip"><span>🎵</span><span>De video heeft geen geluid. Kies in Instagram zelf een muziekje bij het plaatsen.</span></div>
+      <div class="rij">${v.status==='geplaatst'?'<button class="knop stil" data-vstatus="klaar">Toch nog niet geplaatst</button>':'<button class="knop" data-vstatus="geplaatst">Geplaatst ✓</button>'}</div></div>`;
+  }
+  if(v.status==='mislukt')return `<div class="kaart" data-video="${i}"><span class="etiket mis">Niet gelukt</span><h3>${esc(naam)}</h3>${onder}<p class="zacht" style="color:var(--tekst)">${esc(v.fout||'Deze video is niet gelukt.')}</p><div class="rij"><button class="knop stil klein" data-weghalen style="flex:none">Haal weg</button></div></div>`;
+  const wacht=v.status==='aangevraagd';
+  return `<div class="kaart" data-video="${i}"><span class="etiket ${wacht?'':'bezig'}">${wacht?'Aangevraagd':'Wordt gemaakt'}</span><h3>${esc(naam)}</h3>${onder}${v.wens&&(v.titel||v.onderwerp)?`<p class="zacht">“${esc(v.wens)}”</p>`:''}${v.uploads?.length?`<p class="zacht">${v.uploads.length} ${v.uploads.length===1?'bestand':'bestanden'} meegestuurd.</p>`:''}${wacht?'<div class="rij"><button class="knop stil klein" data-weghalen style="flex:none">Trek aanvraag in</button></div>':''}</div>`;
+}
+function tekenVideos(){
+  const el=$('#videoLijst');if(!el||!data)return;
+  const vs=data.videos||[];
+  /* Een video die speelt niet opnieuw opbouwen: dat zou hem stilzetten. */
+  if([...el.querySelectorAll('video')].some(x=>!x.paused&&!x.ended))return;
+  el.innerHTML=vs.length?vs.map(videoHtml).join(''):'';
+  el.querySelectorAll('[data-video]').forEach(k=>{
+    const v=vs[+k.dataset.video];
+    k.querySelectorAll('[data-kopieer]').forEach(b=>b.onclick=()=>kopieer(k.querySelector('#'+b.dataset.kopieer).textContent,b));
+    const f=k.querySelector('[data-film]');if(f)f.onclick=()=>bewaarBeeld(v.bestanden.find(b=>(b.mime||'').startsWith('video')),f);
+    k.querySelectorAll('[data-vstatus]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const d=await roep('mtf-socials','video_status',{id:v.id,status:b.dataset.vstatus});Object.assign(v,d.video);toast(b.dataset.vstatus==='geplaatst'?'Top, staat genoteerd!':'Bijgewerkt');tekenVideos();}catch(e){toast(e.message);b.disabled=false;}});
+    const w=k.querySelector('[data-weghalen]');if(w)w.onclick=async()=>{w.disabled=true;try{await roep('mtf-socials','video_annuleer',{id:v.id});data.videos=vs.filter(x=>x!==v);toast('Weggehaald');tekenVideos();}catch(e){toast(e.message);laad(true);}};
+  });
+}
+/* Zolang er een aanvraag loopt en de Video-tab open staat: elke minuut kijken of hij klaar is. */
+setInterval(()=>{if(tab==='video'&&!document.hidden&&sessie&&!vf.bezig&&(data?.videos||[]).some(v=>['aangevraagd','bezig','concept','fout'].includes(v.status)))laad(true);},60000);
 
 /* ---------- Meldingen ---------- */
 const alsApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -293,7 +421,7 @@ function tekenPush(){
     <p class="fout" role="alert">${esc(push.fout||'')}</p>
     ${push.aan?'<div class="rij"><button class="knop lijn klein" id="pushTest">Stuur een testmelding</button></div>':''}</div>`;
   }
-  el.innerHTML=h+`<div class="kaart"><h3>Account</h3><p class="zacht">${data?.naam?'Ingelogd als '+esc(data.naam)+'.':''} De post komt elke dag rond 10:00.</p><div class="rij"><button class="knop stil klein" id="uit">Uitloggen</button></div></div>`;
+  el.innerHTML=h+`<div class="kaart"><h3>Account</h3><p class="zacht">${data?.naam?'Ingelogd als '+esc(data.naam)+'.':''} De post komt elke dag rond 10:00. Je krijgt ook een melding als een aangevraagde video klaarstaat.</p><div class="rij"><button class="knop stil klein" id="uit">Uitloggen</button></div></div>`;
   $('#uit').onclick=async()=>{const t=sessie?.a;zetSessie(null);data=null;toonLogin();if(t)fetch(SUPA+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SLEUTEL,Authorization:'Bearer '+t}}).catch(()=>{});};
   const s=$('#pushAan');if(s)s.onchange=()=>s.checked?pushAan():pushUit();
   const t=$('#pushTest');if(t)t.onclick=async()=>{t.disabled=true;try{await roep('mtf-push','test',{endpoint:push.abo.endpoint});toast('Testmelding verstuurd');}catch(e){toast(e.message);}t.disabled=false;};
