@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Antrprise</title>
+<meta name="theme-color" content="#0B0B0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Antrprise">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0F;--bg2:#121218;--card:#16161D;--card2:#1C1C25;--line:#25252F;
+  --tx:#F3F3EE;--mut:#8A8A96;--dim:#5A5A66;
+  --lime:#C6FF3D;--lime2:#9BD80F;--amber:#FFB547;--red:#FF5A5F;--blue:#7AA7FF;
+  --r:18px;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.hide{display:none!important}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .5s ease, visibility .5s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(198,255,61,.22),transparent 65%);animation:pulse 1.8s ease-out both}
+#intro svg{width:110px;height:110px;position:relative}
+#intro .a{stroke:var(--tx);stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;animation:draw .7s .1s cubic-bezier(.6,0,.2,1) forwards}
+#intro .c{stroke:var(--lime);stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;animation:draw .45s .7s cubic-bezier(.6,0,.2,1) forwards}
+#intro .word{position:absolute;top:calc(50% + 78px);left:0;right:0;text-align:center;font-family:"Space Grotesk";font-weight:700;font-size:28px;letter-spacing:.02em}
+#intro .word span{display:inline-block;opacity:0;transform:translateY(10px);animation:up .45s forwards}
+#intro .tag{position:absolute;top:calc(50% + 118px);left:0;right:0;text-align:center;color:var(--mut);font-size:13px;opacity:0;animation:fade .5s 1.35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes pulse{0%{transform:scale(.4);opacity:0}60%{opacity:1}100%{transform:scale(1)}}
+
+/* layout */
+#app{max-width:560px;margin:0 auto;min-height:100dvh;padding:calc(var(--safe-t) + 14px) 18px calc(var(--safe-b) + 96px)}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+header.top .brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:18px}
+header.top .brand img{width:30px;height:30px;border-radius:9px}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+.iconbtn svg{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:1.8}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 14px calc(var(--safe-b) + 8px);background:linear-gradient(to top,var(--bg) 70%,rgba(11,11,15,0));}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,22,29,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:16px;color:var(--mut);font-size:11px;font-weight:500}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs button.on{color:var(--bg);background:var(--lime)}
+
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(var(--safe-b) + 92px);z-index:21;width:56px;height:56px;border-radius:18px;background:var(--lime);color:var(--bg);display:grid;place-items:center;box-shadow:0 10px 30px rgba(198,255,61,.25)}
+.fab svg{width:26px;height:26px;stroke:var(--bg);stroke-width:2.4;fill:none}
+
+/* cards */
+.hero{background:radial-gradient(120% 140% at 0% 0%,rgba(198,255,61,.14),transparent 55%),var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.hero .date{color:var(--mut);font-size:13px}.hero .date::first-letter,.day .hd h3::first-letter{text-transform:uppercase}
+.hero h1{font-size:26px;margin:2px 0 8px}
+.hero .stats{display:flex;gap:14px;color:var(--mut);font-size:13px}
+.hero .stats b{color:var(--tx);font-weight:600}
+.ring{flex:none;width:84px;height:84px;position:relative}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:20px}
+.sec{margin:24px 0 10px;display:flex;align-items:baseline;justify-content:space-between}
+.sec h2{font-size:17px}
+.sec span{color:var(--mut);font-size:13px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;display:flex;gap:12px;align-items:flex-start;transition:transform .15s, opacity .2s}
+.row:active{transform:scale(.985)}
+.row .chk{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--dim);display:grid;place-items:center;margin-top:1px;transition:.2s}
+.row .chk svg{width:15px;height:15px;stroke:var(--bg);stroke-width:3;fill:none;opacity:0}
+.row.done .chk{background:var(--lime);border-color:var(--lime)}
+.row.done .chk svg{opacity:1}
+.row .body{flex:1;min-width:0}
+.row .t{font-weight:500;word-break:break-word}
+.row.done .t{color:var(--mut)}
+.row .m{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.row .note{margin-top:6px;color:#C9C9C1;font-size:13.5px;background:var(--bg2);border-radius:10px;padding:8px 10px;white-space:pre-wrap}
+.chip{font-size:12px;padding:3px 8px;border-radius:8px;background:var(--card2);color:var(--mut);display:inline-flex;align-items:center;gap:4px}
+.chip.lime{color:var(--lime);background:rgba(198,255,61,.1)}
+.chip.red{color:var(--red);background:rgba(255,90,95,.1)}
+.chip.amber{color:var(--amber);background:rgba(255,181,71,.1)}
+.chip.blue{color:var(--blue);background:rgba(122,167,255,.1)}
+.star{flex:none;width:30px;height:30px;display:grid;place-items:center}
+.star svg{width:19px;height:19px;stroke:var(--dim);fill:none;stroke-width:1.8}
+.star.on svg{stroke:var(--amber);fill:var(--amber)}
+.prio{width:8px;height:8px;border-radius:50%;display:inline-block}
+.p1{background:var(--red)}.p2{background:var(--amber)}.p3{background:var(--dim)}
+.play{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(198,255,61,.12);border:1px solid rgba(198,255,61,.35);display:grid;place-items:center}
+.play svg{width:16px;height:16px;fill:var(--lime);stroke:none}
+.play.on{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 0 rgba(198,255,61,.5);animation:ping 1.6s infinite}
+.play.on svg{fill:var(--bg)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(198,255,61,.45)}100%{box-shadow:0 0 0 12px rgba(198,255,61,0)}}
+.chip.run{color:var(--bg);background:var(--lime);font-variant-numeric:tabular-nums;font-weight:600}
+.chip.clock{font-variant-numeric:tabular-nums}
+.live{position:sticky;top:calc(var(--safe-t) + 6px);z-index:15;background:linear-gradient(135deg,#1f2a06,#16161D 70%);border:1px solid rgba(198,255,61,.45);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.live .body{flex:1;min-width:0}
+.live .k{font-size:12px;color:var(--lime);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.live .tt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live .clk{font-family:"Space Grotesk";font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.live .bar2{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.live .bar2 i{display:block;height:100%;background:var(--lime)}
+.live .acts{display:flex;flex-direction:column;gap:6px}
+.empty{color:var(--dim);font-size:14px;padding:14px;border:1px dashed var(--line);border-radius:var(--r);text-align:center}
+
+/* habits */
+.hab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px}
+.hab .em{width:42px;height:42px;border-radius:13px;background:var(--card2);display:grid;place-items:center;font-size:20px;flex:none}
+.hab .body{flex:1;min-width:0}
+.dots{display:flex;gap:5px;margin-top:7px}
+.dots button{width:22px;height:22px;border-radius:7px;background:var(--card2);font-size:9px;color:var(--dim);display:grid;place-items:center}
+.dots button.on{background:var(--lime);color:var(--bg);font-weight:600}
+.big{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);display:grid;place-items:center}
+.big svg{width:22px;height:22px;stroke:var(--dim);stroke-width:2.6;fill:none}
+.big.on{background:var(--lime);border-color:var(--lime)}
+.big.on svg{stroke:var(--bg)}
+.habchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.habchips button{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.habchips button.on{background:rgba(198,255,61,.12);border-color:rgba(198,255,61,.45);color:var(--lime)}
+
+/* log */
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.day .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.day .hd h3{font-size:16px}
+.day .hd span{color:var(--lime);font-weight:600;font-size:14px}
+.li{padding:9px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .t{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.li .t span{color:var(--mut);font-weight:400;font-size:13px;flex:none}
+.li .n{color:#C9C9C1;font-size:13.5px;margin-top:3px;white-space:pre-wrap}
+.li.miss .t{color:var(--dim);font-weight:400}
+.bars{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.bar .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bar .l span{color:var(--mut)}
+.bar .tr{height:8px;background:var(--card2);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--lime2),var(--lime));border-radius:6px}
+
+/* sheet */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;visibility:hidden;transition:.25s}
+#scrim.on{opacity:1;visibility:visible}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 18px calc(var(--safe-b) + 18px);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:92dvh;overflow:auto}
+#sheet.on{transform:none}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+#sheet h2{font-size:21px;margin-bottom:14px}
+label.f{display:block;margin-bottom:12px}
+label.f>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px;font-weight:500}
+.in,textarea.in,select.in{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;font-size:16px}
+.in:focus{border-color:rgba(198,255,61,.6)}
+textarea.in{min-height:96px;resize:vertical}
+input[type=datetime-local].in,input[type=date].in,input[type=time].in{-webkit-appearance:none;min-height:50px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:9px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+.seg button.on{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.btn{width:100%;padding:15px;border-radius:16px;background:var(--lime);color:var(--bg);font-weight:600;font-size:16px;font-family:"Space Grotesk"}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid rgba(255,90,95,.35)}
+.btn:disabled{opacity:.5}
+.btns{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.hint{color:var(--mut);font-size:13px;margin:-4px 0 12px}
+
+/* settings */
+.set{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px;margin-bottom:14px}
+.set .it{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.set .it:first-child{border-top:0}
+.set .it .k{font-weight:500}
+.set .it .s{color:var(--mut);font-size:13px}
+.tog{width:50px;height:30px;border-radius:15px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;transition:.2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mut);transition:.2s}
+.tog.on{background:var(--lime);border-color:var(--lime)}
+.tog.on::after{left:23px;background:var(--bg)}
+.small{padding:8px 12px;border-radius:11px;background:var(--card2);font-size:13px;font-weight:500;border:1px solid var(--line)}
+.ios{background:rgba(122,167,255,.08);border:1px solid rgba(122,167,255,.3);border-radius:16px;padding:14px;font-size:14px;margin-bottom:14px}
+.ios b{color:var(--blue)}
+
+/* auth */
+#auth{max-width:420px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:24px}
+#auth img{width:64px;height:64px;border-radius:18px;margin-bottom:18px}
+#auth h1{font-size:32px}
+#auth p{color:var(--mut);margin:6px 0 24px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 100px);transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:11px 16px;border-radius:14px;font-weight:500;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.view{animation:vin .25s ease}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+
+/* socials */
+nav.tabs button{min-width:0}
+.sp-sub{color:var(--mut);font-size:13px;margin:-2px 0 16px}
+.sp-art{display:block;width:100%;border-radius:20px;border:1px solid var(--line);background:var(--card);aspect-ratio:4/5;object-fit:cover}
+.sp-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
+.sp-card .lb{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-txt{white-space:pre-wrap;font-size:15px;line-height:1.5;user-select:text;-webkit-user-select:text}
+.sp-tags{color:var(--blue);font-size:14px;word-break:break-word;user-select:text;-webkit-user-select:text}
+.sp-mini{flex:none;padding:8px 12px;border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--tx);text-transform:none;letter-spacing:0}
+.sp-mini:active{transform:scale(.97)}
+.sp-btns{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.sp-act{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);width:100%;text-align:left;font-size:15px}
+.sp-act:first-child{border-top:0;padding-top:2px}.sp-act:last-child{padding-bottom:2px}
+.sp-act i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--dim);display:grid;place-items:center;margin-top:-1px}
+.sp-act i svg{width:14px;height:14px;stroke:var(--bg);stroke-width:3;fill:none;opacity:0}
+.sp-act.on i{background:var(--lime);border-color:var(--lime)}.sp-act.on i svg{opacity:1}
+.sp-act.on span{color:var(--mut);text-decoration:line-through}
+.sp-stats{display:flex;gap:22px;font-size:13px;color:var(--mut)}.sp-stats b{display:block;color:var(--tx);font-family:"Space Grotesk";font-size:20px}
+.sp-note{font-size:13px;color:var(--mut);margin-top:10px}
+.sp-old{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.sp-old img{flex:none;width:44px;height:55px;border-radius:8px;object-fit:cover;background:var(--card2)}
+.sp-old .d{font-size:12px;color:var(--mut)}.sp-old .k{font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="glow"></div>
+  <svg viewBox="0 0 100 100"><path class="a" d="M22 80 L50 18 L78 80"/><path class="c" d="M33 59 L45 68 L70 44"/></svg>
+  <div class="word" id="introWord"></div>
+  <div class="tag">Dingen voor elkaar krijgen.</div>
+</div>
+
+<div id="auth" class="hide">
+  <img src="/icon-192.png" alt="">
+  <h1>Antrprise</h1>
+  <p>Taken, dagroutine, gewoontes en je socials in één app. Van Flowsmid.</p>
+  <label class="f"><span>E-mail</span><input class="in" id="aEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="naam@voorbeeld.nl"></label>
+  <label class="f"><span>Wachtwoord</span><input class="in" id="aPass" type="password" autocomplete="current-password"></label>
+  <div class="err" id="aErr"></div>
+  <div class="btns">
+    <button class="btn" id="aLogin">Inloggen</button>
+    <button class="btn ghost" id="aSignup">Nieuw hier? Account aanmaken</button>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <header class="top">
+    <div class="brand"><img src="/icon-192.png" alt="">Antrprise</div>
+    <button class="iconbtn" id="gear" aria-label="Instellingen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+  <main id="main"></main>
+</div>
+
+<button class="fab hide" id="fab" aria-label="Nieuwe taak"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav class="tabs hide" id="tabs"><div class="in">
+  <button data-v="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Vandaag</button>
+  <button data-v="tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Taken</button>
+  <button data-v="habits"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9-3-3"/></svg>Gewoontes</button>
+  <button data-v="log"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h6"/></svg>Logboek</button>
+  <button data-v="socials"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg>Socials</button>
+</div></nav>
+
+<div id="scrim"></div>
+<div id="sheet"></div>
+<div id="toast"></div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SB_URL = "https://jhtqfchuirulifpcykko.supabase.co";
+const SB_KEY = "sb_publishable_4_VM7WRfTptjAZVp29IQCA_F5ja_oWo";
+const FN_URL = SB_URL + "/functions/v1/push";
+const VAPID = "BCfA0xMg4us_6VbR9zOhTDl4rzwjMeA7BZTg8YKSzSENsUOOAhlFyJwwCyjYy7vBleagUSdSM0-6dE4sIX9Y_FI";
+const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ymd = (d = new Date()) => d.toLocaleDateString("en-CA");
+const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return ymd(d); };
+const fmtMin = (m) => { m = Math.round(m || 0); if (!m) return "0m"; const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}u${String(r).padStart(2, "0")}` : `${h}u`) : `${r}m`; };
+const dayName = (s, o = { weekday: "long", day: "numeric", month: "long" }) => new Date(s + "T12:00:00").toLocaleDateString("nl-NL", o);
+const toLocalInput = (iso) => { if (!iso) return ""; const d = new Date(iso); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+const fromLocalInput = (v) => (v ? new Date(v).toISOString() : null);
+const timeOf = (iso) => new Date(iso).toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+const whenLabel = (iso) => { const d = ymd(new Date(iso)), t = ymd(); const pre = d === t ? "Vandaag" : d === addDays(t, 1) ? "Morgen" : d === addDays(t, -1) ? "Gisteren" : new Date(iso).toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short" }); return `${pre} ${timeOf(iso)}`; };
+const elapsed = (t) => (t.timer_seconds || 0) + (t.timer_started_at ? Math.max(0, (Date.now() - new Date(t.timer_started_at)) / 1000) : 0);
+const fmtClock = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; };
+const hasTimer = (t) => !t.done && (t.routine_id || t.timer_started_at || t.timer_seconds > 0);
+const ico = {
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+};
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
+
+/* ---------- intro (elke keer) ---------- */
+$("#introWord").innerHTML = [..."Antrprise"].map((c, i) => `<span style="animation-delay:${0.75 + i * 0.045}s">${c}</span>`).join("");
+const introDone = new Promise((res) => {
+  const end = () => { $("#intro").classList.add("out"); res(); };
+  const t = setTimeout(end, 2100);
+  $("#intro").addEventListener("click", () => { clearTimeout(t); end(); }, { once: true });
+});
+
+/* ---------- state ---------- */
+const S = { tasks: [], habits: [], logs: [], routines: [], settings: null, view: "today", user: null, posts: [], post: null, accounts: [] };
+
+async function loadAll() {
+  const today = ymd();
+  await sb.rpc("ensure_routine_tasks", { p_day: today });
+  const since = new Date(Date.now() - 60 * 864e5).toISOString();
+  const [t, h, l, r, s, sp, sa] = await Promise.all([
+    sb.from("tasks").select("*").or(`done.eq.false,done_at.gte.${since},plan_date.gte.${addDays(today, -60)}`).order("created_at"),
+    sb.from("habits").select("*").eq("archived", false).order("created_at"),
+    sb.from("habit_logs").select("*").gte("day", addDays(today, -60)),
+    sb.from("routines").select("*").order("created_at"),
+    sb.from("settings").select("*").maybeSingle(),
+    sb.from("social_posts").select("*").order("datum", { ascending: false }).limit(30),
+    sb.from("social_accounts").select("*").order("created_at"),
+  ]);
+  S.tasks = t.data || []; S.habits = h.data || []; S.logs = l.data || []; S.routines = r.data || [];
+  S.settings = s.data; S.posts = (sp && sp.data) || []; S.accounts = (sa && sa.data) || [];
+  if (!S.settings) { const { data } = await sb.from("settings").upsert({ user_id: S.user.id }).select().single(); S.settings = data; }
+  render();
+}
+
+/* ---------- views ---------- */
+function taskRow(t, opts = {}) {
+  const today = ymd();
+  const chips = [];
+  if (hasTimer(t) && (t.timer_started_at || t.timer_seconds > 0)) chips.push(`<span class="chip ${t.timer_started_at ? "run" : "clock"}" data-clock="${t.id}">${t.timer_started_at ? "● " : "⏸ "}${fmtClock(elapsed(t))}</span>`);
+  if (t.duration_min && !t.done) chips.push(`<span class="chip lime">${t.timer_seconds > 0 || t.timer_started_at ? "van " : ""}${fmtMin(t.duration_min)}</span>`);
+  if (t.done && t.actual_min) chips.push(`<span class="chip lime">${fmtMin(t.actual_min)} gedaan</span>`);
+  if (t.due_at && !t.done) { const late = new Date(t.due_at) < new Date(); chips.push(`<span class="chip ${late ? "red" : ymd(new Date(t.due_at)) === today ? "amber" : ""}">${late ? "Te laat · " : ""}${whenLabel(t.due_at)}</span>`); }
+  if (t.remind_at && !t.done && !t.reminded) chips.push(`<span class="chip blue">🔔 ${whenLabel(t.remind_at)}</span>`);
+  if (!t.routine_id && !t.done && t.priority !== 2) chips.push(`<span class="chip"><i class="prio p${t.priority}"></i>${t.priority === 1 ? "Hoog" : "Laag"}</span>`);
+  const play = hasTimer(t) ? `<button class="play ${t.timer_started_at ? "on" : ""}" data-timer="${t.id}" aria-label="Stopwatch">${t.timer_started_at ? ico.pause : ico.play}</button>` : "";
+  const star = !t.routine_id && !t.done && !opts.noStar ? `<button class="star ${t.focus_date === today ? "on" : ""}" data-star="${t.id}" aria-label="Focus">${ico.star}</button>` : "";
+  return `<div class="row ${t.done ? "done" : ""}" data-task="${t.id}">
+    <button class="chk" data-chk="${t.id}" aria-label="Afvinken">${ico.check}</button>
+    <div class="body"><div class="t">${esc(t.title)}</div>${chips.length ? `<div class="m">${chips.join("")}</div>` : ""}${t.done && t.done_note ? `<div class="note">${esc(t.done_note)}</div>` : ""}</div>${play}${star}</div>`;
+}
+
+function habitDone(hid, day) { return S.logs.some((l) => l.habit_id === hid && l.day === day); }
+function streak(hid) { let d = ymd(), n = 0; if (!habitDone(hid, d)) d = addDays(d, -1); while (habitDone(hid, d)) { n++; d = addDays(d, -1); } return n; }
+
+function viewToday() {
+  const today = ymd();
+  const routine = S.tasks.filter((t) => t.plan_date === today);
+  const focus = S.tasks.filter((t) => !t.routine_id && t.focus_date === today && (!t.done || ymd(new Date(t.done_at)) === today));
+  const deadlines = S.tasks.filter((t) => !t.routine_id && !t.done && t.focus_date !== today && t.due_at && ymd(new Date(t.due_at)) <= today);
+  const all = [...routine, ...focus, ...deadlines];
+  const doneN = all.filter((t) => t.done).length;
+  const plannedMin = routine.reduce((a, t) => a + (t.duration_min || 0), 0);
+  const doneMin = S.tasks.filter((t) => t.done && t.done_at && ymd(new Date(t.done_at)) === today).reduce((a, t) => a + (t.actual_min || 0), 0);
+  const pct = all.length ? doneN / all.length : 0;
+  const C = 2 * Math.PI * 36;
+  const h = new Date().getHours();
+  const greet = h < 6 ? "Nachtwerk" : h < 12 ? "Goedemorgen" : h < 18 ? "Goedemiddag" : "Goedenavond";
+  return `<section class="view">
+    <div class="hero">
+      <div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="#25252F" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="36" stroke="#C6FF3D" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" style="transition:stroke-dashoffset .6s"/></svg><div class="v">${Math.round(pct * 100)}%</div></div>
+      <div><div class="date">${dayName(today)}</div><h1>${greet}</h1>
+      <div class="stats"><div><b>${doneN}/${all.length}</b> klaar</div><div><b>${fmtMin(doneMin)}</b> van ${fmtMin(plannedMin)}</div></div></div>
+    </div>
+    <div class="sec"><h2>Dagtaken</h2><span>${fmtMin(plannedMin)} gepland</span></div>
+    <div class="list">${routine.length ? routine.map((t) => taskRow(t)).join("") : `<div class="empty">Geen dagtaken vandaag</div>`}</div>
+    <div class="sec"><h2>Focus</h2><span>${focus.length}/3</span></div>
+    <div class="list">${focus.length ? focus.map((t) => taskRow(t)).join("") : `<div class="empty">Tik op ☆ bij een taak om hem in je top-3 te zetten</div>`}</div>
+    ${deadlines.length ? `<div class="sec"><h2>Deadlines</h2><span>${deadlines.length}</span></div><div class="list">${deadlines.map((t) => taskRow(t)).join("")}</div>` : ""}
+    ${S.habits.length ? `<div class="sec"><h2>Gewoontes</h2><span>${S.habits.filter((x) => habitDone(x.id, today)).length}/${S.habits.length}</span></div>
+    <div class="habchips">${S.habits.map((x) => `<button class="${habitDone(x.id, today) ? "on" : ""}" data-hab="${x.id}" data-day="${today}">${esc(x.emoji || "✦")} ${esc(x.title)}</button>`).join("")}</div>` : ""}
+  </section>`;
+}
+
+function viewTasks() {
+  const today = ymd(), tom = addDays(today, 1);
+  const open = S.tasks.filter((t) => !t.routine_id && !t.done);
+  const sortFn = (a, b) => (a.due_at || "9").localeCompare(b.due_at || "9") || a.priority - b.priority;
+  const g = { late: [], today: [], tom: [], later: [], none: [] };
+  for (const t of open.sort(sortFn)) {
+    if (!t.due_at) g.none.push(t);
+    else { const d = ymd(new Date(t.due_at)); if (new Date(t.due_at) < new Date() && d <= today) g.late.push(t); else if (d === today) g.today.push(t); else if (d === tom) g.tom.push(t); else g.later.push(t); }
+  }
+  g.none.sort((a, b) => a.priority - b.priority);
+  const recent = S.tasks.filter((t) => !t.routine_id && t.done).sort((a, b) => b.done_at.localeCompare(a.done_at)).slice(0, 8);
+  const block = (title, arr) => (arr.length ? `<div class="sec"><h2>${title}</h2><span>${arr.length}</span></div><div class="list">${arr.map((t) => taskRow(t)).join("")}</div>` : "");
+  return `<section class="view">
+    <h1 style="font-size:28px">Taken</h1>
+    ${open.length ? "" : `<div class="empty" style="margin-top:16px">Nog geen taken. Tik op + om er een toe te voegen.</div>`}
+    ${block("Te laat", g.late)}${block("Vandaag", g.today)}${block("Morgen", g.tom)}${block("Later", g.later)}${block("Zonder datum", g.none)}
+    ${recent.length ? `<div class="sec"><h2>Recent afgerond</h2></div><div class="list">${recent.map((t) => taskRow(t, { noStar: true })).join("")}</div>` : ""}
+  </section>`;
+}
+
+function viewHabits() {
+  const today = ymd();
+  const days = [...Array(7)].map((_, i) => addDays(today, i - 6));
+  return `<section class="view">
+    <div class="sec" style="margin-top:0"><h1 style="font-size:28px">Gewoontes</h1><button class="small" id="addHabit">+ Nieuw</button></div>
+    <div class="list">${S.habits.length ? S.habits.map((x) => { const st = streak(x.id); return `<div class="hab">
+      <div class="em">${esc(x.emoji || "✦")}</div>
+      <div class="body"><div style="font-weight:600" data-edithab="${x.id}">${esc(x.title)}</div>
+        <div class="s" style="color:var(--mut);font-size:12.5px">${st ? `🔥 ${st} ${st === 1 ? "dag" : "dagen"} op rij` : "Begin vandaag"}</div>
+        <div class="dots">${days.map((d) => `<button class="${habitDone(x.id, d) ? "on" : ""}" data-hab="${x.id}" data-day="${d}">${new Date(d + "T12:00").toLocaleDateString("nl-NL", { weekday: "narrow" })}</button>`).join("")}</div></div>
+      <button class="big ${habitDone(x.id, today) ? "on" : ""}" data-hab="${x.id}" data-day="${today}" aria-label="Vandaag gedaan">${ico.check}</button></div>`; }).join("") : `<div class="empty">Nog geen gewoontes. Bijvoorbeeld: sporten, 10 min lezen, inbox leeg.</div>`}</div>
+  </section>`;
+}
+
+function viewLog() {
+  const today = ymd();
+  // voortgang per routine over de periode
+  const rs = S.routines.filter((r) => r.active);
+  const bars = rs.map((r) => {
+    const end = r.end_date && r.end_date < today ? r.end_date : today;
+    let planned = 0;
+    for (let d = r.start_date; d <= (r.end_date || today); d = addDays(d, 1)) { const dow = ((new Date(d + "T12:00").getDay() + 6) % 7) + 1; if (r.weekdays.includes(dow)) planned += r.duration_min || 0; }
+    const done = S.tasks.filter((t) => t.routine_id === r.id && t.done).reduce((a, t) => a + (t.actual_min || 0), 0);
+    return { r, planned, done, end };
+  });
+  const days = [];
+  for (let i = 0; i < 21; i++) {
+    const d = addDays(today, -i);
+    const done = S.tasks.filter((t) => t.done && t.done_at && ymd(new Date(t.done_at)) === d);
+    const miss = d < today ? S.tasks.filter((t) => t.plan_date === d && !t.done) : [];
+    if (done.length || miss.length) days.push({ d, done, miss });
+  }
+  return `<section class="view">
+    <h1 style="font-size:28px">Logboek</h1>
+    ${bars.length ? `<div class="sec"><h2>Voortgang dagtaken</h2><span>hele periode</span></div><div class="bars">${bars.map((b) => `<div class="bar"><div class="l"><b>${esc(b.r.title)}</b><span>${fmtMin(b.done)} / ${fmtMin(b.planned)}</span></div><div class="tr"><i style="width:${b.planned ? Math.min(100, (b.done / b.planned) * 100) : 0}%"></i></div></div>`).join("")}</div>` : ""}
+    <div class="sec"><h2>Per dag</h2></div>
+    ${days.length ? days.map(({ d, done, miss }) => `<div class="day"><div class="hd"><h3>${d === today ? "Vandaag" : dayName(d, { weekday: "long", day: "numeric", month: "short" })}</h3><span>${fmtMin(done.reduce((a, t) => a + (t.actual_min || 0), 0))}</span></div>
+      ${done.map((t) => `<div class="li" data-task="${t.id}"><div class="t">${esc(t.title)}<span>${t.actual_min ? fmtMin(t.actual_min) : ""}</span></div>${t.done_note ? `<div class="n">${esc(t.done_note)}</div>` : ""}</div>`).join("")}
+      ${miss.map((t) => `<div class="li miss"><div class="t">${esc(t.title)}<span>niet gedaan</span></div></div>`).join("")}</div>`).join("") : `<div class="empty">Vink taken af en schrijf op wat je deed. Dan verschijnt het hier.</div>`}
+  </section>`;
+}
+
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+
+async function pushState() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) return "unsupported";
+  if (Notification.permission === "denied") return "denied";
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  return sub ? "on" : "off";
+}
+
+async function viewSettings() {
+  const ps = await pushState();
+  const st = S.settings || {};
+  const wd = ["ma", "di", "wo", "do", "vr", "za", "zo"];
+  return `<section class="view">
+    <div class="sec" style="margin-top:0"><h1 style="font-size:28px">Instellingen</h1><button class="small" data-go="today">Klaar</button></div>
+    ${isIOS && !standalone ? `<div class="ios"><b>Eerst op je beginscherm zetten.</b><br>Pushmeldingen werken op de iPhone alleen vanuit de app op je beginscherm. Tik in Safari op <b>Deel</b> ⎋ en kies <b>Zet op beginscherm</b>. Open Antrprise daarna via het icoon.</div>` : ""}
+    <div class="set">
+      <div class="it"><div><div class="k">Pushmeldingen</div><div class="s">${{ on: "Aan op dit toestel", off: "Uit op dit toestel", denied: "Geblokkeerd. Zet ze aan in Instellingen › Meldingen › Antrprise", unsupported: isIOS ? "Open de app via je beginscherm" : "Niet ondersteund in deze browser" }[ps]}</div></div>
+        ${ps === "on" ? `<button class="small" id="pushTest">Test</button>` : ps === "off" ? `<button class="small" id="pushOn" style="background:var(--lime);color:var(--bg);border-color:var(--lime)">Aanzetten</button>` : ""}</div>
+      <div class="it"><div><div class="k">Ochtendsamenvatting</div><div class="s">Elke dag een overzicht van je dag</div></div><button class="tog ${st.morning_enabled ? "on" : ""}" id="mornTog"></button></div>
+      <div class="it"><div class="k">Tijdstip</div><input type="time" class="in" id="mornTime" value="${String(st.morning_time || "08:00").slice(0, 5)}" style="width:120px;padding:8px 10px;min-height:0"></div>
+      <div class="it"><div><div class="k">Motivatie overdag</div><div class="s">Een melding met een motiverende zin en je voortgang</div></div><button class="tog ${st.nudge_enabled ? "on" : ""}" id="nudgeTog"></button></div>
+      <div class="it"><div class="k">Elke</div><div class="seg" id="nudgeEvery">${[15, 30, 60, 120].map((m) => `<button data-every="${m}" class="${(st.nudge_every || 30) === m ? "on" : ""}">${m < 60 ? m + "m" : m / 60 + "u"}</button>`).join("")}</div></div>
+      <div class="it"><div class="k">Van</div><input type="time" class="in" id="nudgeFrom" value="${String(st.nudge_from || "09:00").slice(0, 5)}" style="width:120px;padding:8px 10px;min-height:0"></div>
+      <div class="it"><div class="k">Tot</div><input type="time" class="in" id="nudgeTo" value="${String(st.nudge_to || "22:00").slice(0, 5)}" style="width:120px;padding:8px 10px;min-height:0"></div>
+    </div>
+    <div class="sec"><h2>Terugkerende dagtaken</h2><button class="small" id="addRoutine">+ Nieuw</button></div>
+    <div class="list">${S.routines.map((r) => `<div class="row" data-routine="${r.id}" style="${r.active ? "" : "opacity:.5"}"><div class="body"><div class="t">${esc(r.title)}</div><div class="m"><span class="chip lime">${fmtMin(r.duration_min)}</span><span class="chip">${r.weekdays.length === 7 ? "elke dag" : r.weekdays.join(",") === "1,2,3,4,5" ? "doordeweeks" : r.weekdays.map((d) => wd[d - 1]).join(" ")}</span><span class="chip">${dayName(r.start_date, { day: "numeric", month: "short" })} – ${r.end_date ? dayName(r.end_date, { day: "numeric", month: "short" }) : "doorlopend"}</span>${r.active ? "" : `<span class="chip">gepauzeerd</span>`}</div></div></div>`).join("") || `<div class="empty">Nog geen dagtaken</div>`}</div>
+    <div class="sec"><h2>Socials</h2></div>
+    <div class="set"><div class="it"><div><div class="k">Gekoppeld account</div><div class="s">${spAcc() ? "@" + esc(spAcc().handle) + " · " + SP_PLAT[spAcc().platform] : "Nog geen account gekoppeld"}</div></div><button class="small" data-sp-link="1">${spAcc() ? "Wijzig" : "Koppelen"}</button></div></div>
+    <div class="set" style="margin-top:20px"><div class="it"><div><div class="k">Ingelogd</div><div class="s">${esc(S.user.email)}</div></div><button class="small" id="logout">Uitloggen</button></div></div>
+  </section>`;
+}
+
+function liveBanner() {
+  const run = S.tasks.find((t) => t.timer_started_at && !t.done);
+  if (!run) return "";
+  return `<div class="live"><div class="body"><div class="k">⏱ Bezig</div><div class="tt">${esc(run.title)}</div><div class="clk" data-clock="${run.id}" data-raw="1">${fmtClock(elapsed(run))}</div>${run.duration_min ? `<div class="bar2"><i data-prog="${run.id}" style="width:${Math.min(100, (elapsed(run) / (run.duration_min * 60)) * 100)}%"></i></div>` : ""}</div>
+    <div class="acts"><button class="small" data-timer="${run.id}">Pauze</button><button class="small" data-chk="${run.id}" style="background:var(--lime);color:var(--bg);border-color:var(--lime)">Klaar</button></div></div>`;
+}
+
+async function render() {
+  const main = $("#main");
+  const v = S.view;
+  main.innerHTML = liveBanner() + (v === "today" ? viewToday() : v === "tasks" ? viewTasks() : v === "habits" ? viewHabits() : v === "log" ? viewLog() : v === "socials" ? viewSocials() : await viewSettings());
+  if (v === "socials") spPrefetch();
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  $("#fab").classList.toggle("hide", v === "settings" || v === "log" || v === "socials");
+}
+
+function go(v) { S.view = v; render(); scrollTo({ top: 0 }); }
+
+/* ---------- sheet ---------- */
+function openSheet(html, onMount) {
+  $("#sheet").innerHTML = `<div class="grab"></div>` + html;
+  $("#scrim").classList.add("on"); $("#sheet").classList.add("on");
+  onMount && onMount($("#sheet"));
+}
+function closeSheet() { $("#scrim").classList.remove("on"); $("#sheet").classList.remove("on"); }
+$("#scrim").onclick = closeSheet;
+
+function taskSheet(t) {
+  const isNew = !t; t = t || { priority: 2 };
+  openSheet(`<h2>${isNew ? "Nieuwe taak" : t.routine_id ? "Dagtaak" : "Taak bewerken"}</h2>
+    <label class="f"><span>Wat moet er gebeuren?</span><input class="in" id="tTitle" value="${esc(t.title || "")}" placeholder="Bijv. offerte sturen"></label>
+    <label class="f"><span>Notitie</span><textarea class="in" id="tNotes" placeholder="Optioneel">${esc(t.notes || "")}</textarea></label>
+    ${t.routine_id ? "" : `<label class="f"><span>Prioriteit</span><div class="seg" id="tPrio">${[[1, "Hoog"], [2, "Normaal"], [3, "Laag"]].map(([p, l]) => `<button data-p="${p}" class="${t.priority === p ? "on" : ""}">${l}</button>`).join("")}</div></label>
+    <div class="two"><label class="f"><span>Deadline</span><input class="in" type="datetime-local" id="tDue" value="${toLocalInput(t.due_at)}"></label>
+    <label class="f"><span>Herinnering 🔔</span><input class="in" type="datetime-local" id="tRem" value="${toLocalInput(t.remind_at)}"></label></div>
+    <div class="seg" style="margin:-2px 0 14px" id="quickRem"><button data-q="60">Over 1 uur</button><button data-q="tonight">Vanavond 20:00</button><button data-q="morning">Morgen 9:00</button></div>`}
+    <label class="f"><span>Geschatte duur (minuten)</span><input class="in" type="number" inputmode="numeric" id="tDur" value="${t.duration_min || ""}" placeholder="Optioneel"></label>
+    <div class="btns"><button class="btn" id="tSave">${isNew ? "Toevoegen" : "Opslaan"}</button>
+    ${isNew ? "" : `<button class="btn danger" id="tDel">Verwijderen</button>`}</div>`, (el) => {
+    let prio = t.priority || 2;
+    el.querySelectorAll("#tPrio button").forEach((b) => (b.onclick = () => { prio = +b.dataset.p; el.querySelectorAll("#tPrio button").forEach((x) => x.classList.toggle("on", x === b)); }));
+    el.querySelectorAll("#quickRem button").forEach((b) => (b.onclick = () => {
+      const d = new Date();
+      if (b.dataset.q === "60") d.setMinutes(d.getMinutes() + 60);
+      else if (b.dataset.q === "tonight") d.setHours(20, 0, 0, 0);
+      else { d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); }
+      $("#tRem").value = toLocalInput(d.toISOString());
+    }));
+    if (isNew) setTimeout(() => $("#tTitle").focus(), 300);
+    $("#tSave").onclick = async () => {
+      const title = $("#tTitle").value.trim(); if (!title) return $("#tTitle").focus();
+      const row = { title, notes: $("#tNotes").value.trim() || null, duration_min: +$("#tDur").value || null };
+      if (!t.routine_id) {
+        row.priority = prio; row.due_at = fromLocalInput($("#tDue").value);
+        const rem = fromLocalInput($("#tRem").value);
+        if (rem !== t.remind_at) { row.remind_at = rem; row.reminded = false; }
+      }
+      const q = isNew ? sb.from("tasks").insert(row) : sb.from("tasks").update(row).eq("id", t.id);
+      const { error } = await q; if (error) return toast("Opslaan mislukt: " + error.message);
+      closeSheet(); toast(isNew ? "Taak toegevoegd" : "Opgeslagen"); loadAll();
+      if (row.remind_at && (await pushState()) !== "on") setTimeout(() => toast("Zet pushmeldingen aan via ⚙︎ om de herinnering te krijgen"), 2600);
+    };
+    const del = $("#tDel"); if (del) del.onclick = async () => { if (!confirm("Deze taak verwijderen?")) return; await sb.from("tasks").delete().eq("id", t.id); closeSheet(); loadAll(); };
+  });
+}
+
+function doneSheet(t) {
+  const quick = [15, 30, 60, 90, 120, 180];
+  const sw = !t.done && (t.timer_started_at || t.timer_seconds > 0) ? Math.max(1, Math.round(elapsed(t) / 60)) : null;
+  openSheet(`<h2>${t.done ? "Wat heb je gedaan?" : "Klaar! Wat heb je gedaan?"}</h2>
+    <div class="hint">${esc(t.title)}${t.duration_min ? ` · gepland ${fmtMin(t.duration_min)}` : ""}${sw ? ` · ⏱ stopwatch ${fmtMin(sw)}` : ""}</div>
+    <label class="f"><span>Wat heb je precies gedaan?</span><textarea class="in" id="dNote" placeholder="Bijv. 5 producten toegevoegd, leverancier gemaild…">${esc(t.done_note || "")}</textarea></label>
+    <label class="f"><span>Tijd besteed (minuten)</span><input class="in" type="number" inputmode="numeric" id="dMin" value="${sw ?? t.actual_min ?? t.duration_min ?? ""}"></label>
+    <div class="seg" id="dQuick">${quick.map((m) => `<button data-m="${m}">${fmtMin(m)}</button>`).join("")}</div>
+    <div class="btns"><button class="btn" id="dSave">Opslaan</button>
+    ${t.done ? `<button class="btn ghost" id="dUndo">Toch niet klaar</button>` : `<button class="btn ghost" id="dSkip">Afvinken zonder notitie</button>`}</div>`, (el) => {
+    el.querySelectorAll("#dQuick button").forEach((b) => (b.onclick = () => ($("#dMin").value = b.dataset.m)));
+    if (!t.done) setTimeout(() => $("#dNote").focus(), 300);
+    const finish = async (note, min) => {
+      const row = { done: true, done_at: t.done_at || new Date().toISOString(), done_note: note, actual_min: min, timer_seconds: Math.round(elapsed(t)), timer_started_at: null };
+      Object.assign(t, row); closeSheet(); render();
+      const { error } = await sb.from("tasks").update(row).eq("id", t.id);
+      if (error) toast("Opslaan mislukt"); else toast(note ? "Gelogd ✓" : "Afgevinkt ✓");
+    };
+    $("#dSave").onclick = () => finish($("#dNote").value.trim() || null, +$("#dMin").value || null);
+    const sk = $("#dSkip"); if (sk) sk.onclick = () => finish(null, sw || t.duration_min || null);
+    const un = $("#dUndo"); if (un) un.onclick = async () => {
+      Object.assign(t, { done: false, done_at: null }); closeSheet(); render();
+      await sb.from("tasks").update({ done: false, done_at: null }).eq("id", t.id);
+    };
+  });
+}
+
+function habitSheet(h) {
+  const isNew = !h; h = h || { emoji: "💪" };
+  const ems = ["💪", "📚", "🧘", "🏃", "💧", "🥗", "😴", "📵", "✍️", "💰", "🧹", "✦"];
+  openSheet(`<h2>${isNew ? "Nieuwe gewoonte" : "Gewoonte"}</h2>
+    <label class="f"><span>Naam</span><input class="in" id="hTitle" value="${esc(h.title || "")}" placeholder="Bijv. 30 min sporten"></label>
+    <label class="f"><span>Icoon</span><div class="seg" id="hEm">${ems.map((e) => `<button data-e="${e}" class="${h.emoji === e ? "on" : ""}" style="font-size:18px">${e}</button>`).join("")}</div></label>
+    <div class="btns"><button class="btn" id="hSave">${isNew ? "Toevoegen" : "Opslaan"}</button>${isNew ? "" : `<button class="btn danger" id="hDel">Verwijderen</button>`}</div>`, (el) => {
+    let em = h.emoji;
+    el.querySelectorAll("#hEm button").forEach((b) => (b.onclick = () => { em = b.dataset.e; el.querySelectorAll("#hEm button").forEach((x) => x.classList.toggle("on", x === b)); }));
+    $("#hSave").onclick = async () => {
+      const title = $("#hTitle").value.trim(); if (!title) return;
+      const q = isNew ? sb.from("habits").insert({ title, emoji: em }) : sb.from("habits").update({ title, emoji: em }).eq("id", h.id);
+      const { error } = await q; if (error) return toast("Mislukt"); closeSheet(); loadAll();
+    };
+    const d = $("#hDel"); if (d) d.onclick = async () => { if (!confirm("Gewoonte en geschiedenis verwijderen?")) return; await sb.from("habits").delete().eq("id", h.id); closeSheet(); loadAll(); };
+  });
+}
+
+function routineSheet(r) {
+  const isNew = !r; r = r || { weekdays: [1, 2, 3, 4, 5, 6, 7], start_date: addDays(ymd(), 1), active: true, duration_min: 60 };
+  const wd = ["ma", "di", "wo", "do", "vr", "za", "zo"];
+  openSheet(`<h2>${isNew ? "Nieuwe dagtaak" : "Dagtaak"}</h2>
+    <div class="hint">Verschijnt automatisch op de gekozen dagen onder Vandaag.</div>
+    <label class="f"><span>Naam</span><input class="in" id="rTitle" value="${esc(r.title || "")}" placeholder="Bijv. Dropship"></label>
+    <label class="f"><span>Duur (minuten)</span><input class="in" type="number" inputmode="numeric" id="rDur" value="${r.duration_min || ""}"></label>
+    <label class="f"><span>Dagen</span><div class="seg" id="rDays">${wd.map((d, i) => `<button data-d="${i + 1}" class="${r.weekdays.includes(i + 1) ? "on" : ""}">${d}</button>`).join("")}</div></label>
+    <div class="two"><label class="f"><span>Vanaf</span><input class="in" type="date" id="rStart" value="${r.start_date}"></label>
+    <label class="f"><span>Tot en met</span><input class="in" type="date" id="rEnd" value="${r.end_date || ""}"></label></div>
+    <div class="set" style="padding:0 14px"><div class="it"><div class="k">Actief</div><button class="tog ${r.active ? "on" : ""}" id="rAct"></button></div></div>
+    <div class="btns"><button class="btn" id="rSave">${isNew ? "Toevoegen" : "Opslaan"}</button>${isNew ? "" : `<button class="btn danger" id="rDel">Verwijderen</button>`}</div>`, (el) => {
+    let days = [...r.weekdays], act = r.active;
+    el.querySelectorAll("#rDays button").forEach((b) => (b.onclick = () => { const d = +b.dataset.d; days = days.includes(d) ? days.filter((x) => x !== d) : [...days, d].sort(); b.classList.toggle("on"); }));
+    $("#rAct").onclick = (e) => { act = !act; e.currentTarget.classList.toggle("on", act); };
+    $("#rSave").onclick = async () => {
+      const row = { title: $("#rTitle").value.trim(), duration_min: +$("#rDur").value || null, weekdays: days, start_date: $("#rStart").value || ymd(), end_date: $("#rEnd").value || null, active: act };
+      if (!row.title || !days.length) return toast("Vul een naam en minstens één dag in");
+      const q = isNew ? sb.from("routines").insert(row) : sb.from("routines").update(row).eq("id", r.id);
+      const { error } = await q; if (error) return toast("Mislukt: " + error.message); closeSheet(); loadAll();
+    };
+    const d = $("#rDel"); if (d) d.onclick = async () => { if (!confirm("Dagtaak verwijderen? Je logboek blijft bewaard.")) return; await sb.from("routines").delete().eq("id", r.id); closeSheet(); loadAll(); };
+  });
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-every],#nudgeTog,[data-timer],[data-chk],[data-star],[data-hab],[data-task],[data-edithab],[data-routine],[data-go],#addHabit,#addRoutine,#pushOn,#pushTest,#mornTog,#logout");
+  if (!el || el.closest("#sheet")) return;
+  const find = (id) => S.tasks.find((t) => t.id === id);
+  if (el.dataset.every) { S.settings.nudge_every = +el.dataset.every; render(); await sb.from("settings").update({ nudge_every: S.settings.nudge_every }).eq("user_id", S.user.id); toast("Motivatie elke " + el.textContent); return; }
+  if (el.id === "nudgeTog") { S.settings.nudge_enabled = !S.settings.nudge_enabled; el.classList.toggle("on", S.settings.nudge_enabled); await sb.from("settings").update({ nudge_enabled: S.settings.nudge_enabled }).eq("user_id", S.user.id); return; }
+  if (el.dataset.timer) { e.stopPropagation(); return toggleTimer(find(el.dataset.timer)); }
+  if (el.dataset.chk) { e.stopPropagation(); const t = find(el.dataset.chk); if (t.done) { Object.assign(t, { done: false, done_at: null }); render(); await sb.from("tasks").update({ done: false, done_at: null }).eq("id", t.id); } else doneSheet(t); return; }
+  if (el.dataset.star) { const t = find(el.dataset.star); const today = ymd(); const on = t.focus_date === today;
+    if (!on && S.tasks.filter((x) => !x.routine_id && !x.done && x.focus_date === today).length >= 3) return toast("Je top-3 is vol");
+    t.focus_date = on ? null : today; render(); await sb.from("tasks").update({ focus_date: t.focus_date }).eq("id", t.id); return; }
+  if (el.dataset.hab) { const hid = el.dataset.hab, day = el.dataset.day;
+    if (habitDone(hid, day)) { S.logs = S.logs.filter((l) => !(l.habit_id === hid && l.day === day)); render(); await sb.from("habit_logs").delete().eq("habit_id", hid).eq("day", day); }
+    else { S.logs.push({ habit_id: hid, day }); render(); if (navigator.vibrate) navigator.vibrate(12); await sb.from("habit_logs").insert({ habit_id: hid, day }); }
+    return; }
+  if (el.dataset.task) { const t = find(el.dataset.task); if (!t) return; if (t.social_post_id) { S.post = t.social_post_id; return go("socials"); } return t.done ? doneSheet(t) : taskSheet(t); }
+  if (el.dataset.edithab) return habitSheet(S.habits.find((h) => h.id === el.dataset.edithab));
+  if (el.dataset.routine) return routineSheet(S.routines.find((r) => r.id === el.dataset.routine));
+  if (el.dataset.go) return go(el.dataset.go);
+  if (el.id === "addHabit") return habitSheet();
+  if (el.id === "addRoutine") return routineSheet();
+  if (el.id === "pushOn") return enablePush();
+  if (el.id === "pushTest") return testPush();
+  if (el.id === "mornTog") { S.settings.morning_enabled = !S.settings.morning_enabled; el.classList.toggle("on", S.settings.morning_enabled); await sb.from("settings").update({ morning_enabled: S.settings.morning_enabled }).eq("user_id", S.user.id); return; }
+  if (el.id === "logout") { await sb.auth.signOut(); location.reload(); }
+});
+document.addEventListener("change", async (e) => {
+  if ((e.target.id === "nudgeFrom" || e.target.id === "nudgeTo") && e.target.value) { const k = e.target.id === "nudgeFrom" ? "nudge_from" : "nudge_to"; S.settings[k] = e.target.value; await sb.from("settings").update({ [k]: e.target.value }).eq("user_id", S.user.id); toast("Opgeslagen"); return; }
+  if (e.target.id === "mornTime") { S.settings.morning_time = e.target.value; await sb.from("settings").update({ morning_time: e.target.value, last_morning_sent: null }).eq("user_id", S.user.id); toast("Ochtendsamenvatting om " + e.target.value); }
+});
+document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => go(b.dataset.v)));
+$("#gear").onclick = () => go("settings");
+$("#fab").onclick = () => (S.view === "habits" ? habitSheet() : taskSheet());
+
+/* ---------- stopwatch ---------- */
+async function toggleTimer(t) {
+  if (!t) return;
+  const now = new Date().toISOString();
+  const ups = [];
+  if (t.timer_started_at) {
+    Object.assign(t, { timer_seconds: Math.round(elapsed(t)), timer_started_at: null });
+    ups.push(sb.from("tasks").update({ timer_seconds: t.timer_seconds, timer_started_at: null }).eq("id", t.id));
+    toast("Gepauzeerd op " + fmtClock(t.timer_seconds));
+  } else {
+    for (const o of S.tasks.filter((x) => x.timer_started_at && x.id !== t.id)) {
+      Object.assign(o, { timer_seconds: Math.round(elapsed(o)), timer_started_at: null });
+      ups.push(sb.from("tasks").update({ timer_seconds: o.timer_seconds, timer_started_at: null }).eq("id", o.id));
+    }
+    t.timer_started_at = now;
+    ups.push(sb.from("tasks").update({ timer_started_at: now }).eq("id", t.id));
+    if (navigator.vibrate) navigator.vibrate(15);
+    toast("Stopwatch loopt: " + t.title);
+  }
+  render();
+  const res = await Promise.all(ups);
+  if (res.some((r) => r.error)) return toast("Opslaan stopwatch mislukt");
+  notifyTimer(t.id);
+}
+async function notifyTimer(id) {
+  try {
+    const { data } = await sb.auth.getSession();
+    await fetch(FN_URL + "?action=timer", { method: "POST", headers: { Authorization: "Bearer " + data.session.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ task_id: id }) });
+  } catch {}
+}
+setInterval(() => {
+  document.querySelectorAll("[data-clock]").forEach((el) => {
+    const t = S.tasks.find((x) => x.id === el.dataset.clock); if (!t || !t.timer_started_at) return;
+    el.textContent = (el.dataset.raw ? "" : "● ") + fmtClock(elapsed(t));
+  });
+  document.querySelectorAll("[data-prog]").forEach((el) => {
+    const t = S.tasks.find((x) => x.id === el.dataset.prog); if (t && t.duration_min) el.style.width = Math.min(100, (elapsed(t) / (t.duration_min * 60)) * 100) + "%";
+  });
+}, 1000);
+
+/* ---------- push ---------- */
+function b64ToU8(b) { const p = "=".repeat((4 - (b.length % 4)) % 4); const s = atob((b + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...s].map((c) => c.charCodeAt(0))); }
+async function enablePush() {
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("Meldingen niet toegestaan"); return render(); }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID) }));
+    const j = sub.toJSON();
+    const { error } = await sb.from("push_subscriptions").upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, { onConflict: "endpoint" });
+    if (error) throw error;
+    toast("Pushmeldingen staan aan"); render(); setTimeout(testPush, 800);
+  } catch (err) { toast("Lukt niet: " + err.message); }
+}
+async function testPush() {
+  const { data } = await sb.auth.getSession();
+  const r = await fetch(FN_URL, { method: "POST", headers: { Authorization: "Bearer " + data.session.access_token, "Content-Type": "application/json" }, body: "{}" });
+  const j = await r.json().catch(() => ({}));
+  toast(j.sent ? "Testmelding verstuurd" : "Geen toestel gevonden. Zet meldingen opnieuw aan.");
+}
+// abonnement up-to-date houden
+async function syncSub() {
+  if (!("serviceWorker" in navigator) || Notification.permission !== "granted") return;
+  const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (!sub) return;
+  const j = sub.toJSON(); await sb.from("push_subscriptions").upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, { onConflict: "endpoint" });
+}
+
+/* ---------- auth ---------- */
+async function doAuth(signup) {
+  const email = $("#aEmail").value.replace(/\s+/g, "").toLowerCase(), password = $("#aPass").value;
+  $("#aEmail").value = email;
+  $("#aErr").textContent = "";
+  if (!/^[^@]+@[^@]+\.[a-z]{2,}$/.test(email)) return ($("#aErr").textContent = "Vul een geldig e-mailadres in, bijv. naam@gmail.com.");
+  if (password.length < 8) return ($("#aErr").textContent = "Kies een wachtwoord van minimaal 8 tekens.");
+  $("#aLogin").disabled = $("#aSignup").disabled = true;
+  try {
+    if (signup) {
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) throw new Error(/eigenaar|database error/i.test(error.message) ? "Aanmelden is nog niet geopend. Probeer het later opnieuw." : /registered|already|exists/i.test(error.message) ? "Er is al een account met dit e-mailadres. Log in met je bestaande gegevens." : /invalid|format|validate/i.test(error.message) ? "Dat e-mailadres wordt niet geaccepteerd. Controleer het en probeer opnieuw." : "Account aanmaken lukt niet: " + error.message);
+      if (!data.session) throw new Error("Bijna klaar: open de mail die we je net stuurden en bevestig je account. Log daarna hier in.");
+      $("#aLogin").disabled = $("#aSignup").disabled = false;
+      return;
+    }
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(error.message === "Invalid login credentials" ? (signup ? "Account aanmaken lukt niet. Probeer het opnieuw." : "E-mail of wachtwoord klopt niet. Nog geen account? Tik op 'Account aanmaken'.") : error.message);
+  } catch (err) { $("#aErr").textContent = err.message; }
+  $("#aLogin").disabled = $("#aSignup").disabled = false;
+}
+$("#aLogin").onclick = () => doAuth(false);
+$("#aSignup").onclick = () => doAuth(true);
+$("#aPass").addEventListener("keydown", (e) => e.key === "Enter" && doAuth(false));
+
+async function start(session) {
+  await introDone;
+  if (!session) { $("#auth").classList.remove("hide"); $("#app").classList.add("hide"); $("#tabs").classList.add("hide"); $("#fab").classList.add("hide"); return; }
+  if (S.user && S.user.id === session.user.id) return;
+  S.user = session.user;
+  $("#auth").classList.add("hide"); $("#app").classList.remove("hide"); $("#tabs").classList.remove("hide"); $("#fab").classList.remove("hide");
+  const p = new URLSearchParams(location.search);
+  await loadAll();
+  if (p.get("task")) { const t = S.tasks.find((x) => x.id === p.get("task")); if (t && t.social_post_id) { S.post = t.social_post_id; go("socials"); } else if (t) taskSheet(t); history.replaceState(null, "", "/"); }
+  if (p.get("v") === "socials") { go("socials"); history.replaceState(null, "", "/"); }
+  syncSub();
+}
+
+/* ---------- socials ---------- */
+const spBlobs = new Map();
+function spCur() { return S.posts.find((p) => p.id === S.post) || S.posts[0] || null; }
+function spPrefetch() { const p = spCur(); if (!p) return; for (const b of p.bestanden || []) if (!spBlobs.has(b.url)) spBlobs.set(b.url, fetch(b.url).then((r) => (r.ok ? r.blob() : null)).catch(() => null)); }
+const SP_PLAT = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", linkedin: "LinkedIn" };
+function spAcc() { return S.accounts[0] || null; }
+function accountSheet() {
+  const a = spAcc() || { platform: "instagram", handle: "" };
+  openSheet(`<h2>Social account koppelen</h2>
+    <p class="hint" style="margin-top:0">Koppel het account waarvoor je posts wilt krijgen aan je Flowsmid-account.</p>
+    <div class="f"><span style="display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px;font-weight:500">Platform</span><div class="seg">${Object.entries(SP_PLAT).map(([k, v]) => `<button data-plat="${k}" class="${a.platform === k ? "on" : ""}">${v}</button>`).join("")}</div></div>
+    <label class="f" style="margin-top:12px"><span>Accountnaam</span><input class="in" id="saHandle" value="${esc(a.handle)}" placeholder="bijv. jouwbedrijf" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+    <div class="btns"><button class="btn" id="saSave">${a.id ? "Opslaan" : "Koppelen"}</button>${a.id ? `<button class="btn danger" id="saDel">Ontkoppelen</button>` : ""}</div>`, (sh) => {
+    let plat = a.platform;
+    sh.querySelectorAll("[data-plat]").forEach((b) => (b.onclick = () => { plat = b.dataset.plat; sh.querySelectorAll("[data-plat]").forEach((x) => x.classList.toggle("on", x === b)); }));
+    $("#saSave").onclick = async () => {
+      const handle = $("#saHandle").value.trim().replace(/^https?:\/\/(www\.)?[^/]+\//i, "").replace(/^@+/, "").replace(/[/?#].*$/, "").toLowerCase();
+      if (!/^[a-z0-9._-]{1,60}$/.test(handle)) return toast("Vul je accountnaam in, zonder @");
+      const q = a.id ? sb.from("social_accounts").update({ platform: plat, handle }).eq("id", a.id) : sb.from("social_accounts").insert({ platform: plat, handle });
+      const { error } = await q; if (error) return toast("Koppelen mislukt");
+      closeSheet(); toast("Account gekoppeld ✓"); loadAll();
+    };
+    const d = $("#saDel"); if (d) d.onclick = async () => { if (!confirm("Account ontkoppelen?")) return; await sb.from("social_accounts").delete().eq("id", a.id); closeSheet(); loadAll(); };
+  });
+}
+function viewSocials() {
+  const p = spCur();
+  if (!p) { const a = spAcc(); return `<section class="view"><h1 style="font-size:28px">Socials</h1>${a ? `<div class="sp-sub">@${esc(a.handle)} · ${SP_PLAT[a.platform]}</div><div class="empty">Hier komt je post van de dag te staan, met het artwork, de tekst en een paar acties.</div>` : `<div class="sp-sub">Nog geen account gekoppeld</div><div class="sp-card" style="margin-top:0"><div class="sp-txt">Koppel je Instagram, Facebook, TikTok of LinkedIn aan je Flowsmid-account. Daarna verschijnen hier de posts die voor jouw account worden klaargezet.</div><div class="sp-btns"><button class="btn" data-sp-link="1">Account koppelen</button></div></div>`}</section>`; }
+  const today = ymd(), files = p.bestanden || [], acts = p.acties || [], sc = p.scan || {};
+  const stat = (k, l) => (sc[k] || sc[k] === 0 ? `<div><b>${esc(sc[k])}</b>${l}</div>` : "");
+  const older = S.posts.filter((x) => x.id !== p.id);
+  return `<section class="view">
+    <h1 style="font-size:28px">Socials</h1>
+    <div class="sp-sub">@${esc(p.account)} · ${p.datum === today ? "vandaag" : dayName(p.datum)}${p.geplaatst_op ? ` · <span style="color:var(--lime)">geplaatst ✓</span>` : ""}</div>
+    ${files[0] ? `<img class="sp-art" src="${esc(files[0].url)}" alt="Artwork: ${esc(p.kop)}">` : ""}
+    ${files.length ? `<div class="sp-btns">${files.map((b, i) => `<button class="btn${i ? " ghost" : ""}" data-sp-save="${i}">${i ? "Opslaan: " + esc(b.naam) : "Afbeelding opslaan"}</button>`).join("")}</div>` : ""}
+    <div class="sp-card"><div class="lb"><span>Tekst bij de post</span><button class="sp-mini" data-sp-copy="caption">Kopieer</button></div><div class="sp-txt">${esc(p.caption)}</div></div>
+    ${p.hashtags ? `<div class="sp-card"><div class="lb"><span>Hashtags</span><button class="sp-mini" data-sp-copy="hashtags">Kopieer</button></div><div class="sp-tags">${esc(p.hashtags)}</div></div>
+    <div class="sp-btns"><button class="btn ghost" data-sp-copy="alles">Kopieer tekst en hashtags</button></div>` : ""}
+    ${acts.length ? `<div class="sec"><h2>Acties</h2><span>${acts.filter((a) => a.done).length}/${acts.length}</span></div><div class="sp-card" style="margin-top:0">${acts.map((a, i) => `<button class="sp-act ${a.done ? "on" : ""}" data-sp-act="${i}"><i>${ico.check}</i><span>${esc(a.t)}</span></button>`).join("")}</div>` : ""}
+    ${p.scan ? `<div class="sec"><h2>Je account</h2><span>bij de scan</span></div><div class="sp-card" style="margin-top:0"><div class="sp-stats">${stat("volgers", "volgers")}${stat("volgend", "volgend")}${stat("posts", "posts")}</div>${sc.opmerking ? `<div class="sp-note">${esc(sc.opmerking)}</div>` : ""}</div>` : ""}
+    <div class="sp-btns" style="margin-top:22px"><button class="btn${p.geplaatst_op ? " ghost" : ""}" data-sp-posted="1">${p.geplaatst_op ? "Toch nog niet geplaatst" : "Ik heb hem geplaatst"}</button></div>
+    ${older.length ? `<div class="sec"><h2>Eerdere posts</h2><span>${older.length}</span></div><div class="list">${older.map((x) => `<button class="sp-old" data-sp-open="${x.id}">${(x.bestanden || [])[0] ? `<img src="${esc(x.bestanden[0].url)}" alt="" loading="lazy">` : ""}<div><div class="d">${dayName(x.datum, { weekday: "short", day: "numeric", month: "short" })}${x.geplaatst_op ? " · geplaatst ✓" : ""}</div><div class="k">${esc(x.kop)}</div></div></button>`).join("")}</div>` : ""}
+  </section>`;
+}
+async function spCopy(txt) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
+  toast("Gekopieerd ✓");
+}
+async function spSave(b) {
+  let blob = null;
+  try { blob = await (spBlobs.get(b.url) || fetch(b.url).then((r) => (r.ok ? r.blob() : null))); } catch {}
+  if (!blob) { window.open(b.url, "_blank"); return; }
+  const file = new File([blob], b.naam || "post.png", { type: blob.type || "image/png" });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } }
+  catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); toast("Opgeslagen ✓");
+}
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-sp-save],[data-sp-copy],[data-sp-act],[data-sp-posted],[data-sp-open],[data-sp-link]");
+  if (!el) return;
+  if (el.dataset.spLink) return accountSheet();
+  if (el.dataset.spOpen) { S.post = el.dataset.spOpen; render(); scrollTo({ top: 0 }); return; }
+  const p = spCur(); if (!p) return;
+  if (el.dataset.spSave) return spSave(p.bestanden[+el.dataset.spSave]);
+  if (el.dataset.spCopy) { const k = el.dataset.spCopy; return spCopy(k === "caption" ? p.caption : k === "hashtags" ? p.hashtags : p.caption + (p.hashtags ? "\n\n" + p.hashtags : "")); }
+  if (el.dataset.spAct) {
+    const i = +el.dataset.spAct; p.acties = (p.acties || []).map((a, j) => (j === i ? { ...a, done: !a.done } : a)); render();
+    if (navigator.vibrate) navigator.vibrate(10);
+    const { error } = await sb.from("social_posts").update({ acties: p.acties }).eq("id", p.id); if (error) toast("Opslaan mislukt");
+    return;
+  }
+  if (el.dataset.spPosted) {
+    const on = !p.geplaatst_op; p.geplaatst_op = on ? new Date().toISOString() : null;
+    const t = S.tasks.find((x) => x.social_post_id === p.id); if (t) Object.assign(t, { done: on, done_at: on ? p.geplaatst_op : null });
+    render(); toast(on ? "Geplaatst ✓" : "Teruggezet");
+    const { error } = await sb.from("social_posts").update({ geplaatst_op: p.geplaatst_op }).eq("id", p.id); if (error) toast("Opslaan mislukt");
+    if (t) await sb.from("tasks").update({ done: on, done_at: on ? p.geplaatst_op : null }).eq("id", t.id);
+  }
+});
+
+sb.auth.onAuthStateChange((_e, session) => setTimeout(() => start(session), 0));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.user) loadAll(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+</script>
+</body>
+</html>
