@@ -72,6 +72,7 @@ label.l{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
 .dg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.dg>b{width:30px}.dg input{width:130px}
 .tm{background:var(--ink);color:#fff;border-radius:14px;padding:4px 4px 4px 11px;font-size:13px;font-weight:600;white-space:nowrap}.tm .x{color:#fff;font-size:16px}
 .tk .acts{margin-top:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--ok)}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ label.l{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
 (function(){
 var SB='https://uywydquzvdbpfjjrwsbt.supabase.co',KEY='sb_publishable_J1Ewyl4he9-KRj_jv8fIPA_S8vZ2v5_',
 db=supabase.createClient(SB,KEY,{db:{schema:'flowsmid'}}),A=document.getElementById('app'),
-S={tab:'dash',sel:null,off:null,filter:'Open',aanv:[],offs:[],taken:[],media:[],afsp:[],op:null,inst:{prijzen:{}},sig:{}},
+S={tab:'dash',sel:null,off:null,filter:'Open',aanv:[],offs:[],taken:[],media:[],afsp:[],plan:[],op:null,inst:{prijzen:{}},sig:{}},
 ST=['Nieuw','In behandeling','Offerte verstuurd','Akkoord','Gepland','Afgerond','Afgewezen'],
 PR=[['pvc','Pvc leggen, per m²'],['laminaat','Laminaat leggen, per m²'],['ondervloer','Ondervloer leggen, per m²'],['slopen','Oude vloer slopen en afvoeren, per m²'],['plinten','Plinten plaatsen, per meter'],['ophaal','Laminaat ophaalservice, vast bedrag'],['voorrij','Voorrijkosten, vast bedrag']],
 PL=[['hero','Grote foto bovenaan de site','foto'],['project','Projectfoto\'s','foto'],['voor','Video: voor','video'],['na','Video: na','video']];
@@ -97,8 +98,8 @@ function wa(n){return String(n||'').replace(/\D/g,'').replace(/^0/,'31')}
 function by(l,id){return l.filter(function(x){return x.id===id})[0]}
 function sub(o){return(o.regels||[]).reduce(function(s,r){return s+(+r.a||0)*(+r.p||0)},0)}
 
-function load(){return Promise.all([db.from('vs_instellingen').select('*').eq('id',1).single(),db.from('vs_aanvragen').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_offertes').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_taken').select('*').order('datum',{ascending:true,nullsFirst:false}).order('aangemaakt_op'),db.from('vs_media').select('*').order('volgorde').order('aangemaakt_op'),db.from('vs_afspraken').select('*').order('datum').order('tijd')])
- .then(function(r){S.inst=ok(r[0]);S.aanv=ok(r[1]);S.offs=ok(r[2]);S.taken=ok(r[3]);S.media=ok(r[4]);S.afsp=ok(r[5]);if(!S.op)S.op=JSON.parse(JSON.stringify(S.inst.opname||{}))})}
+function load(){return Promise.all([db.from('vs_instellingen').select('*').eq('id',1).single(),db.from('vs_aanvragen').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_offertes').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_taken').select('*').order('datum',{ascending:true,nullsFirst:false}).order('aangemaakt_op'),db.from('vs_media').select('*').order('volgorde').order('aangemaakt_op'),db.from('vs_afspraken').select('*').order('datum').order('tijd'),db.from('vs_plan').select('*').order('fase').order('volgorde')])
+ .then(function(r){S.inst=ok(r[0]);S.aanv=ok(r[1]);S.offs=ok(r[2]);S.taken=ok(r[3]);S.media=ok(r[4]);S.afsp=ok(r[5]);S.plan=ok(r[6]);if(!S.op)S.op=JSON.parse(JSON.stringify(S.inst.opname||{}))})}
 function reload(){return load().then(render).catch(fail)}
 
 function login(m){A.innerHTML='<form class="login" id="lf"><h2>Vloersmid beheer</h2><label class="l">Gebruikersnaam</label><input id="u" autocomplete="username" autocapitalize="none"><label class="l">Wachtwoord</label><input id="p" type="password" autocomplete="current-password"><div class="acts"><button class="btn">Inloggen</button></div><p class="mut">'+e(m||'Log in met je Flowsmid-account.')+'</p></form>';
@@ -115,13 +116,19 @@ function rowF(f){var adr=[f.adres,f.postcode,f.plaats].filter(Boolean).join(', '
 function afk(){var l=S.afsp.filter(function(f){return f.status==='Gepland'&&f.datum>=today()}).slice(0,3);return l.length?'<div class="box"><h3>Komende opnames</h3>'+l.map(rowF).join('')+'</div>':''}
 function opsync(){var a=document.getElementById('opaan');if(!a)return;S.op.aan=a.checked;S.op.vooruit=num(v('opvooruit'))||28;S.op.min_uren=num(v('opmin'))}
 
+function stap(p){return'<label class="tk'+(p.klaar?' dn':'')+'"><input type="checkbox" data-c="pl" data-id="'+p.id+'"'+(p.klaar?' checked':'')+'><span><b>'+e(p.titel)+'</b><small>'+e(p.uitleg)+'</small></span>'+(p.link?(p.link.indexOf('http')===0||p.link==='/'?'<a class="lnk" target="_blank" rel="noopener" href="'+e(p.link)+'">open</a>':'<button class="lnk" data-a="tab" data-id="'+e(p.link)+'">open</button>'):'')+'</label>'}
+function voortgang(){var n=S.plan.filter(function(p){return p.klaar}).length,t=S.plan.length||1;return'<p class="mut">'+n+' van '+S.plan.length+' stappen gedaan</p><div class="bar"><i style="width:'+Math.round(n/t*100)+'%"></i></div>'}
+function planbox(){var open=S.plan.filter(function(p){return!p.klaar});if(!S.plan.length)return'';return'<div class="box"><h3>Plan: naar je eerste klant</h3>'+voortgang()+(open.length?'<p class="mut">Volgende stappen</p>'+open.slice(0,2).map(stap).join(''):'<p>Alle stappen zijn gedaan.</p>')+'<div class="acts"><button class="btn s" data-a="tab" data-id="klant">Bekijk het hele plan</button></div></div>'}
+
 var V={
+klant:function(){var f={},o=[];S.plan.forEach(function(p){if(!f[p.fase]){f[p.fase]={t:p.fase_titel,l:[]};o.push(p.fase)}f[p.fase].l.push(p)});
+ return'<h2>Naar je eerste klant</h2><div class="box">'+voortgang()+'<p class="mut">Werk de stappen van boven naar beneden af, in je eigen tempo. Vink af wat klaar is; de volgende stap staat steeds op je overzicht.</p></div>'+o.map(function(k){var g=f[k],n=g.l.filter(function(p){return p.klaar}).length;return'<div class="box"><h3>'+k+'. '+e(g.t)+' ('+n+'/'+g.l.length+')</h3>'+g.l.map(stap).join('')+'</div>'}).join('')},
 dash:function(){var t=today(),mo=t.slice(0,7),open=S.offs.filter(function(o){return o.status==='Verstuurd'||o.status==='Bekeken'}),
  akk=S.offs.filter(function(o){return o.status==='Akkoord'&&(o.beantwoord_op||'').slice(0,7)===mo}),
  nu=S.taken.filter(function(x){return!x.klaar&&(!x.datum||x.datum<=t)}),kom=S.taken.filter(function(x){return!x.klaar&&x.datum>t}).slice(0,5),
  nw=S.aanv.filter(function(a){return a.status==='Nieuw'}),som=function(l){return l.reduce(function(s,o){return s+(+o.totaal||0)},0)};
  return'<div class="kpi"><div data-a="tab" data-id="aanv"><b>'+nw.length+'</b><span>nieuwe aanvragen</span></div><div data-a="tab" data-id="offs"><b>'+open.length+'</b><span>offertes open · '+eur(som(open))+'</span></div><div data-a="tab" data-id="offs"><b>'+eur(som(akk))+'</b><span>akkoord deze maand</span></div><div data-a="tab" data-id="plan"><b>'+nu.length+'</b><span>taken voor vandaag</span></div></div>'+
- '<div class="two"><div class="box"><h3>Vandaag te doen</h3>'+(nu.map(taak).join('')||'<p class="mut">Niets open. Lekker bezig.</p>')+addTaak()+(kom.length?'<h3 style="margin-top:18px">Komende dagen</h3>'+kom.map(taak).join(''):'')+'</div>'+
+ planbox()+'<div class="two"><div class="box"><h3>Vandaag te doen</h3>'+(nu.map(taak).join('')||'<p class="mut">Niets open. Lekker bezig.</p>')+addTaak()+(kom.length?'<h3 style="margin-top:18px">Komende dagen</h3>'+kom.map(taak).join(''):'')+'</div>'+
  '<div>'+afk()+'<div class="box"><h3>Laatste aanvragen</h3>'+(S.aanv.slice(0,6).map(rowA).join('')||'<p class="mut">Nog geen aanvragen. Ze komen hier binnen via het formulier op de site.</p>')+'</div></div></div>'},
 aanv:function(){if(S.sel)return V.detail(by(S.aanv,S.sel));var f=S.filter,l=S.aanv.filter(function(a){return f==='Alle'||(f==='Open'?['Afgerond','Afgewezen'].indexOf(a.status)<0:a.status===f)});
  return'<h2>Aanvragen</h2><div class="chips">'+['Open','Alle'].concat(ST).map(function(s){return'<button data-a="filter" data-id="'+s+'"'+(s===f?' class="on"':'')+'>'+s+'</button>'}).join('')+'</div><div class="box">'+(l.map(rowA).join('')||'<p class="mut">Geen aanvragen in deze lijst.</p>')+'</div>'},
@@ -159,7 +166,7 @@ inst:function(){var i=S.inst,f=function(k,t){return'<div><label class="l">'+t+'<
  '<div class="box"><h3>Bedrijfsgegevens op de offerte</h3><div class="fg">'+f('bedrijfsnaam','Bedrijfsnaam')+f('kvk','KVK-nummer')+f('btw_nummer','Btw-nummer')+f('iban','IBAN')+f('btw_pct','Btw-percentage')+f('geldig_dagen','Offerte geldig (dagen)')+'</div><label class="l">Standaardtekst onder de offerte</label><textarea data-i="offerte_tekst" rows="3">'+e(i.offerte_tekst)+'</textarea></div>'+
  '<div class="box"><h3>Prijzen (excl. btw)</h3><p class="mut">Hiermee wordt een nieuwe offerte automatisch voorgerekend. Je kunt elke offerte daarna nog aanpassen.</p><div class="fg">'+PR.map(function(p){return'<div><label class="l">'+p[1]+'</label><input data-p="'+p[0]+'" inputmode="decimal" value="'+e(i.prijzen[p[0]]||0)+'"></div>'}).join('')+'</div></div><button class="btn" data-a="isave">Opslaan</button>'}
 };
-function render(){var n=S.aanv.filter(function(a){return a.status==='Nieuw'}).length,t=[['dash','Overzicht'],['aanv','Aanvragen'],['offs','Offertes'],['plan','Planning'],['afsp','Afspraken'],['media','Media'],['inst','Instellingen']];
+function render(){var n=S.aanv.filter(function(a){return a.status==='Nieuw'}).length,t=[['dash','Overzicht'],['klant','Eerste klant'],['aanv','Aanvragen'],['offs','Offertes'],['plan','Planning'],['afsp','Afspraken'],['media','Media'],['inst','Instellingen']];
  A.innerHTML='<div class="top"><div class="r"><b>Vloersmid beheer</b><span><a href="/" target="_blank" rel="noopener">Site</a> · <button class="lnk" data-a="uit">Uitloggen</button></span></div><div class="tabs">'+t.map(function(x){return'<button data-a="tab" data-id="'+x[0]+'"'+(x[0]===S.tab?' class="on"':'')+'>'+x[1]+(x[0]==='aanv'&&n?'<i>'+n+'</i>':'')+'</button>'}).join('')+'</div></div><main>'+V[S.tab]()+'</main>'}
 
 function num(x){return parseFloat(String(x).replace(',','.'))||0}
@@ -207,6 +214,7 @@ isave:function(){var u={prijzen:{},bijgewerkt_op:new Date().toISOString()};[].fo
  [].forEach.call(A.querySelectorAll('[data-p]'),function(el){u.prijzen[el.dataset.p]=num(el.value)});db.from('vs_instellingen').update(u).eq('id',1).then(ok).then(function(){toast('Instellingen opgeslagen');return reload()}).catch(fail)}
 };
 var chg={
+pl:function(id,el){db.from('vs_plan').update({klaar:el.checked,klaar_op:el.checked?new Date().toISOString():null}).eq('id',id).then(ok).then(reload).catch(fail)},
 tk:function(id,el){db.from('vs_taken').update({klaar:el.checked,klaar_op:el.checked?new Date().toISOString():null}).eq('id',id).then(ok).then(reload).catch(fail)},
 status:function(id,el){db.from('vs_aanvragen').update({status:el.value,bijgewerkt_op:new Date().toISOString()}).eq('id',id).then(ok).then(function(){toast('Status: '+el.value);return reload()}).catch(fail)},
 mup:function(plek,el){var fs=[].slice.call(el.files),q=Promise.resolve();if(!fs.length)return;toast('Uploaden…');
