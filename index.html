@@ -3,167 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vloersmid | Pvc en laminaat, vakkundig gelegd</title>
-<meta name="description" content="Vloersmid legt pvc- en laminaatvloeren in Spijkenisse en omgeving. Vraag online een vrijblijvende offerte aan.">
+<title>Vloersmid | Pvc en laminaat laten leggen in Spijkenisse en omgeving</title>
+<meta name="description" content="Vloersmid legt pvc- en laminaatvloeren in Spijkenisse en omgeving. Stuur foto's mee en vraag online een vrijblijvende offerte aan.">
 <meta name="theme-color" content="#1F1B18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/intro.css">
 <style>
-:root{--ground:#F6F1E8;--surface:#FBF8F2;--ink:#1F1B18;--muted:#6B6259;--line:#DDD3C4;--oak:#C08A4E;--oak-deep:#7A5630;--ember:#E2572B;--ember-deep:#B8431D;
+:root{--ground:#fff;--warm:#F6F1E8;--ink:#1F1B18;--muted:#5f574f;--line:#E4DCCF;--oak:#C08A4E;--oak-deep:#7A5630;--ember:#E2572B;--ember-deep:#B8431D;
 --display:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.lock,html.lock body{overflow:hidden}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
+img{display:block;max-width:100%}
 [hidden]{display:none!important}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ember-deep);color:#fff;font:600 15px/1 var(--sans);padding:16px 22px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
-.btn:hover{background:#9c3716;transform:translateY(-1px)}
-.btn[disabled]{opacity:.6;cursor:default;transform:none}
-.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.btn.ghost:hover{background:#F6F1E8;color:var(--ink)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ember-deep);color:#fff;font:600 16px/1 var(--sans);padding:16px 22px;border:0;border-radius:6px;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#9c3716}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--warm)}
 :focus-visible{outline:2px solid var(--ember-deep);outline-offset:3px}
-.eyebrow{font:600 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--oak-deep)}
-section{padding:96px 0}
-@media(max-width:700px){section{padding:64px 0}}
+section{padding:80px 0}
+@media(max-width:700px){section{padding:56px 0}}
+.kop{max-width:40em;margin-bottom:36px}
+.kop h2{font-size:clamp(28px,4vw,40px);line-height:1.1}
+.kop p{color:var(--muted);margin-top:10px}
 
-#intro{position:fixed;inset:0;z-index:100;background:#2a2420;overflow:hidden;cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1)}
-#intro.out{transform:translateY(-100%)}
-#floor{position:absolute;inset:0}
-.pl{position:absolute;opacity:0;animation:lay .36s cubic-bezier(.2,.8,.2,1) forwards;
-box-shadow:inset 0 0 0 1px rgba(60,35,10,.3),inset 0 2px 0 rgba(255,255,255,.14);
-background-image:repeating-linear-gradient(180deg,rgba(80,45,15,0) 0 5px,rgba(80,45,15,.07) 5px 6px,rgba(80,45,15,0) 6px 13px,rgba(255,255,255,.05) 13px 14px),linear-gradient(90deg,rgba(255,255,255,.07),rgba(0,0,0,.07))}
-@keyframes lay{0%{opacity:0;transform:translate3d(46px,-18px,0) rotate(-1.6deg)}60%{opacity:1;transform:translate3d(-3px,0,0)}100%{opacity:1;transform:none}}
-.veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(23,20,17,.46),rgba(23,20,17,.8));opacity:0;transition:opacity .7s}
-.ilogo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F6F1E8;pointer-events:none}
-.ilogo .m{width:min(34vw,150px);height:auto;overflow:visible}
-.ilogo .m rect{opacity:0;transform-box:fill-box}
-.ilogo .w{font:700 clamp(46px,14vw,68px)/1 var(--display);letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .6s .75s,transform .6s .75s}
-.ilogo .t{font:400 15px/1.3 var(--sans);color:#d8cdbd;opacity:0;transition:opacity .6s 1.05s}
-#intro.logo .veil{opacity:1}
-#intro.logo .m .a{animation:pa .45s .15s cubic-bezier(.2,.8,.2,1) forwards}
-#intro.logo .m .b{animation:pb .45s .4s cubic-bezier(.2,.8,.2,1) forwards}
-#intro.logo .m .c{animation:pc .4s .7s cubic-bezier(.3,1.6,.5,1) forwards}
-#intro.logo .w{opacity:1;transform:none}
-#intro.logo .t{opacity:1}
-@keyframes pa{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
-@keyframes pb{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-@keyframes pc{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
-.skip{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 12px/1 var(--sans);letter-spacing:.06em;color:rgba(246,241,232,.55)}
-@media(prefers-reduced-motion:reduce){.pl{animation-duration:.01s}html{scroll-behavior:auto}}
-
-header{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand .m{width:34px;height:34px}.brand .w{font:700 24px/1 var(--display);letter-spacing:-.02em}
-nav{display:flex;align-items:center;gap:28px}
-nav a{font:600 14px/1 var(--sans);text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand .m{width:32px;height:32px}.brand .w{font:700 23px/1 var(--display);letter-spacing:-.02em}
+nav{display:flex;align-items:center;gap:24px}
+nav a{font:600 15px/1 var(--sans);text-decoration:none}
 nav a:not(.btn):hover{color:var(--ember-deep)}
-nav .btn{padding:12px 16px;font-size:14px}
-@media(max-width:820px){nav a:not(.btn){display:none}}
+nav .tel{white-space:nowrap}
+nav .btn{padding:12px 16px;font-size:15px}
+@media(max-width:860px){nav a:not(.btn):not(.tel){display:none}}
+@media(max-width:480px){nav .tel{display:none}}
 
-.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;background:var(--ink);color:#F6F1E8;overflow:hidden}
-.bg{position:absolute;inset:0}
-.bg svg,.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bg svg{opacity:.55}
-.bg img{opacity:0;transition:opacity 1.2s}.bg img.on{opacity:1}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,20,17,.72),rgba(23,20,17,.1) 75%),linear-gradient(180deg,rgba(23,20,17,.25),rgba(23,20,17,.15) 35%,rgba(23,20,17,.9))}
-.hero h1,.hero .lead{text-shadow:0 2px 18px rgba(23,20,17,.55)}
-.hero .wrap{position:relative;width:100%;padding-top:140px;padding-bottom:56px}
-.hero .eyebrow{color:#E0B782}
-.hero h1{font-size:clamp(46px,8vw,96px);line-height:.96;letter-spacing:-.03em;margin:14px 0 22px;max-width:9em}
-.hero .lead{font-size:19px;line-height:1.5;color:#e4dbcd;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:36px 0 0;padding:0;list-style:none;font:600 14px/1.3 var(--sans)}
-.facts li{display:flex;align-items:center;gap:8px}
-.facts li::before{content:"";width:8px;height:8px;background:var(--ember);transform:rotate(45deg)}
+.hero{background:var(--warm)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.025em}
+.hero .lead{font-size:19px;color:var(--muted);margin:18px 0 0;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.checks{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-weight:600;font-size:16px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:18px;height:10px;margin-top:5px;border-left:3px solid var(--ember-deep);border-bottom:3px solid var(--ember-deep);transform:rotate(-45deg) scale(.8)}
+.foto{border-radius:10px;overflow:hidden;background:var(--line);box-shadow:0 18px 40px -18px rgba(31,27,24,.45)}
+.hero .foto{aspect-ratio:4/3}
+.foto img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:0}.hero .foto{order:-1;margin:0 -20px;border-radius:0;box-shadow:none;aspect-ratio:3/2}}
 
-.head{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:end;margin-bottom:48px}
-.head h2{font-size:clamp(30px,4.4vw,44px);line-height:1.06;letter-spacing:-.02em;margin-top:12px}
-.head p{color:var(--muted);font-size:17px}
-@media(max-width:760px){.head{grid-template-columns:1fr}}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-@media(max-width:760px){.cards{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.sw{height:150px}
-.sw.pvc{background:#8f8a82;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 138px,rgba(0,0,0,.28) 138px 140px),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 48px,rgba(0,0,0,.28) 48px 50px),linear-gradient(120deg,#a39d93,#7d776e)}
-.sw.lam{background:#c9a06c;background-image:repeating-linear-gradient(90deg,rgba(60,35,10,0) 0 168px,rgba(60,35,10,.35) 168px 170px),repeating-linear-gradient(180deg,rgba(60,35,10,0) 0 36px,rgba(60,35,10,.3) 36px 38px),repeating-linear-gradient(180deg,rgba(80,45,15,0) 0 5px,rgba(80,45,15,.08) 5px 6px),linear-gradient(120deg,#d4ad7b,#b98c56)}
-.card .in{padding:28px 24px 32px}
-.card h3{font-size:26px;letter-spacing:-.01em;margin-bottom:10px}
-.card p{color:var(--muted)}
-.card ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-weight:600;font-size:15px}
-.card li{display:flex;gap:10px;align-items:baseline}
-.card li::before{content:"";flex:none;width:7px;height:7px;background:var(--oak);transform:translateY(-1px) rotate(45deg)}
+.usp{border-bottom:1px solid var(--line)}
+.usp .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.usp div{padding:20px 16px;border-left:1px solid var(--line);font-size:15px;color:var(--muted)}
+.usp div:first-child{border-left:0;padding-left:0}
+.usp b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:760px){.usp .wrap{grid-template-columns:1fr 1fr}.usp div{border-left:0;padding:14px 12px 14px 0;border-top:1px solid var(--line)}.usp div:nth-child(-n+2){border-top:0}}
 
-.dark{background:var(--ink);color:#F3ECE2}
-.dark .eyebrow{color:#E0B782}.dark .head p{color:#A89D90}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px;margin:0 auto}
-.vid{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#000}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.split .foto{aspect-ratio:3/4;position:sticky;top:90px}
+.werk{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.werk div{padding:18px 0;border-top:1px solid var(--line)}
+.werk h3{font-size:19px;margin-bottom:4px}
+.werk p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:28px}.split .foto{position:static;aspect-ratio:4/3}}
+@media(max-width:560px){.werk{grid-template-columns:1fr}}
+
+.donker{background:var(--ink);color:#F3ECE2}
+.donker .kop p{color:#b9ad9f}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}
 .vid video{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:12px;top:12px;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:2px;background:#F6F1E8;color:var(--ink)}
+.tag{position:absolute;left:10px;top:10px;font:600 13px/1 var(--sans);padding:7px 10px;border-radius:4px;background:#fff;color:var(--ink)}
 .tag.na{background:var(--ember-deep);color:#fff}
+.baw{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.baw ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:18px}
+.baw li b{display:block;color:#E0B782;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){.baw{grid-template-columns:1fr;gap:28px}}
 
-.steps{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s;border-top:1px solid var(--line)}
-.step{padding:28px 24px 8px;counter-increment:s;border-right:1px solid var(--line)}
-.step:first-child{padding-left:0}.step:last-child{border-right:0}
-.step::before{content:"0" counter(s);font:700 15px/1 var(--display);color:var(--ember-deep)}
-.step h3{font-size:21px;margin:14px 0 8px}
-.step p{color:var(--muted);font-size:15px}
-@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.step{border-right:0;border-bottom:1px solid var(--line);padding:24px 16px 24px 0}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-
-.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid figure{margin:0;border-radius:6px;overflow:hidden;background:var(--line);aspect-ratio:4/5}
-.grid figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.grid figure:hover img{transform:scale(1.04)}
-.ph{border-radius:6px;border:1.5px dashed #c9bca8;display:flex;align-items:flex-end;padding:16px;font-size:13px;color:var(--muted);aspect-ratio:4/5;background:repeating-linear-gradient(135deg,rgba(192,138,78,.1) 0 22px,rgba(192,138,78,0) 22px 44px)}
+.warm{background:var(--warm)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid figure{margin:0;border-radius:10px;overflow:hidden;background:var(--line);aspect-ratio:4/5;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(31,27,24,.75))}
 @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}
 
-.contact{background:var(--oak)}
-.contact .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
-.contact h2{font-size:clamp(34px,5.4vw,60px);line-height:1;letter-spacing:-.025em}
-.contact .intro{margin-top:16px;font-size:18px;max-width:26em}
-.ways{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-weight:600;font-size:17px}
-.ways a{text-decoration:none;border-bottom:1.5px solid rgba(31,27,24,.4)}
-.form{background:var(--ground);border-radius:6px;padding:28px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font:700 17px var(--display);margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+.off .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;align-items:start}
+.off h2{font-size:clamp(30px,4.4vw,44px);line-height:1.06}
+.off .intro{margin-top:14px;color:var(--muted)}
+.ways{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-weight:600}
+.ways a{color:var(--ember-deep)}
+.form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 18px 40px -24px rgba(31,27,24,.35)}
 .form .full{grid-column:1/-1}
-.f label,.lab{display:block;font:600 13px/1.3 var(--sans);margin-bottom:6px}
-.f input,.f select,.f textarea{width:100%;font:400 16px/1.3 var(--sans);color:var(--ink);background:#fff;border:1px solid #cfc3b1;border-radius:2px;padding:13px 12px}
+.f label,.lab{display:block;font:600 14px/1.3 var(--sans);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;font:400 16px/1.3 var(--sans);color:var(--ink);background:#fff;border:1px solid #cfc3b1;border-radius:6px;padding:13px 12px}
 .f textarea{min-height:96px;resize:vertical}
-.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #cfc3b1;border-radius:2px;background:#fff;font:600 15px/1.3 var(--sans);cursor:pointer}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #cfc3b1;border-radius:6px;background:#fff;font:600 15px/1.3 var(--sans);cursor:pointer}
 .tg small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .tg input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;border-radius:13px;background:#cfc3b1;position:relative;cursor:pointer;transition:background .2s;margin:0}
 .tg input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
 .tg input:checked{background:var(--ember-deep)}
 .tg input:checked::after{transform:translateX(20px)}
-.up{display:block;border:1.5px dashed #b9aa93;border-radius:2px;padding:16px;text-align:center;font:600 14px/1.4 var(--sans);cursor:pointer;background:#fff}
+.up{display:block;border:1.5px dashed #b9aa93;border-radius:6px;padding:16px;text-align:center;font:600 15px/1.4 var(--sans);cursor:pointer;background:var(--warm)}
 .up small{display:block;font-weight:400;color:var(--muted)}
 .up input{position:absolute;opacity:0;width:1px;height:1px}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.thumbs div{position:relative;width:64px;height:64px;border-radius:2px;overflow:hidden;background:var(--line)}
+.thumbs div{position:relative;width:64px;height:64px;border-radius:6px;overflow:hidden;background:var(--line)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button{position:absolute;right:2px;top:2px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(31,27,24,.8);color:#fff;font-size:13px;line-height:1;cursor:pointer;padding:0}
 .hp{position:absolute;left:-9999px}
 .msg{font-weight:600;color:var(--ember-deep)}
 .done{grid-column:1/-1;text-align:center;padding:32px 8px}
-.done h3{font-size:28px;margin-bottom:8px}
-@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
-@media(max-width:560px){.form{grid-template-columns:1fr;padding:22px 16px}}
+.done h3{font-size:26px;margin-bottom:8px}
+@media(max-width:860px){.off .wrap{grid-template-columns:1fr;gap:28px}}
+@media(max-width:560px){.form{grid-template-columns:1fr;padding:20px 16px}}
 
-footer{background:var(--ink);color:#A89D90;padding:40px 0;font-size:14px}
+footer{background:var(--ink);color:#b9ad9f;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer .brand{color:#F3ECE2}
 footer a{color:#F3ECE2}
 .biz{display:grid;gap:4px;text-align:right}.biz b{color:#F3ECE2;font-weight:600}
 @media(max-width:640px){.biz{text-align:left}}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
@@ -186,53 +163,71 @@ footer a{color:#F3ECE2}
 
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Vloersmid, naar boven"><svg class="m"><use href="#mark"/></svg><span class="w">Vloersmid</span></a>
-  <nav><a href="#diensten">Vloeren</a><a href="#werkwijze">Werkwijze</a><a href="#projecten">Projecten</a><a class="btn" href="#offerte">Offerte aanvragen</a></nav>
+  <nav><a href="#diensten">Wat we doen</a><a href="#voorna">Voor en na</a><a href="#projecten">Werk</a><a class="tel" id="tel" hidden></a><a class="btn" href="#offerte">Offerte aanvragen</a></nav>
 </div></header>
 
 <main id="top">
-<div class="hero">
-  <div class="bg" aria-hidden="true"><svg viewBox="0 0 480 504" preserveAspectRatio="xMidYMid slice"><g id="hb" transform="translate(240 252) rotate(45)"></g></svg><img id="heroimg" alt=""></div>
-  <div class="wrap">
-    <span class="eyebrow">Pvc en laminaat</span>
-    <h1>Vakwerk onder je voeten.</h1>
-    <p class="lead">Vloersmid legt je vloer zoals het hoort: strak in de lijn, netjes langs de randen en afgewerkt tot in de hoeken.</p>
-    <div class="cta"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn ghost" href="#projecten">Bekijk het werk</a></div>
-    <ul class="facts"><li>Pvc</li><li>Laminaat</li><li id="gebied">Spijkenisse en omgeving</li></ul>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Pvc en laminaat, vakkundig gelegd.</h1>
+    <p class="lead">Vloersmid legt je vloer strak en netjes, van ondervloer tot plint. Je stuurt foto's mee en krijgt een duidelijke offerte.</p>
+    <div class="cta"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn line" href="#projecten">Bekijk ons werk</a></div>
+    <ul class="checks"><li>Vrijblijvende offerte</li><li>Oude vloer eruit en afgevoerd, als je dat wilt</li><li>Afgewerkt tot in de hoeken</li></ul>
   </div>
-</div>
+  <div class="foto"><img id="heroimg" src="/img/hero.jpg" alt="Woonkamer met een donkere houtlook vloer, gelegd door Vloersmid" width="1800" height="1350"></div>
+</div></div>
 
-<section id="diensten"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Vloeren</span><h2>Twee vloeren, één standaard</h2></div><p>Welke vloer het ook wordt: hij moet vlak liggen, strak aansluiten en jaren meegaan. Daar draait het om.</p></div>
-  <div class="cards">
-    <article class="card rv"><div class="sw pvc"></div><div class="in"><h3>Pvc</h3><p>Stil, warm aan de voeten en bestand tegen water. Daardoor ook geschikt voor de keuken en de badkamer.</p><ul><li>Geschikt voor vloerverwarming</li><li>Slijtvast en makkelijk schoon te houden</li><li>Recht gelegd of in visgraat</li></ul></div></article>
-    <article class="card rv"><div class="sw lam"></div><div class="in"><h3>Laminaat</h3><p>Sterk, betaalbaar en verkrijgbaar in veel houtlooks. Een mooie vloer zonder groot budget.</p><ul><li>Krasvast in dagelijks gebruik</li><li>Snel gelegd, direct beloopbaar</li><li>Veel keuze in kleur en plankmaat</li></ul></div></article>
+<div class="usp"><div class="wrap">
+  <div><b>Pvc en laminaat</b>Recht gelegd of in visgraat</div>
+  <div><b id="gebied">Spijkenisse en omgeving</b>Ons werkgebied</div>
+  <div><b>Foto's meesturen</b>Zo weten we meteen wat er nodig is</div>
+  <div><b>Online akkoord</b>Offerte bekijken en bevestigen</div>
+</div></div>
+
+<section id="diensten"><div class="wrap split">
+  <div class="foto rv"><img src="/img/detail.jpg" alt="Detail van een gelegde eiken houtlook vloer" loading="lazy" width="1100" height="1467"></div>
+  <div class="rv">
+    <div class="kop"><h2>Wat we voor je doen</h2><p>Alleen de vloer leggen of alles eromheen: je kiest zelf wat je nodig hebt.</p></div>
+    <div class="werk">
+      <div><h3>Pvc leggen</h3><p>Stil, warm aan de voeten en bestand tegen water. Ook voor keuken en badkamer.</p></div>
+      <div><h3>Laminaat leggen</h3><p>Sterk en betaalbaar, in veel houtlooks en plankmaten.</p></div>
+      <div><h3>Ondervloer leggen</h3><p>De juiste ondervloer voor jouw vloer en ondergrond.</p></div>
+      <div><h3>Plinten plaatsen</h3><p>Strak afgewerkt langs de muren en om de hoeken.</p></div>
+      <div><h3>Oude vloer slopen en afvoeren</h3><p>De oude vloer gaat eruit en nemen we mee.</p></div>
+      <div><h3>Laminaat ophaalservice</h3><p>We halen je bestelde vloer voor je op.</p></div>
+    </div>
   </div>
 </div></section>
 
-<section id="voorna" class="dark" hidden><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Voor en na</span><h2>Van oude tegels naar een nieuwe vloer</h2></div><p>Dezelfde woning, voor en na. Oude vloer eruit, nieuwe vloer erin.</p></div>
-  <div class="ba rv">
-    <div class="vid" id="vvoor" hidden><video muted loop playsinline preload="metadata"></video><span class="tag">Voor</span></div>
-    <div class="vid" id="vna" hidden><video muted loop playsinline preload="metadata"></video><span class="tag na">Na</span></div>
+<section id="voorna" class="donker" hidden><div class="wrap">
+  <div class="baw">
+    <div class="ba rv">
+      <div class="vid" id="vvoor" hidden><video muted loop playsinline preload="metadata"></video><span class="tag">Voor</span></div>
+      <div class="vid" id="vna" hidden><video muted loop playsinline preload="metadata"></video><span class="tag na">Na</span></div>
+    </div>
+    <div class="rv">
+      <div class="kop"><h2>Dezelfde woning, voor en na</h2><p>Van een oude tegelvloer naar een nieuwe houtlook vloer. Loop even mee door de woning.</p></div>
+      <ul><li><b>Voor</b>Witte tegels in de woonkamer en de hal</li><li><b>Na</b>Een nieuwe houtlook vloer, strak doorgelegd</li></ul>
+    </div>
   </div>
+</div></section>
+
+<section id="projecten" class="warm"><div class="wrap">
+  <div class="kop rv"><h2>Ons werk</h2><p>Vloeren die Vloersmid heeft gelegd.</p></div>
+  <div class="grid rv" id="grid"><figure><img src="/img/detail.jpg" alt="Vloer gelegd door Vloersmid" loading="lazy"></figure><figure><img src="/img/kamer.jpg" alt="Vloer gelegd door Vloersmid" loading="lazy"></figure></div>
 </div></section>
 
 <section id="werkwijze"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Werkwijze</span><h2>Zo gaat het in zijn werk</h2></div><p>Geen verrassingen achteraf. Je weet vooraf wat er gebeurt, wanneer en wat het kost.</p></div>
+  <div class="kop rv"><h2>Zo werkt het</h2><p>Je weet vooraf wat er gebeurt, wanneer en wat het kost.</p></div>
   <div class="steps rv">
-    <div class="step"><h3>Aanvragen</h3><p>Je vult het formulier in en stuurt foto's van de ruimte mee. Dat scheelt een bezoek.</p></div>
-    <div class="step"><h3>Offerte</h3><p>Je krijgt een duidelijke prijs met wat erbij hoort. Online akkoord geven kan direct.</p></div>
-    <div class="step"><h3>Leggen</h3><p>Op de afgesproken dag ligt de vloer erin. Netjes gewerkt, tot in de hoeken.</p></div>
-    <div class="step"><h3>Opleveren</h3><p>We lopen de vloer samen na. Pas als jij tevreden bent, is het klaar.</p></div>
+    <div class="step"><h3>Aanvragen</h3><p>Vul het formulier in en stuur foto's van de ruimte mee.</p></div>
+    <div class="step"><h3>Offerte</h3><p>Je krijgt een duidelijke prijs. Akkoord geven kan online.</p></div>
+    <div class="step"><h3>Leggen</h3><p>Op de afgesproken dag ligt de vloer erin.</p></div>
+    <div class="step"><h3>Opleveren</h3><p>We lopen de vloer samen na. Pas dan is het klaar.</p></div>
   </div>
 </div></section>
 
-<section id="projecten" class="alt"><div class="wrap">
-  <div class="head rv"><div><span class="eyebrow">Projecten</span><h2>Werk dat voor zich spreekt</h2></div><p>Vloeren die Vloersmid heeft gelegd.</p></div>
-  <div class="grid rv" id="grid"><div class="ph">Foto volgt</div><div class="ph">Foto volgt</div><div class="ph">Foto volgt</div></div>
-</div></section>
-
-<section id="offerte" class="contact"><div class="wrap">
+<section id="offerte" class="off warm"><div class="wrap">
   <div class="rv"><h2>Vraag je offerte aan</h2><p class="intro">Vul in wat je wilt en stuur foto's mee van de ruimte en de lastige hoekjes. Je krijgt een vrijblijvende offerte.</p>
     <ul class="ways" id="ways"></ul></div>
   <form class="form rv" id="form" novalidate>
@@ -245,7 +240,7 @@ footer a{color:#F3ECE2}
     <label class="tg"><span>Plinten plaatsen</span><input type="checkbox" name="plinten"></label>
     <label class="tg"><span>Ondervloer leggen</span><input type="checkbox" name="ondervloer"></label>
     <label class="tg"><span>Oude vloer slopen en afvoeren</span><input type="checkbox" name="slopen"></label>
-    <label class="tg"><span>Laminaat ophaalservice<small>Wij halen je vloer op bij de winkel</small></span><input type="checkbox" name="ophaalservice"></label>
+    <label class="tg"><span>Laminaat ophaalservice<small>Wij halen je vloer voor je op</small></span><input type="checkbox" name="ophaalservice"></label>
     <div class="full"><span class="lab">Foto's van de vloer of woning</span><label class="up">Foto's kiezen<small>Maximaal 8 foto's</small><input type="file" accept="image/*" multiple data-s="ruimte"></label><div class="thumbs" data-t="ruimte"></div></div>
     <div class="full"><span class="lab">Foto's van de moeilijke hoekjes</span><label class="up">Foto's kiezen<small>Denk aan deurposten, leidingen, trapgat of nissen</small><input type="file" accept="image/*" multiple data-s="hoek"></label><div class="thumbs" data-t="hoek"></div></div>
     <div class="f full"><label for="opmerking">Opmerking</label><textarea id="opmerking" name="opmerking" placeholder="Bijvoorbeeld: gewenste periode, verdieping, vloerverwarming"></textarea></div>
@@ -259,77 +254,6 @@ footer a{color:#F3ECE2}
   <a class="brand" href="#top" aria-label="Vloersmid"><svg class="m" width="30" height="30"><use href="#mark"/></svg><span class="w">Vloersmid</span></a>
   <div class="biz"><span>Vloersmid is onderdeel van <b>Deco-Reno</b></span><span>Gevestigd in Spijkenisse · KVK 98349511</span><span>© <span id="yr">2026</span> Deco-Reno · Website door <a href="https://flowsmid.nl">Flowsmid</a> · <a href="/beheer/">Beheer</a></span></div>
 </div></footer>
-
-<script>
-(function(){
-  var SB='https://uywydquzvdbpfjjrwsbt.supabase.co',KEY='sb_publishable_J1Ewyl4he9-KRj_jv8fIPA_S8vZ2v5_';
-  function $(i){return document.getElementById(i)}
-  function rpc(n,b){return fetch(SB+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json','Content-Profile':'flowsmid','Accept-Profile':'flowsmid'},body:JSON.stringify(b||{})})
-    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'Er ging iets mis. Probeer het opnieuw.');return j})})}
-
-  var I=$('intro'),F=$('floor'),root=document.documentElement,done=false;
-  var W=innerWidth,H=innerHeight,ph=Math.max(54,Math.min(104,Math.round(H/9))),L=Math.round(ph*5.4);
-  var rows=Math.ceil(H/ph),tones=['#c9a06c','#c2965f','#d1ab78','#b98c56','#cba574','#bf935e','#d6b383'],offs=[0,.38,.71,.2,.55],list=[],r,x;
-  for(r=0;r<rows;r++)for(x=-offs[r%5]*L;x<W;x+=L)list.push([x,r*ph]);
-  var step=Math.min(70,2000/list.length),frag=document.createDocumentFragment();
-  list.forEach(function(p,i){var d=document.createElement('div');d.className='pl';
-    d.style.cssText='left:'+p[0]+'px;top:'+p[1]+'px;width:'+L+'px;height:'+ph+'px;background-color:'+tones[(i*5+Math.floor(p[1]/ph)*3)%tones.length]+';animation-delay:'+Math.round(i*step)+'ms';
-    frag.appendChild(d)});
-  F.appendChild(frag);
-  var total=list.length*step+380;
-  function end(){if(done)return;done=true;I.classList.add('out');root.classList.remove('lock');setTimeout(function(){I.style.display='none'},900)}
-  setTimeout(function(){I.classList.add('logo')},total);
-  setTimeout(end,total+2500);
-  I.addEventListener('click',end);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')end()});
-
-  (function(){var g=$('hb'),NS='http://www.w3.org/2000/svg',s=44,n=4,j=3,seed=7,k,i,
-    col=['#C08A4E','#C08A4E','#d2a26a','#a87440','#a87440','#7A5630'];
-    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-    function add(x,y,w,h){if(Math.abs(x+w/2)+Math.abs(y+h/2)>560)return;var e=document.createElementNS(NS,'rect');
-      e.setAttribute('x',x+j/2);e.setAttribute('y',y+j/2);e.setAttribute('width',w-j);e.setAttribute('height',h-j);e.setAttribute('rx',2);
-      e.setAttribute('fill',col[Math.floor(rnd()*col.length)]);g.appendChild(e)}
-    for(k=-3;k<4;k++)for(i=-16;i<17;i++){add((i+2*n*k)*s,i*s,n*s,s);add((i+n+2*n*k)*s,(i-n+1)*s,s,n*s)}
-  })();
-  $('yr').textContent=new Date().getFullYear();
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);var v=e.target.querySelectorAll('video');for(var i=0;i<v.length;i++)v[i].play().catch(function(){})}})},{threshold:.12}):null;
-  [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('on')});
-
-  function pub(p){return SB+'/storage/v1/object/public/vloersmid-media/'+p}
-  rpc('vs_publiek').then(function(d){
-    var m=d.media||[],pr=[];
-    if(d.werkgebied)$('gebied').textContent=d.werkgebied;
-    m.forEach(function(x){
-      if(x.plek==='hero'&&x.soort==='foto'){var h=$('heroimg');h.onload=function(){h.classList.add('on')};h.src=pub(x.pad)}
-      else if(x.plek==='project'&&x.soort==='foto')pr.push(x);
-      else if((x.plek==='voor'||x.plek==='na')&&x.soort==='video'){var b=$('v'+x.plek);b.hidden=false;b.querySelector('video').src=pub(x.pad);$('voorna').hidden=false}
-    });
-    if(pr.length){var g=$('grid');g.innerHTML='';pr.forEach(function(x){var f=document.createElement('figure'),im=document.createElement('img');im.loading='lazy';im.alt=x.titel||'Vloer gelegd door Vloersmid';im.src=pub(x.pad);f.appendChild(im);g.appendChild(f)})}
-    function way(t,href){var li=document.createElement('li'),a=document.createElement('a');a.textContent=t;a.href=href;li.appendChild(a);$('ways').appendChild(li)}
-    if(d.telefoon)way('Bel '+d.telefoon,'tel:'+d.telefoon.replace(/[^0-9+]/g,''));
-    if(d.whatsapp)way('Stuur een WhatsApp','https://wa.me/'+d.whatsapp.replace(/\D/g,'').replace(/^0/,'31'));
-    if(d.email)way(d.email,'mailto:'+d.email);
-  }).catch(function(){});
-
-  var files={ruimte:[],hoek:[]},form=$('form'),msg=$('msg');
-  function draw(s){var t=form.querySelector('[data-t="'+s+'"]');t.innerHTML='';files[s].forEach(function(f,i){var d=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button');im.src=f.u;im.alt='';b.type='button';b.textContent='×';b.setAttribute('aria-label','Foto verwijderen');b.onclick=function(){files[s].splice(i,1);draw(s)};d.appendChild(im);d.appendChild(b);t.appendChild(d)})}
-  [].forEach.call(form.querySelectorAll('input[type=file]'),function(inp){inp.addEventListener('change',function(){var s=inp.dataset.s;[].forEach.call(inp.files,function(f){if(files[s].length<8)files[s].push({f:f,u:URL.createObjectURL(f)})});inp.value='';draw(s)})});
-  function shrink(f){return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();
-    im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b?{b:b,x:'jpg',t:'image/jpeg'}:null)},'image/jpeg',.82)};
-    im.onerror=function(){var x=(f.name.split('.').pop()||'').toLowerCase();res(/^(jpg|jpeg|png|webp|heic)$/.test(x)&&f.size<1e7?{b:f,x:x,t:f.type||'image/'+x}:null)};im.src=u})}
-  function uuid(){return crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,function(){return(Math.random()*16|0).toString(16)})}
-  function upload(){var id=uuid(),out=[],q=Promise.resolve();
-    ['ruimte','hoek'].forEach(function(s){files[s].forEach(function(o,i){q=q.then(function(){msg.textContent='Foto '+(out.length+1)+' uploaden…';return shrink(o.f)}).then(function(z){if(!z)return;var pad='in/'+id+'/'+s.charAt(0)+i+'.'+z.x;
-      return fetch(SB+'/storage/v1/object/vloersmid-aanvragen/'+pad,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':z.t},body:z.b}).then(function(r){if(r.ok)out.push({pad:pad,soort:s})})})})});
-    return q.then(function(){return out})}
-  form.addEventListener('submit',function(ev){ev.preventDefault();var d={},b=$('send');
-    [].forEach.call(form.elements,function(el){if(!el.name)return;d[el.name]=el.type==='checkbox'?el.checked:el.value.trim()});
-    if(!d.naam||!d.telefoon||!d.m2){msg.textContent='Vul je naam, telefoonnummer en het aantal vierkante meters in.';return}
-    b.disabled=true;msg.textContent='Bezig met versturen…';
-    upload().then(function(f){d.fotos=f;return rpc('vs_aanvraag_indienen',{p:d})}).then(function(){
-      form.innerHTML='<div class="done"><h3>Bedankt, je aanvraag is binnen.</h3><p>Je hoort zo snel mogelijk van Vloersmid.</p></div>';
-    }).catch(function(e){b.disabled=false;msg.textContent=e.message})});
-})();
-</script>
+<script src="/site.js"></script>
 </body>
 </html>
