@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/planken.jpg">
 <link rel="stylesheet" href="/intro.css">
 <style>
 :root{--ground:#fff;--warm:#F6F1E8;--ink:#1F1B18;--muted:#5f574f;--line:#E4DCCF;--oak:#C08A4E;--oak-deep:#7A5630;--ember:#E2572B;--ember-deep:#B8431D;
@@ -134,6 +135,30 @@ nav .btn{padding:12px 16px;font-size:15px}
 @media(max-width:860px){.off .wrap{grid-template-columns:1fr;gap:28px}}
 @media(max-width:560px){.form{grid-template-columns:1fr;padding:20px 16px}}
 
+.op .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;align-items:start}
+.op h2{font-size:clamp(30px,4.4vw,44px);line-height:1.06}
+.op .intro{margin-top:14px;color:var(--muted)}
+.opbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 18px 40px -24px rgba(31,27,24,.35)}
+.ctop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ctop b{font:700 19px var(--display);text-transform:capitalize}
+.cnav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.cnav[disabled]{opacity:.3;cursor:default}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cwd{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:4px 0;text-transform:uppercase}
+.cd{aspect-ratio:1;border:0;border-radius:8px;background:none;font:400 16px var(--sans);color:#b3a99c}
+.cd.av{background:var(--warm);color:var(--ink);font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--oak)}
+.cd.av:hover{background:#eadfce}
+.cd.sel{background:var(--ember-deep);color:#fff;box-shadow:none}
+.kies{margin:18px 0 10px;font-weight:600}
+.tijden{display:flex;flex-wrap:wrap;gap:8px}
+.ct{border:1.5px solid var(--ink);background:#fff;border-radius:6px;padding:10px 16px;font:600 16px var(--sans);cursor:pointer;color:var(--ink)}
+.ct.sel{background:var(--ink);color:#fff}
+.opform{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.opform .full{grid-column:1/-1}
+.opsum{font-weight:600;color:var(--ember-deep)}
+@media(max-width:860px){.op .wrap{grid-template-columns:1fr;gap:28px}}
+@media(max-width:560px){.opform{grid-template-columns:1fr}.opbox{padding:16px}}
+
 footer{background:var(--ink);color:#b9ad9f;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer .brand{color:#F3ECE2}
@@ -163,7 +188,7 @@ footer a{color:#F3ECE2}
 
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Vloersmid, naar boven"><svg class="m"><use href="#mark"/></svg><span class="w">Vloersmid</span></a>
-  <nav><a href="#diensten">Wat we doen</a><a href="#voorna">Voor en na</a><a href="#projecten">Werk</a><a class="tel" id="tel" hidden></a><a class="btn" href="#offerte">Offerte aanvragen</a></nav>
+  <nav><a href="#diensten">Wat we doen</a><a href="#voorna">Voor en na</a><a href="#projecten">Werk</a><a href="#opname" data-op hidden>Opname plannen</a><a class="tel" id="tel" hidden></a><a class="btn" href="#offerte">Offerte aanvragen</a></nav>
 </div></header>
 
 <main id="top">
@@ -171,7 +196,7 @@ footer a{color:#F3ECE2}
   <div>
     <h1>Pvc en laminaat, vakkundig gelegd.</h1>
     <p class="lead">Vloersmid legt je vloer strak en netjes, van ondervloer tot plint. Je stuurt foto's mee en krijgt een duidelijke offerte.</p>
-    <div class="cta"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn line" href="#projecten">Bekijk ons werk</a></div>
+    <div class="cta"><a class="btn" href="#offerte">Offerte aanvragen</a><a class="btn line" href="#opname" data-op hidden>Plan een opname</a><a class="btn line" href="#projecten">Bekijk ons werk</a></div>
     <ul class="checks"><li>Vrijblijvende offerte</li><li>Oude vloer eruit en afgevoerd, als je dat wilt</li><li>Afgewerkt tot in de hoeken</li></ul>
   </div>
   <div class="foto"><img id="heroimg" src="/img/hero.jpg" alt="Woonkamer met een donkere houtlook vloer, gelegd door Vloersmid" width="1800" height="1350"></div>
@@ -227,6 +252,27 @@ footer a{color:#F3ECE2}
   </div>
 </div></section>
 
+<section id="opname" class="op" hidden><div class="wrap">
+  <div class="rv"><h2>Plan een opname</h2><p class="intro">We komen bij je langs om de ruimte te bekijken en in te meten. Kies in de kalender een moment dat jou past.</p></div>
+  <div class="opbox rv" id="opbox">
+    <div id="cal"></div>
+    <p class="kies" id="opkies"></p>
+    <div class="tijden" id="tijden"></div>
+    <form class="opform" id="opform" hidden novalidate>
+      <p class="opsum full" id="opsum"></p>
+      <div class="f"><label for="onaam">Naam</label><input id="onaam" name="naam" autocomplete="name" required></div>
+      <div class="f"><label for="otel">Telefoon</label><input id="otel" name="telefoon" type="tel" autocomplete="tel" required></div>
+      <div class="f full"><label for="oadres">Straat en huisnummer</label><input id="oadres" name="adres" autocomplete="street-address" required></div>
+      <div class="f"><label for="opc">Postcode</label><input id="opc" name="postcode" autocomplete="postal-code"></div>
+      <div class="f"><label for="oplaats">Plaats</label><input id="oplaats" name="plaats" autocomplete="address-level2" required></div>
+      <div class="f full"><label for="omail">E-mail (voor de bevestiging)</label><input id="omail" name="email" type="email" autocomplete="email"></div>
+      <div class="f full"><label for="oopm">Opmerking</label><textarea id="oopm" name="opmerking" placeholder="Bijvoorbeeld: welke ruimtes, parkeren, bel werkt niet"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full"><button class="btn" id="opsend" type="submit">Afspraak bevestigen</button> <span class="msg" id="opmsg" role="status"></span></div>
+    </form>
+  </div>
+</div></section>
+
 <section id="offerte" class="off warm"><div class="wrap">
   <div class="rv"><h2>Vraag je offerte aan</h2><p class="intro">Vul in wat je wilt en stuur foto's mee van de ruimte en de lastige hoekjes. Je krijgt een vrijblijvende offerte.</p>
     <ul class="ways" id="ways"></ul></div>
@@ -255,5 +301,6 @@ footer a{color:#F3ECE2}
   <div class="biz"><span>Vloersmid is onderdeel van <b>Deco-Reno</b></span><span>Gevestigd in Spijkenisse · KVK 98349511</span><span>© <span id="yr">2026</span> Deco-Reno · Website door <a href="https://flowsmid.nl">Flowsmid</a> · <a href="/beheer/">Beheer</a></span></div>
 </div></footer>
 <script src="/site.js"></script>
+<script src="/opname.js"></script>
 </body>
 </html>

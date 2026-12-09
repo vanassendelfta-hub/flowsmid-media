@@ -69,6 +69,9 @@ label.l{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
 .toast.bad{background:var(--ember)}
 .login{max-width:340px;margin:12vh auto;padding:0 16px}
 .mut{color:var(--muted);font-size:13px}
+.dg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}.dg>b{width:30px}.dg input{width:130px}
+.tm{background:var(--ink);color:#fff;border-radius:14px;padding:4px 4px 4px 11px;font-size:13px;font-weight:600;white-space:nowrap}.tm .x{color:#fff;font-size:16px}
+.tk .acts{margin-top:8px}
 </style>
 </head>
 <body>
@@ -78,7 +81,7 @@ label.l{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
 (function(){
 var SB='https://uywydquzvdbpfjjrwsbt.supabase.co',KEY='sb_publishable_J1Ewyl4he9-KRj_jv8fIPA_S8vZ2v5_',
 db=supabase.createClient(SB,KEY,{db:{schema:'flowsmid'}}),A=document.getElementById('app'),
-S={tab:'dash',sel:null,off:null,filter:'Open',aanv:[],offs:[],taken:[],media:[],inst:{prijzen:{}},sig:{}},
+S={tab:'dash',sel:null,off:null,filter:'Open',aanv:[],offs:[],taken:[],media:[],afsp:[],op:null,inst:{prijzen:{}},sig:{}},
 ST=['Nieuw','In behandeling','Offerte verstuurd','Akkoord','Gepland','Afgerond','Afgewezen'],
 PR=[['pvc','Pvc leggen, per m²'],['laminaat','Laminaat leggen, per m²'],['ondervloer','Ondervloer leggen, per m²'],['slopen','Oude vloer slopen en afvoeren, per m²'],['plinten','Plinten plaatsen, per meter'],['ophaal','Laminaat ophaalservice, vast bedrag'],['voorrij','Voorrijkosten, vast bedrag']],
 PL=[['hero','Grote foto bovenaan de site','foto'],['project','Projectfoto\'s','foto'],['voor','Video: voor','video'],['na','Video: na','video']];
@@ -94,8 +97,8 @@ function wa(n){return String(n||'').replace(/\D/g,'').replace(/^0/,'31')}
 function by(l,id){return l.filter(function(x){return x.id===id})[0]}
 function sub(o){return(o.regels||[]).reduce(function(s,r){return s+(+r.a||0)*(+r.p||0)},0)}
 
-function load(){return Promise.all([db.from('vs_instellingen').select('*').eq('id',1).single(),db.from('vs_aanvragen').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_offertes').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_taken').select('*').order('datum',{ascending:true,nullsFirst:false}).order('aangemaakt_op'),db.from('vs_media').select('*').order('volgorde').order('aangemaakt_op')])
- .then(function(r){S.inst=ok(r[0]);S.aanv=ok(r[1]);S.offs=ok(r[2]);S.taken=ok(r[3]);S.media=ok(r[4])})}
+function load(){return Promise.all([db.from('vs_instellingen').select('*').eq('id',1).single(),db.from('vs_aanvragen').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_offertes').select('*').order('aangemaakt_op',{ascending:false}),db.from('vs_taken').select('*').order('datum',{ascending:true,nullsFirst:false}).order('aangemaakt_op'),db.from('vs_media').select('*').order('volgorde').order('aangemaakt_op'),db.from('vs_afspraken').select('*').order('datum').order('tijd')])
+ .then(function(r){S.inst=ok(r[0]);S.aanv=ok(r[1]);S.offs=ok(r[2]);S.taken=ok(r[3]);S.media=ok(r[4]);S.afsp=ok(r[5]);if(!S.op)S.op=JSON.parse(JSON.stringify(S.inst.opname||{}))})}
 function reload(){return load().then(render).catch(fail)}
 
 function login(m){A.innerHTML='<form class="login" id="lf"><h2>Vloersmid beheer</h2><label class="l">Gebruikersnaam</label><input id="u" autocomplete="username" autocapitalize="none"><label class="l">Wachtwoord</label><input id="p" type="password" autocomplete="current-password"><div class="acts"><button class="btn">Inloggen</button></div><p class="mut">'+e(m||'Log in met je Flowsmid-account.')+'</p></form>';
@@ -108,6 +111,10 @@ function addTaak(aid){return'<div class="add"><input id="nt" placeholder="Nieuwe
 function rowA(a){return'<div class="row" data-a="open" data-id="'+a.id+'"><span><b>#'+a.nummer+' '+e(a.naam)+'</b><small>'+e(a.vloer)+' · '+(+a.m2)+' m² · '+e(a.plaats||'')+' · '+dnl(a.aangemaakt_op)+'</small></span><span class="st '+e(a.status.split(' ')[0])+'">'+e(a.status)+'</span></div>'}
 function rowO(o){return'<div class="row" data-a="offopen" data-id="'+o.id+'"><span><b>Offerte '+o.nummer+' · '+e(o.klant.naam||'')+'</b><small>'+eur(o.totaal)+' incl. btw'+(o.geldig_tot?' · geldig tot '+dnl(o.geldig_tot):'')+'</small></span><span class="st '+o.status+'">'+o.status+'</span></div>'}
 
+function rowF(f){var adr=[f.adres,f.postcode,f.plaats].filter(Boolean).join(', ');return'<div class="tk"><span><b>'+dnl(f.datum)+' · '+e(f.tijd)+' · '+e(f.naam)+'</b><small>'+e(adr)+(f.opmerking?' · '+e(f.opmerking):'')+'</small><div class="acts"><a class="btn s" href="tel:'+e(f.telefoon)+'">Bel</a><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/'+wa(f.telefoon)+'">WhatsApp</a><a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(adr)+'">Route</a>'+(f.status==='Gepland'?'<button class="btn s" data-a="afst" data-id="'+f.id+'|Afgerond">Afgerond</button><button class="btn s" data-a="afst" data-id="'+f.id+'|Geannuleerd">Annuleren</button>':'<span class="st">'+f.status+'</span>')+'</div></span></div>'}
+function afk(){var l=S.afsp.filter(function(f){return f.status==='Gepland'&&f.datum>=today()}).slice(0,3);return l.length?'<div class="box"><h3>Komende opnames</h3>'+l.map(rowF).join('')+'</div>':''}
+function opsync(){var a=document.getElementById('opaan');if(!a)return;S.op.aan=a.checked;S.op.vooruit=num(v('opvooruit'))||28;S.op.min_uren=num(v('opmin'))}
+
 var V={
 dash:function(){var t=today(),mo=t.slice(0,7),open=S.offs.filter(function(o){return o.status==='Verstuurd'||o.status==='Bekeken'}),
  akk=S.offs.filter(function(o){return o.status==='Akkoord'&&(o.beantwoord_op||'').slice(0,7)===mo}),
@@ -115,7 +122,7 @@ dash:function(){var t=today(),mo=t.slice(0,7),open=S.offs.filter(function(o){ret
  nw=S.aanv.filter(function(a){return a.status==='Nieuw'}),som=function(l){return l.reduce(function(s,o){return s+(+o.totaal||0)},0)};
  return'<div class="kpi"><div data-a="tab" data-id="aanv"><b>'+nw.length+'</b><span>nieuwe aanvragen</span></div><div data-a="tab" data-id="offs"><b>'+open.length+'</b><span>offertes open · '+eur(som(open))+'</span></div><div data-a="tab" data-id="offs"><b>'+eur(som(akk))+'</b><span>akkoord deze maand</span></div><div data-a="tab" data-id="plan"><b>'+nu.length+'</b><span>taken voor vandaag</span></div></div>'+
  '<div class="two"><div class="box"><h3>Vandaag te doen</h3>'+(nu.map(taak).join('')||'<p class="mut">Niets open. Lekker bezig.</p>')+addTaak()+(kom.length?'<h3 style="margin-top:18px">Komende dagen</h3>'+kom.map(taak).join(''):'')+'</div>'+
- '<div class="box"><h3>Laatste aanvragen</h3>'+(S.aanv.slice(0,6).map(rowA).join('')||'<p class="mut">Nog geen aanvragen. Ze komen hier binnen via het formulier op de site.</p>')+'</div></div>'},
+ '<div>'+afk()+'<div class="box"><h3>Laatste aanvragen</h3>'+(S.aanv.slice(0,6).map(rowA).join('')||'<p class="mut">Nog geen aanvragen. Ze komen hier binnen via het formulier op de site.</p>')+'</div></div></div>'},
 aanv:function(){if(S.sel)return V.detail(by(S.aanv,S.sel));var f=S.filter,l=S.aanv.filter(function(a){return f==='Alle'||(f==='Open'?['Afgerond','Afgewezen'].indexOf(a.status)<0:a.status===f)});
  return'<h2>Aanvragen</h2><div class="chips">'+['Open','Alle'].concat(ST).map(function(s){return'<button data-a="filter" data-id="'+s+'"'+(s===f?' class="on"':'')+'>'+s+'</button>'}).join('')+'</div><div class="box">'+(l.map(rowA).join('')||'<p class="mut">Geen aanvragen in deze lijst.</p>')+'</div>'},
 detail:function(a){if(!a){S.sel=null;return V.aanv()}var yn=function(k,t){return'<span>'+t+'</span><b class="'+(a[k]?'j':'n')+'">'+(a[k]?'Ja':'Nee')+'</b>'},
@@ -135,6 +142,15 @@ offerte:function(o){if(!o){S.off=null;return V.offs()}var lock=o.status==='Akkoo
  '<div class="tot" id="tot">Subtotaal '+eur(s)+'<br>Btw '+(+o.btw_pct)+'% '+eur(s*o.btw_pct/100)+'<br><b>Totaal '+eur(s*(1+o.btw_pct/100))+'</b></div><label class="l">Tekst onder de offerte</label><textarea id="otx" rows="3">'+e(o.tekst)+'</textarea></div>'+
  '<div class="box"><h3>Versturen</h3>'+(lock?'<p class="mut">Deze offerte is beantwoord en kan niet meer worden gewijzigd.</p>':'<div class="acts"><button class="btn s" data-a="offsave">Opslaan</button><button class="btn" data-a="offsend" data-id="1">Verstuur per e-mail</button><button class="btn g" data-a="offsend" data-id="wa">Verstuur via WhatsApp</button></div>')+
  '<div class="acts"><button class="btn s" data-a="copy" data-id="'+e(link)+'">Kopieer link</button><a class="btn s" target="_blank" rel="noopener" href="'+e(link)+'">Bekijk als klant</a>'+(o.status==='Concept'?'<button class="btn s" data-a="offdel">Verwijderen</button>':'')+'</div><p class="mut">De klant opent de link, bekijkt de offerte en geeft online akkoord. Jij krijgt dan een mail en een taak om in te plannen.</p></div>'},
+afsp:function(){var o=S.op,t=today(),kom=S.afsp.filter(function(f){return f.status==='Gepland'&&f.datum>=t}),oud=S.afsp.filter(function(f){return!(f.status==='Gepland'&&f.datum>=t)}).slice(-10).reverse(),D=['Ma','Di','Wo','Do','Vr','Za','Zo'];
+ o.dagen=o.dagen||{};o.blok=o.blok||[];
+ return'<h2>Afspraken voor opname</h2><div class="box"><h3>Gepland ('+kom.length+')</h3>'+(kom.map(rowF).join('')||'<p class="mut">Nog geen afspraken. Klanten plannen ze zelf in via de kalender op de site.</p>')+'</div>'+
+ '<div class="box"><h3>Beschikbaarheid</h3><label class="tk"><input type="checkbox" id="opaan"'+(o.aan?' checked':'')+'><span><b>Klanten kunnen online een opname plannen</b><small>Staat dit uit, dan is de kalender niet zichtbaar op de site.</small></span></label>'+
+ '<p class="mut">Zet per dag de starttijden neer waarop je een opname kunt doen. Een geboekte tijd verdwijnt vanzelf uit de kalender.</p>'+D.map(function(n,i){var k=String(i+1),l=(o.dagen[k]||[]).slice().sort();return'<div class="dg"><b>'+n+'</b>'+l.map(function(x){return'<span class="tm">'+x+'<button class="x" data-a="opdel" data-id="'+k+'|'+x+'">×</button></span>'}).join('')+'<input type="time" id="ot'+k+'" step="900"><button class="btn s" data-a="opadd" data-id="'+k+'">+</button></div>'}).join('')+
+ '<div class="fg"><div><label class="l">Hoeveel dagen vooruit te boeken</label><input id="opvooruit" inputmode="numeric" value="'+e(o.vooruit)+'"></div><div><label class="l">Minimaal aantal uren van tevoren</label><input id="opmin" inputmode="numeric" value="'+e(o.min_uren)+'"></div></div>'+
+ '<h3 style="margin-top:18px">Dagen dat je niet kunt</h3><div class="dg">'+o.blok.slice().sort().map(function(x){return'<span class="tm">'+dnl(x)+'<button class="x" data-a="blokdel" data-id="'+x+'">×</button></span>'}).join('')+'<input type="date" id="obd" min="'+t+'"><button class="btn s" data-a="blokadd">+</button></div>'+
+ '<div class="acts"><button class="btn" data-a="opsave">Beschikbaarheid opslaan</button></div></div>'+
+ (oud.length?'<div class="box"><h3>Eerder</h3>'+oud.map(rowF).join('')+'</div>':'')},
 plan:function(){var t=today(),g=[['Te laat',function(x){return!x.klaar&&x.datum&&x.datum<t}],['Vandaag',function(x){return!x.klaar&&x.datum===t}],['Komend',function(x){return!x.klaar&&x.datum>t}],['Zonder datum',function(x){return!x.klaar&&!x.datum}],['Afgerond',function(x){return x.klaar}]];
  return'<h2>Planning en taken</h2><div class="box">'+addTaak()+'</div>'+g.map(function(q){var l=S.taken.filter(q[1]);if(q[0]==='Afgerond')l=l.slice(-15).reverse();return l.length?'<div class="box"><h3>'+q[0]+' ('+l.length+')</h3>'+l.map(taak).join('')+'</div>':''}).join('')},
 media:function(){return'<h2>Foto\'s en video\'s op de site</h2><p class="mut">Wat je hier toevoegt staat direct op de website. Foto\'s worden automatisch verkleind.</p>'+PL.map(function(p){var l=S.media.filter(function(m){return m.plek===p[0]});return'<div class="box"><h3>'+p[1]+'</h3><div class="ph">'+l.map(function(m){var u=SB+'/storage/v1/object/public/vloersmid-media/'+m.pad;return'<div>'+(m.soort==='video'?'<video src="'+u+'#t=0.5" muted preload="metadata"></video>':'<img src="'+u+'" alt="">')+'<button class="x" data-a="mdel" data-id="'+m.id+'">×</button></div>'}).join('')+'</div><div class="acts"><label class="btn s">'+(p[2]==='video'?'Video kiezen':'Foto\'s kiezen')+'<input type="file" hidden data-c="mup" data-id="'+p[0]+'" accept="'+(p[2]==='video'?'video/mp4,video/quicktime,video/webm':'image/*')+'"'+(p[0]==='project'?' multiple':'')+'></label></div></div>'}).join('')},
@@ -143,7 +159,7 @@ inst:function(){var i=S.inst,f=function(k,t){return'<div><label class="l">'+t+'<
  '<div class="box"><h3>Bedrijfsgegevens op de offerte</h3><div class="fg">'+f('bedrijfsnaam','Bedrijfsnaam')+f('kvk','KVK-nummer')+f('btw_nummer','Btw-nummer')+f('iban','IBAN')+f('btw_pct','Btw-percentage')+f('geldig_dagen','Offerte geldig (dagen)')+'</div><label class="l">Standaardtekst onder de offerte</label><textarea data-i="offerte_tekst" rows="3">'+e(i.offerte_tekst)+'</textarea></div>'+
  '<div class="box"><h3>Prijzen (excl. btw)</h3><p class="mut">Hiermee wordt een nieuwe offerte automatisch voorgerekend. Je kunt elke offerte daarna nog aanpassen.</p><div class="fg">'+PR.map(function(p){return'<div><label class="l">'+p[1]+'</label><input data-p="'+p[0]+'" inputmode="decimal" value="'+e(i.prijzen[p[0]]||0)+'"></div>'}).join('')+'</div></div><button class="btn" data-a="isave">Opslaan</button>'}
 };
-function render(){var n=S.aanv.filter(function(a){return a.status==='Nieuw'}).length,t=[['dash','Overzicht'],['aanv','Aanvragen'],['offs','Offertes'],['plan','Planning'],['media','Media'],['inst','Instellingen']];
+function render(){var n=S.aanv.filter(function(a){return a.status==='Nieuw'}).length,t=[['dash','Overzicht'],['aanv','Aanvragen'],['offs','Offertes'],['plan','Planning'],['afsp','Afspraken'],['media','Media'],['inst','Instellingen']];
  A.innerHTML='<div class="top"><div class="r"><b>Vloersmid beheer</b><span><a href="/" target="_blank" rel="noopener">Site</a> · <button class="lnk" data-a="uit">Uitloggen</button></span></div><div class="tabs">'+t.map(function(x){return'<button data-a="tab" data-id="'+x[0]+'"'+(x[0]===S.tab?' class="on"':'')+'>'+x[1]+(x[0]==='aanv'&&n?'<i>'+n+'</i>':'')+'</button>'}).join('')+'</div></div><main>'+V[S.tab]()+'</main>'}
 
 function num(x){return parseFloat(String(x).replace(',','.'))||0}
@@ -154,6 +170,12 @@ function saveOff(){var o=collect();return db.from('vs_offertes').update({klant:o
 function shrink(f){return new Promise(function(res){if(f.type.indexOf('image')!==0)return res(f);var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){res(b||f)},'image/jpeg',.85)};im.onerror=function(){res(f)};im.src=u})}
 
 var act={
+afst:function(id){var p=id.split('|');if(p[1]==='Geannuleerd'&&!confirm('Deze afspraak annuleren? Laat het de klant zelf even weten.'))return;db.from('vs_afspraken').update({status:p[1]}).eq('id',p[0]).then(ok).then(reload).catch(fail)},
+opadd:function(k){opsync();var t=v('ot'+k);if(!t)return;t=t.slice(0,5);var l=S.op.dagen[k]=S.op.dagen[k]||[];if(l.indexOf(t)<0)l.push(t);render()},
+opdel:function(id){opsync();var p=id.split('|');S.op.dagen[p[0]]=(S.op.dagen[p[0]]||[]).filter(function(x){return x!==p[1]});render()},
+blokadd:function(){opsync();var d=v('obd');if(d&&S.op.blok.indexOf(d)<0)S.op.blok.push(d);render()},
+blokdel:function(d){opsync();S.op.blok=S.op.blok.filter(function(x){return x!==d});render()},
+opsave:function(){opsync();db.from('vs_instellingen').update({opname:S.op}).eq('id',1).then(ok).then(function(){S.op=null;toast('Beschikbaarheid opgeslagen');return reload()}).catch(fail)},
 tab:function(id){S.tab=id;S.sel=null;S.off=null;render();scrollTo(0,0)},
 uit:function(){db.auth.signOut().then(function(){login()})},
 filter:function(id){S.filter=id;render()},

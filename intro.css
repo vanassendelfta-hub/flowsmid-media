@@ -1,16 +1,20 @@
-#intro{position:fixed;inset:0;z-index:100;background:#2a2420;overflow:hidden;cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1);
+background:#77837a;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 318px,rgba(0,0,0,.22) 318px 320px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,0) 2px 5px),radial-gradient(ellipse at 30% 20%,#8d998f,#5d675f)}
 #intro.out{transform:translateY(-100%)}
 #floor{position:absolute;inset:0}
-.pl{position:absolute;opacity:0;animation:lay .36s cubic-bezier(.2,.8,.2,1) forwards;
-box-shadow:inset 0 0 0 1px rgba(60,35,10,.3),inset 0 2px 0 rgba(255,255,255,.14);
-background-image:repeating-linear-gradient(180deg,rgba(80,45,15,0) 0 5px,rgba(80,45,15,.07) 5px 6px,rgba(80,45,15,0) 6px 13px,rgba(255,255,255,.05) 13px 14px),linear-gradient(90deg,rgba(255,255,255,.07),rgba(0,0,0,.07))}
-@keyframes lay{0%{opacity:0;transform:translate3d(46px,-18px,0) rotate(-1.6deg)}60%{opacity:1;transform:translate3d(-3px,0,0)}100%{opacity:1;transform:none}}
-.veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(23,20,17,.46),rgba(23,20,17,.8));opacity:0;transition:opacity .7s}
-.ilogo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F6F1E8;pointer-events:none}
-.ilogo .m{width:min(34vw,150px);height:auto;overflow:visible}
+#floor::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(118deg,rgba(255,238,210,.2),rgba(255,238,210,0) 42%,rgba(0,0,0,.3))}
+.pl{position:absolute;opacity:0;background-color:#b99872;background-repeat:no-repeat;animation:lay .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes lay{
+0%{opacity:0;transform:translate3d(64px,-30px,0) rotate(-2.2deg) scale(1.05);box-shadow:0 34px 44px rgba(0,0,0,.55)}
+50%{opacity:1;transform:translate3d(9px,-4px,0) rotate(-.3deg) scale(1.012);box-shadow:0 12px 20px rgba(0,0,0,.42)}
+78%{opacity:1;transform:translate3d(-2px,0,0);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+100%{opacity:1;transform:none;box-shadow:inset 0 0 0 1px rgba(38,24,10,.42),inset 0 2px 1px rgba(255,255,255,.16),inset 0 -2px 2px rgba(0,0,0,.14)}}
+.veil{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at center,rgba(23,20,17,.38),rgba(23,20,17,.78));opacity:0;transition:opacity .7s}
+.ilogo{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F6F1E8;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.ilogo .m{width:min(34vw,150px);height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
 .ilogo .m rect{opacity:0;transform-box:fill-box}
 .ilogo .w{font:700 clamp(46px,14vw,68px)/1 var(--display);letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .6s .75s,transform .6s .75s}
-.ilogo .t{font:400 15px/1.3 var(--sans);color:#d8cdbd;opacity:0;transition:opacity .6s 1.05s}
+.ilogo .t{font:400 15px/1.3 var(--sans);color:#e6dccd;opacity:0;transition:opacity .6s 1.05s}
 #intro.logo .veil{opacity:1}
 #intro.logo .m .a{animation:pa .45s .15s cubic-bezier(.2,.8,.2,1) forwards}
 #intro.logo .m .b{animation:pb .45s .4s cubic-bezier(.2,.8,.2,1) forwards}
@@ -20,5 +24,5 @@ background-image:repeating-linear-gradient(180deg,rgba(80,45,15,0) 0 5px,rgba(80
 @keyframes pa{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
 @keyframes pb{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes pc{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
-.skip{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 12px/1 var(--sans);letter-spacing:.06em;color:rgba(246,241,232,.55)}
+.skip{position:absolute;left:0;right:0;bottom:22px;z-index:4;text-align:center;font:400 12px/1 var(--sans);letter-spacing:.06em;color:rgba(246,241,232,.7)}
 @media(prefers-reduced-motion:reduce){.pl{animation-duration:.01s}html{scroll-behavior:auto}}
