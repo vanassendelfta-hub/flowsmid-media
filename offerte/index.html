@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Je offerte van Vloersmid</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F1E8;color:#1F1B18;font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.top{background:#1F1B18;color:#F3ECE2;padding:16px}
+.top div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;font:700 22px "Bricolage Grotesque",system-ui}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.box{background:#FBF8F2;border:1px solid #DDD3C4;border-radius:6px;padding:22px 18px;margin-bottom:16px}
+h1{font-size:32px;margin-bottom:6px}h2{font-size:19px;margin-bottom:10px}
+.mut{color:#6B6259;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7A5630;padding:6px 0;border-bottom:1.5px solid #1F1B18}
+td{padding:10px 0;border-bottom:1px solid #DDD3C4;vertical-align:top}
+.r{text-align:right;white-space:nowrap;padding-left:10px}
+.tot{text-align:right;margin-top:14px;line-height:1.8}.tot b{font:700 24px "Bricolage Grotesque",system-ui}
+input{width:100%;font:inherit;background:#fff;border:1px solid #cfc3b1;border-radius:2px;padding:13px 12px;margin:6px 0 12px}
+.btn{background:#B8431D;color:#fff;border:0;border-radius:2px;padding:15px 20px;font:600 16px "Instrument Sans",system-ui;cursor:pointer}
+.btn.s{background:none;color:#1F1B18;box-shadow:inset 0 0 0 1.5px #1F1B18}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.ok{background:#2f6b3f;color:#fff;border:0}.ok .mut{color:#dfeee2}
+.msg{color:#B8431D;font-weight:600;margin-top:10px}
+@media(max-width:560px){.two{grid-template-columns:1fr}.hide{display:none}}
+@media print{.top,.noprint{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="top"><div><svg width="30" height="30" viewBox="0 0 64 64"><g transform="translate(32 51) rotate(-45) translate(0 -40)"><rect width="14" height="40" fill="#C08A4E"/><rect x="15.5" y="26" width="24.5" height="14" fill="#F6F1E8"/><rect x="17" y="15" width="8" height="8" fill="#E2572B"/></g></svg>Vloersmid</div></div>
+<main id="m"><p>Offerte laden…</p></main>
+<script>
+(function(){
+var SB='https://uywydquzvdbpfjjrwsbt.supabase.co',KEY='sb_publishable_J1Ewyl4he9-KRj_jv8fIPA_S8vZ2v5_',M=document.getElementById('m'),T=new URLSearchParams(location.search).get('t');
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function eur(n){return(+n||0).toLocaleString('nl-NL',{style:'currency',currency:'EUR'})}
+function dnl(d){return d?new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''}
+function rpc(n,b){return fetch(SB+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json','Content-Profile':'flowsmid','Accept-Profile':'flowsmid'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'Er ging iets mis.');return j})})}
+function show(o){var k=o.klant||{},b=o.bedrijf||{},btw=o.totaal-o.subtotaal,st=o.status,open=st==='Verstuurd'||st==='Bekeken';
+ M.innerHTML=(st==='Akkoord'?'<div class="box ok"><h2>Akkoord ontvangen</h2><p class="mut">Bedankt'+(o.akkoord_naam?', '+e(o.akkoord_naam):'')+'. Vloersmid neemt contact op om de klus in te plannen.</p></div>':st==='Afgewezen'?'<div class="box"><h2>Offerte afgewezen</h2><p class="mut">Je hebt deze offerte afgewezen. Toch interesse? Neem gerust contact op.</p></div>':'')+
+ '<div class="box"><h1>Offerte '+e(o.nummer)+'</h1><p class="mut">Datum '+dnl(o.datum)+(o.geldig_tot?' · geldig tot '+dnl(o.geldig_tot):'')+'</p></div>'+
+ '<div class="two"><div class="box"><h2>Voor</h2><p>'+e(k.naam)+(k.adres?'<br>'+e(k.adres):'')+(k.postcode||k.plaats?'<br>'+e([k.postcode,k.plaats].filter(Boolean).join(' ')):'')+'</p></div>'+
+ '<div class="box"><h2>Van</h2><p>Vloersmid'+(b.naam?', onderdeel van '+e(b.naam):'')+(b.telefoon?'<br>'+e(b.telefoon):'')+(b.email?'<br>'+e(b.email):'')+'</p><p class="mut">'+(b.kvk?'KVK '+e(b.kvk):'')+(b.btw_nummer?' · Btw '+e(b.btw_nummer):'')+'</p></div></div>'+
+ '<div class="box"><table><tr><th>Omschrijving</th><th class="r">Aantal</th><th class="r hide">Prijs</th><th class="r">Bedrag</th></tr>'+(o.regels||[]).map(function(r){return'<tr><td>'+e(r.o)+'</td><td class="r">'+(+r.a).toLocaleString('nl-NL')+' '+e(r.e)+'</td><td class="r hide">'+eur(r.p)+'</td><td class="r">'+eur(r.a*r.p)+'</td></tr>'}).join('')+'</table>'+
+ '<div class="tot">Subtotaal '+eur(o.subtotaal)+'<br>Btw '+(+o.btw_pct)+'% '+eur(btw)+'<br><b>Totaal '+eur(o.totaal)+'</b></div>'+(o.tekst?'<p class="mut" style="margin-top:14px;white-space:pre-line">'+e(o.tekst)+'</p>':'')+'</div>'+
+ (open?'<div class="box noprint"><h2>Akkoord geven</h2><p class="mut">Vul je naam in en bevestig. Daarna nemen we contact op om de klus in te plannen.</p><input id="n" placeholder="Je volledige naam" autocomplete="name" value="'+e(k.naam)+'"><div class="acts"><button class="btn" id="ja">Akkoord met deze offerte</button><button class="btn s" id="nee">Afwijzen</button></div><p class="msg" id="msg" role="status"></p></div>':'')+
+ '<p class="noprint"><button class="btn s" onclick="print()">Afdrukken of opslaan als pdf</button></p>';
+ if(open){var go=function(a){rpc('vs_offerte_antwoord',{p_token:T,p_akkoord:a,p_naam:document.getElementById('n').value}).then(load).catch(function(x){document.getElementById('msg').textContent=x.message})};
+  document.getElementById('ja').onclick=function(){go(true)};document.getElementById('nee').onclick=function(){go(false)}}}
+function load(){return rpc('vs_offerte_inzien',{p_token:T}).then(show).catch(function(x){M.innerHTML='<div class="box"><h2>Offerte niet beschikbaar</h2><p class="mut">'+e(x.message)+'</p></div>'})}
+if(T)load();else M.innerHTML='<div class="box"><h2>Offerte niet gevonden</h2><p class="mut">Gebruik de link uit je e-mail of bericht.</p></div>';
+})();
+</script>
+</body>
+</html>
